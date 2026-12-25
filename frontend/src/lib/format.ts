@@ -1,0 +1,70 @@
+export function formatRupees(value: number, opts: { compact?: boolean } = {}): string {
+  if (opts.compact) {
+    const abs = Math.abs(value)
+    if (abs >= 1_00_00_000) return `₹${(value / 1_00_00_000).toFixed(2)} Cr`
+    if (abs >= 1_00_000) return `₹${(value / 1_00_000).toFixed(1)} L`
+  }
+  const rounded = Math.round(value)
+  return `₹${rounded.toLocaleString('en-IN')}`
+}
+
+export function formatRupeesSigned(value: number): string {
+  const sign = value < 0 ? '-' : ''
+  return `${sign}${formatRupees(Math.abs(value))}`
+}
+
+export function formatPercent(fraction: number, digits = 1): string {
+  return `${(fraction * 100).toFixed(digits)}%`
+}
+
+export function formatDate(iso: string): string {
+  const d = new Date(iso + 'T00:00:00')
+  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+}
+
+export function scoreBandLabel(band: string): string {
+  switch (band) {
+    case 'PROMPT_PAYER':
+      return 'Prompt payer'
+    case 'MODERATE_RISK':
+      return 'Moderate delay risk'
+    case 'HIGH_DELAY_RISK':
+      return 'High delay risk'
+    default:
+      return band
+  }
+}
+
+export function confidenceLabel(confidence: string): string {
+  return confidence === 'PROVISIONAL' ? 'Provisional' : 'Established'
+}
+
+export const GLOSSARY: Record<string, string> = {
+  UTR: 'A unique reference number for each bank transfer. It lets us match a payment to an invoice.',
+  TDS: 'Tax Deducted at Source. The buyer keeps a small percentage and pays it to the government, so the amount received is a little less than the invoice.',
+  'GSTR-1': 'The monthly GST return listing all sales invoices.',
+  GSTIN: 'A 15-character GST number. Every registered business has one.',
+  Udyam: "The government's MSME registration certificate, which sets a business's official size.",
+  'Minimum-N': 'The smallest amount of data needed before we show a public number: 5 suppliers and 30 invoices.',
+  Provisional: 'A temporary score, shown before there is enough data to be reliable.',
+  Deferred: 'Postponed, not lost. The tax deduction is allowed later, in the year the invoice is actually paid.',
+}
+
+export function methodLabel(method: string): string {
+  switch (method) {
+    case 'EXACT_REF':
+      return 'Exact reference'
+    case 'EXACT_AMOUNT_TDS':
+      return 'Exact amount (after TDS)'
+    case 'SUBSET_SUM':
+      return 'Batch payment'
+    case 'PARTIAL':
+      return 'Partial payment'
+    case 'CREDIT_NOTE_NET':
+      return 'Netted against credit note'
+    case 'FUZZY':
+      return 'AI suggestion, confirmed'
+    default:
+      return method
+  }
+}
