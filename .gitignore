@@ -1,0 +1,35 @@
+# env
+.env
+*.local.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# node
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# db and generated demo state
+demo.db
+demo.db-journal
+data/generated/
+
+# playwright
+e2e/test-results/
+e2e/playwright-report/
+e2e/.cache/
+
+# os
+.DS_Store
+
+# Claude Code session-local state (not project content)
+.claude/scheduled_tasks.lock

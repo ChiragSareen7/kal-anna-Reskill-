@@ -1,0 +1,51 @@
+{
+  "demo_as_of_date": "2026-12-24",
+  "year_end_date": "2027-03-31",
+  "bank_rate": [
+    {
+      "effective_from": "2026-04-01",
+      "rate_pct": 6.25,
+      "source": "rbi.org.in Bank Rate page",
+      "verified": false
+    }
+  ],
+  "s16_multiplier": 3,
+  "tax_rate": [
+    {
+      "effective_from": "2026-04-01",
+      "rate_pct": 25.17,
+      "source": "domestic company, lower regime (Section 115BAA)",
+      "verified": false
+    }
+  ],
+  "statute": {
+    "from_fy_2026_27": "Section 37(2)(g), Income-tax Act 2025",
+    "before_2026_27": "Section 43B(h), Income-tax Act 1961",
+    "msmed_payment_deadline": "Section 15, MSMED Act 2006",
+    "msmed_interest": "Section 16, MSMED Act 2006"
+  },
+  "borrowing_rate_default": 0.15,
+  "baseline_days_options": [15, 45],
+  "minimum_n": {
+    "suppliers": 5,
+    "invoices": 30
+  },
+  "score_params": {
+    "half_life_days": 180,
+    "value_weight": "log(1 + invoice_value)",
+    "supplier_weight_cap": 0.30,
+    "shrinkage_k": 10,
+    "score_min": 300,
+    "score_max": 900,
+    "sector_prior_score": 540
+  },
+  "scope_rules": {
+    "include": ["MICRO", "SMALL"],
+    "review": ["TRADING"],
+    "exclude": ["MEDIUM"]
+  },
+  "saas_fee_pct": 0.004,
+  "assumed_deferral_recovery_days": 90,
+  "assumed_further_delay_days": 15,
+  "methodology_version": "v1.0"
+}
