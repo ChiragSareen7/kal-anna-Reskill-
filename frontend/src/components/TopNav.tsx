@@ -58,23 +58,24 @@ function NavDropdown({ label, items, active }: { label: string; items: NavItem[]
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className={`flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition ${
-          active ? 'text-brand-light' : 'text-ink-soft hover:text-ink'
+        className={`relative flex items-center gap-1 px-3 py-2 font-body text-sm font-medium transition ${
+          active ? 'text-ink' : 'text-ink-secondary hover:text-ink'
         }`}
       >
         {label}
         <ChevronDown size={14} className={`transition ${open ? 'rotate-180' : ''}`} />
+        {active ? <span className="absolute inset-x-3 -bottom-[1px] h-[2px] bg-ink" /> : null}
       </button>
       {open ? (
-        <div className="absolute left-0 top-full z-30 mt-1 w-56 rounded-xl border border-white/10 bg-base-raised p-1.5 shadow-card shadow-black/60">
+        <div className="absolute left-0 top-full z-30 mt-1 w-56 rounded-[3px] border border-rule-hairline bg-paper-sheet p-1.5 shadow-stack">
           {items.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                  isActive ? 'bg-brand/15 text-brand-light' : 'text-ink-soft hover:bg-white/5 hover:text-ink'
+                `flex items-center gap-2.5 rounded-[3px] px-3 py-2 text-sm font-medium transition ${
+                  isActive ? 'bg-paper-inset text-ink' : 'text-ink-secondary hover:bg-paper-inset hover:text-ink'
                 }`
               }
             >
@@ -111,17 +112,19 @@ export function TopNav() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/5 bg-base/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-rule-hairline bg-paper">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
-            <Link
-              to="/"
-              className="flex shrink-0 items-center gap-2 font-display text-lg font-bold tracking-tight text-ink"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-brand to-up text-xs text-[#060810]">
-                K
+            <Link to="/" className="flex shrink-0 items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-[3px] border-[1.5px] border-vermilion bg-vermilion-bg font-mono text-xs font-bold text-vermilion">
+                KA
               </span>
-              Kal Aana
+              <span className="flex flex-col leading-none">
+                <span className="font-display text-xl font-semibold text-ink">Kal Aana</span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-ink-muted">
+                  Payer Bureau · IN
+                </span>
+              </span>
             </Link>
             <nav className="hidden items-center gap-1 md:flex">
               <NavDropdown label="Supplier" items={SUPPLIER_ITEMS} active={onSupplierSection} />
@@ -129,40 +132,50 @@ export function TopNav() {
               <NavLink
                 to="/leaderboard"
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? 'text-brand-light' : 'text-ink-soft hover:text-ink'}`
+                  `relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition ${isActive ? 'text-ink' : 'text-ink-secondary hover:text-ink'}`
                 }
               >
-                <Trophy size={14} /> Leaderboard
+                {({ isActive }) => (
+                  <>
+                    <Trophy size={14} /> Leaderboard
+                    {isActive ? <span className="absolute inset-x-3 -bottom-[1px] h-[2px] bg-ink" /> : null}
+                  </>
+                )}
               </NavLink>
               <NavLink
                 to="/method"
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? 'text-brand-light' : 'text-ink-soft hover:text-ink'}`
+                  `relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition ${isActive ? 'text-ink' : 'text-ink-secondary hover:text-ink'}`
                 }
               >
-                <ScrollText size={14} /> Method
+                {({ isActive }) => (
+                  <>
+                    <ScrollText size={14} /> Method
+                    {isActive ? <span className="absolute inset-x-3 -bottom-[1px] h-[2px] bg-ink" /> : null}
+                  </>
+                )}
               </NavLink>
             </nav>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-ink-soft lg:inline">
-              Fictional demo data
+            <span className="hidden rounded-[3px] border border-rule-hairline bg-paper-inset px-3 py-1 font-mono text-[10px] uppercase tracking-wide text-ink-secondary lg:inline">
+              Demo Ledger · Fictional Data
             </span>
             <NotificationBell />
             <button
               onClick={handleReset}
               disabled={resetting}
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-white/20 disabled:opacity-50"
+              className="rounded-[3px] border border-ink px-3 py-1.5 font-mono text-xs font-semibold text-ink transition hover:bg-ink hover:text-paper-sheet disabled:opacity-50"
             >
-              {resetting ? 'Resetting…' : 'Reset demo'}
+              {resetting ? 'Resetting…' : 'Reset Demo'}
             </button>
           </div>
         </div>
       </header>
 
       {toast ? (
-        <div className="glass fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm text-ink shadow-card">
+        <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-[3px] border border-rule-hairline bg-paper-sheet px-4 py-2 text-sm text-ink shadow-stack">
           {toast}
         </div>
       ) : null}

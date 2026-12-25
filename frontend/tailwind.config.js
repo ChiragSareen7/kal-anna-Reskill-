@@ -4,54 +4,59 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Dark fintech / trading-terminal base
-        base: {
-          DEFAULT: '#0A0E17', // page background
-          raised: '#111726', // card/panel background
-          elevated: '#171F32', // nested panel / hover
+        // Warm archival paper & printed ink
+        paper: {
+          DEFAULT: '#F6F3EC', // main canvas
+          sheet: '#FFFDF9', // cards, ledger sheets, dossier panels
+          inset: '#EFECE3', // table headers, recessed wells
         },
-        ink: '#E7EBF3', // primary text (near-white, cool)
-        'ink-soft': '#8891A7', // secondary / muted text
-        border: 'rgba(255,255,255,0.08)',
-        // Semantic accents (trading-app convention: green=good, red=bad)
-        up: {
-          DEFAULT: '#22D3A6',
-          dark: '#0FA583',
-          glow: 'rgba(34,211,166,0.35)',
+        ink: {
+          DEFAULT: '#181816', // headlines, primary numbers, body
+          primary: '#181816',
+          secondary: '#57534A', // descriptions, axis labels
+          muted: '#8A8478', // footnotes, timestamps
+          soft: '#57534A', // alias kept for continuity
         },
-        down: {
-          DEFAULT: '#FB5B6E',
-          dark: '#E13A4E',
-          glow: 'rgba(251,91,110,0.35)',
+        rule: {
+          hairline: '#DDD6C8',
+          strong: '#B8AFA0',
         },
-        warn: {
-          DEFAULT: '#F5B94D',
-          dark: '#D9960F',
-          glow: 'rgba(245,185,77,0.3)',
+        // Semantic printed-ink accents (desaturated, print-authentic)
+        vermilion: {
+          DEFAULT: '#C43A27',
+          bg: '#FBECE9',
         },
-        brand: {
-          DEFAULT: '#6C8CFF',
-          dark: '#4A66E0',
-          light: '#9FB3FF',
-          glow: 'rgba(108,140,255,0.35)',
+        emerald: {
+          DEFAULT: '#136149',
+          bg: '#E9F4EF',
         },
+        ochre: {
+          DEFAULT: '#B26612',
+          bg: '#FBF3E4',
+        },
+        cobalt: '#234B7A',
+        slate: '#8A8478',
+        // Legacy semantic aliases used across components - map onto the
+        // printed-ink palette so existing tone="up/down/warn/brand" props
+        // keep working without touching every call site.
+        up: { DEFAULT: '#136149', dark: '#0E4C39', glow: 'rgba(19,97,73,0.14)' },
+        down: { DEFAULT: '#C43A27', dark: '#9E2E1F', glow: 'rgba(196,58,39,0.14)' },
+        warn: { DEFAULT: '#B26612', dark: '#8F5110', glow: 'rgba(178,102,18,0.14)' },
+        brand: { DEFAULT: '#234B7A', dark: '#1B3A60', light: '#234B7A', glow: 'rgba(35,75,122,0.14)' },
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'sans-serif'],
-        body: ['Inter', '"Public Sans"', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'monospace'],
       },
       boxShadow: {
-        card: '0 1px 0 0 rgba(255,255,255,0.04) inset, 0 10px 30px -12px rgba(0,0,0,0.6)',
-        glow: '0 0 40px -8px var(--tw-shadow-color)',
+        card: '2px 2px 0 0 var(--tw-shadow-color, #DDD6C8)',
+        stack: '6px 6px 0 0 #E5DEC9',
+        offset: '3px 3px 0 0 #C43A27',
+        'offset-ink': '4px 4px 0 0 #DDD6C8',
       },
       backgroundImage: {
-        'grid-fade':
-          'linear-gradient(to bottom, rgba(108,140,255,0.08), transparent 60%), radial-gradient(circle at 20% 0%, rgba(108,140,255,0.15), transparent 40%), radial-gradient(circle at 80% 10%, rgba(34,211,166,0.12), transparent 35%)',
-        'panel-gradient': 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))',
-      },
-      backdropBlur: {
-        xs: '2px',
+        'grid-fade': 'none',
       },
     },
   },

@@ -27,7 +27,7 @@ export function EarlyPay() {
     api.earlyPayPreview(Array.from(selected)).then(setPreview)
   }, [selected])
 
-  if (!atRisk) return <p className="py-10 text-center text-ink-soft">Loading…</p>
+  if (!atRisk) return <p className="py-10 text-center text-ink-secondary">Loading…</p>
 
   function toggle(invoiceNo: string) {
     setSelected((prev) => {
@@ -40,24 +40,24 @@ export function EarlyPay() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-      <h1 className="font-display text-3xl font-bold text-ink">Early-pay simulator</h1>
-      <p className="mt-1 text-ink-soft">
+      <h1 className="font-display text-4xl text-ink">Early-pay simulator</h1>
+      <p className="mt-1 text-ink-secondary">
         This is a timing deferral, not permanent tax savings. We show the net, including when it's negative.
       </p>
 
       <div className="mt-6 grid gap-6 md:grid-cols-[1fr_320px]">
-        <Card className="divide-y divide-ink/10">
+        <Card className="divide-y divide-rule-hairline">
           {atRisk.items.map((item) => (
             <label key={item.invoice_no} className="flex cursor-pointer items-center gap-3 py-3 first:pt-0 last:pb-0">
               <input
                 type="checkbox"
                 checked={selected.has(item.invoice_no)}
                 onChange={() => toggle(item.invoice_no)}
-                className="h-4 w-4 accent-brand"
+                className="h-4 w-4 accent-ink"
               />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-mono text-sm font-medium text-ink">{item.invoice_no}</p>
-                <p className="truncate text-xs text-ink-soft">{item.supplier_name}</p>
+                <p className="truncate text-xs text-ink-secondary">{item.supplier_name}</p>
               </div>
               <span className="font-mono text-sm font-semibold tabular-nums">{formatRupees(item.amount)}</span>
             </label>
@@ -66,7 +66,7 @@ export function EarlyPay() {
 
         <div className="space-y-4">
           <Card>
-            <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">Net benefit</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-ink-secondary">Net benefit</p>
             <p
               className={`mt-1 font-mono text-3xl font-bold tabular-nums ${preview && preview.total_net_benefit < 0 ? 'text-down' : 'text-up'}`}
             >
@@ -82,7 +82,7 @@ export function EarlyPay() {
             </Card>
           ) : null}
           <Card className="bg-brand/5">
-            <p className="font-mono text-xs text-brand-light">
+            <p className="font-mono text-xs text-cobalt">
               net = avoided timing cost + avoided s.16 interest − (financing cost + SaaS fee)
             </p>
           </Card>
@@ -111,7 +111,7 @@ function sum(preview: EarlyPayPreviewResponse, key: keyof EarlyPayPreviewRespons
 function Row({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex justify-between">
-      <span className="text-ink-soft">{label}</span>
+      <span className="text-ink-secondary">{label}</span>
       <span className="font-mono font-medium">{formatRupeesSigned(value)}</span>
     </div>
   )

@@ -3,13 +3,18 @@ import { useState } from 'react'
 import { GLOSSARY } from '../lib/format'
 
 export function Card({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={`glass rounded-2xl p-6 shadow-card ${className}`} {...props} />
+  return (
+    <div
+      className={`rounded-[4px] border border-rule-hairline bg-paper-sheet p-6 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`}
+      {...props}
+    />
+  )
 }
 
 export function PrimaryButton({ className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`rounded-lg bg-gradient-to-r from-brand to-brand-light px-5 py-2.5 font-display font-semibold text-[#060810] shadow-glow shadow-brand/30 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none ${className}`}
+      className={`rounded-[3px] bg-ink px-5 py-2.5 font-body font-semibold text-paper-sheet transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-offset disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-none ${className}`}
       {...props}
     />
   )
@@ -18,7 +23,7 @@ export function PrimaryButton({ className = '', ...props }: ButtonHTMLAttributes
 export function SecondaryButton({ className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`rounded-lg border border-white/15 bg-white/5 px-5 py-2.5 font-display font-semibold text-ink transition hover:border-white/25 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
+      className={`rounded-[3px] border border-ink bg-paper-sheet px-5 py-2.5 font-body font-semibold text-ink transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-offset-ink disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
       {...props}
     />
   )
@@ -27,17 +32,17 @@ export function SecondaryButton({ className = '', ...props }: ButtonHTMLAttribut
 type Tone = 'up' | 'down' | 'warn' | 'brand' | 'neutral'
 
 const TONE_CLASSES: Record<Tone, string> = {
-  up: 'bg-up/10 text-up border-up/30',
-  down: 'bg-down/10 text-down border-down/30',
-  warn: 'bg-warn/10 text-warn border-warn/30',
-  brand: 'bg-brand/10 text-brand-light border-brand/30',
-  neutral: 'bg-white/5 text-ink-soft border-white/10',
+  up: 'bg-emerald-bg text-emerald border-emerald/30',
+  down: 'bg-vermilion-bg text-vermilion border-vermilion/30',
+  warn: 'bg-ochre-bg text-ochre border-ochre/30',
+  brand: 'bg-cobalt/10 text-cobalt border-cobalt/30',
+  neutral: 'bg-paper-inset text-ink-secondary border-rule-hairline',
 }
 
 export function Tag({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-xs font-medium ${TONE_CLASSES[tone]}`}
+      className={`inline-flex items-center rounded-[3px] border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide ${TONE_CLASSES[tone]}`}
     >
       {children}
     </span>
@@ -53,7 +58,7 @@ export function GlossaryTerm({ term }: { term: keyof typeof GLOSSARY }) {
         onClick={() => setOpen((v) => !v)}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
-        className="cursor-help border-b border-dashed border-ink-soft font-medium text-ink"
+        className="cursor-help border-b border-dashed border-ink-muted font-medium text-ink"
         aria-describedby={`glossary-${term}`}
       >
         {term}
@@ -62,7 +67,7 @@ export function GlossaryTerm({ term }: { term: keyof typeof GLOSSARY }) {
         <span
           id={`glossary-${term}`}
           role="tooltip"
-          className="glass absolute bottom-full left-1/2 z-20 mb-2 w-56 -translate-x-1/2 rounded-md px-3 py-2 text-xs font-normal leading-snug text-ink shadow-card"
+          className="absolute bottom-full left-1/2 z-20 mb-2 w-56 -translate-x-1/2 rounded-[3px] border border-ink bg-ink px-3 py-2 text-xs font-normal leading-snug text-paper-sheet shadow-stack"
         >
           {GLOSSARY[term]}
         </span>
@@ -73,9 +78,9 @@ export function GlossaryTerm({ term }: { term: keyof typeof GLOSSARY }) {
 
 export function AsOfNote({ asOf, methodHref = '/method' }: { asOf: string; methodHref?: string }) {
   return (
-    <p className="text-xs text-ink-soft">
+    <p className="font-mono text-xs text-ink-muted">
       As of {asOf}.{' '}
-      <a href={methodHref} className="text-brand-light underline decoration-dotted underline-offset-2">
+      <a href={methodHref} className="text-cobalt underline decoration-dotted underline-offset-2">
         View methodology
       </a>
     </p>
@@ -84,26 +89,81 @@ export function AsOfNote({ asOf, methodHref = '/method' }: { asOf: string; metho
 
 export function Banner({ tone, children }: { tone: 'warn' | 'down' | 'brand'; children: ReactNode }) {
   const toneClasses: Record<string, string> = {
-    warn: 'border-warn/30 bg-warn/10 text-warn',
-    down: 'border-down/30 bg-down/10 text-down',
-    brand: 'border-brand/30 bg-brand/10 text-brand-light',
+    warn: 'border-ochre/30 bg-ochre-bg text-ochre',
+    down: 'border-vermilion/30 bg-vermilion-bg text-vermilion',
+    brand: 'border-cobalt/30 bg-cobalt/10 text-cobalt',
   }
-  return <div className={`rounded-xl border px-4 py-3 text-sm ${toneClasses[tone]}`}>{children}</div>
+  return <div className={`rounded-[3px] border px-4 py-3 text-sm ${toneClasses[tone]}`}>{children}</div>
 }
 
 export function StatPill({ label, value, tone = 'neutral' }: { label: string; value: ReactNode; tone?: Tone }) {
   const dotClasses: Record<Tone, string> = {
-    up: 'bg-up shadow-glow shadow-up/60',
-    down: 'bg-down shadow-glow shadow-down/60',
-    warn: 'bg-warn shadow-glow shadow-warn/60',
-    brand: 'bg-brand shadow-glow shadow-brand/60',
-    neutral: 'bg-ink-soft',
+    up: 'bg-emerald',
+    down: 'bg-vermilion',
+    warn: 'bg-ochre',
+    brand: 'bg-cobalt',
+    neutral: 'bg-ink-muted',
   }
   return (
     <div className="flex items-center gap-2">
       <span className={`h-1.5 w-1.5 rounded-full ${dotClasses[tone]}`} />
-      <span className="text-xs text-ink-soft">{label}</span>
+      <span className="text-xs text-ink-secondary">{label}</span>
       <span className="font-mono text-xs font-semibold text-ink">{value}</span>
+    </div>
+  )
+}
+
+/** A full-width accounting ledger strip: N columns divided by hairline
+ * rules, inside a sheet frame with a 2px ink top rule - used for the top
+ * KPI row on Control Center, Buyer Center, and the landing page's macro
+ * stats strip. */
+const STRIP_COLUMNS: Record<number, string> = {
+  2: 'grid-cols-2',
+  3: 'grid-cols-1 sm:grid-cols-3',
+  4: 'grid-cols-2 sm:grid-cols-4',
+}
+
+export function LedgerStrip({
+  children,
+  columns,
+  className = '',
+}: {
+  children: ReactNode
+  columns: number
+  className?: string
+}) {
+  return (
+    <div
+      className={`grid border-t-2 border-ink bg-paper-sheet ${STRIP_COLUMNS[columns] ?? 'grid-cols-1'} ${className}`}
+    >
+      {children}
+    </div>
+  )
+}
+
+export function LedgerStripItem({
+  label,
+  value,
+  caption,
+  tone = 'neutral',
+}: {
+  label: string
+  value: ReactNode
+  caption?: string
+  tone?: Tone
+}) {
+  const valueTone: Record<Tone, string> = {
+    up: 'text-emerald',
+    down: 'text-vermilion',
+    warn: 'text-ochre',
+    brand: 'text-cobalt',
+    neutral: 'text-ink',
+  }
+  return (
+    <div className="border-l border-rule-hairline px-5 py-4 first:border-l-0">
+      <p className="eyebrow">{label}</p>
+      <p className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${valueTone[tone]}`}>{value}</p>
+      {caption ? <p className="mt-1 text-[11px] text-ink-muted">{caption}</p> : null}
     </div>
   )
 }

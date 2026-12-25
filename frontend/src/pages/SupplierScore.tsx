@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { api, type BuyerScoreWithHistogram } from '../lib/api'
 import { HERO_BUYER_GSTIN } from '../app/DemoContext'
-import { ScoreDial } from '../components/ScoreDial'
+import { VernierGauge } from '../components/VernierGauge'
+import { Stamp } from '../components/Stamp'
 import { AiInsightsCard } from '../components/AiInsightsCard'
-import { AsOfNote, Banner, Card, Tag } from '../components/ui'
-import { formatPercent, scoreBandLabel } from '../lib/format'
+import { AsOfNote, Banner, Card, LedgerStrip, LedgerStripItem, Tag } from '../components/ui'
+import { formatPercent, stampForBand } from '../lib/format'
 
 export function SupplierScore() {
   const [data, setData] = useState<BuyerScoreWithHistogram | null>(null)
@@ -14,41 +15,47 @@ export function SupplierScore() {
     api.buyerScore(HERO_BUYER_GSTIN).then(setData)
   }, [])
 
-  if (!data) return <p className="py-10 text-center text-ink-soft">Loading…</p>
+  if (!data) return <p className="py-10 text-center text-ink-muted">Loading…</p>
   const { score, histogram, insights } = data
   const belowMinimumN = score.n_suppliers < 5 || score.n_invoices < 30
+  const stamp = stampForBand(score.band, score.median_days)
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-      <h1 className="font-display text-3xl font-bold text-ink">{score.buyer_name}</h1>
-      <p className="mt-1 text-ink-soft">
+      <h1 className="font-display text-4xl text-ink">{score.buyer_name}</h1>
+      <p className="mt-1 text-ink-secondary">
         {score.median_days != null
           ? `Apex Auto pays in ${score.median_days} days on average. The legal limit is 45.`
           : 'Not enough confirmed data yet to describe typical payment speed.'}
       </p>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-[auto_1fr]">
-        <Card className="flex flex-col items-center justify-center">
-          <ScoreDial score={score.score} label={scoreBandLabel(score.band)} />
-          <Tag tone={score.confidence === 'ESTABLISHED' ? 'up' : 'warn'}>{score.confidence}</Tag>
-        </Card>
-
-        <div className="grid grid-cols-2 gap-4">
-          <StatTile label="Median days to pay" value={score.median_days != null ? `${score.median_days}` : '—'} />
-          <StatTile
-            label="Paid within 45 days"
-            value={score.pct_within_45 != null ? formatPercent(score.pct_within_45) : '—'}
-          />
-          <StatTile label="Verified invoices" value={score.n_invoices.toLocaleString('en-IN')} />
-          <StatTile
-            label="90-day trend"
-            value={
-              score.trend_90d_days != null ? `${score.trend_90d_days > 0 ? '+' : ''}${score.trend_90d_days} days` : '—'
-            }
-            tone={score.trend_90d_days != null && score.trend_90d_days > 0 ? 'down' : 'up'}
-          />
+      <Card className="mt-6">
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div className="w-full max-w-xs">
+            <VernierGauge score={score.score} />
+          </div>
+          <div className="flex flex-col items-end gap-2">
+            <Stamp kind={stamp.kind} text={stamp.text} />
+            <Tag tone={score.confidence === 'ESTABLISHED' ? 'up' : 'warn'}>{score.confidence}</Tag>
+          </div>
         </div>
-      </div>
+      </Card>
+
+      <LedgerStrip columns={4} className="mt-6 border border-rule-hairline">
+        <LedgerStripItem label="Median days to pay" value={score.median_days != null ? `${score.median_days}` : '—'} />
+        <LedgerStripItem
+          label="Paid within 45 days"
+          value={score.pct_within_45 != null ? formatPercent(score.pct_within_45) : '—'}
+        />
+        <LedgerStripItem label="Verified invoices" value={score.n_invoices.toLocaleString('en-IN')} />
+        <LedgerStripItem
+          label="90-day trend"
+          value={
+            score.trend_90d_days != null ? `${score.trend_90d_days > 0 ? '+' : ''}${score.trend_90d_days} days` : '—'
+          }
+          tone={score.trend_90d_days != null && score.trend_90d_days > 0 ? 'down' : 'up'}
+        />
+      </LedgerStrip>
 
       {belowMinimumN ? (
         <div className="mt-6">
@@ -66,29 +73,35 @@ export function SupplierScore() {
       ) : null}
 
       <Card className="mt-6">
-        <h2 className="font-display text-lg font-semibold">Days to pay, by invoice</h2>
+        <h2 className="font-display text-xl text-ink">Days to pay, by invoice</h2>
         <div className="mt-4 h-56">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={histogram}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-              <XAxis dataKey="label" tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono', fill: '#8891A7' }} />
-              <YAxis tick={{ fontSize: 11, fill: '#8891A7' }} allowDecimals={false} />
+              <CartesianGrid strokeDasharray="2 3" stroke="#DDD6C8" vertical={false} />
+              <XAxis
+                dataKey="label"
+                tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono', fill: '#57534A' }}
+                axisLine={{ stroke: '#DDD6C8' }}
+                tickLine={false}
+              />
+              <YAxis tick={{ fontSize: 11, fill: '#57534A' }} allowDecimals={false} axisLine={false} tickLine={false} />
               <ReferenceLine
                 x="30-45"
-                stroke="#22D3A6"
+                stroke="#136149"
                 strokeDasharray="4 4"
-                label={{ value: '45-day line', fontSize: 10, fill: '#22D3A6' }}
+                label={{ value: '45-day line', fontSize: 10, fill: '#136149' }}
               />
               <Tooltip
                 formatter={(v) => [`${v} invoices`, 'Count']}
                 contentStyle={{
-                  background: '#171F32',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  borderRadius: 8,
-                  color: '#E7EBF3',
+                  background: '#FFFDF9',
+                  border: '1px solid #DDD6C8',
+                  borderRadius: 3,
+                  color: '#181816',
+                  fontFamily: 'IBM Plex Mono',
                 }}
               />
-              <Bar dataKey="count" fill="#6C8CFF" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="count" fill="#234B7A" radius={[2, 2, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -98,18 +111,5 @@ export function SupplierScore() {
         <AsOfNote asOf={score.as_of} />
       </div>
     </div>
-  )
-}
-
-function StatTile({ label, value, tone }: { label: string; value: string; tone?: 'up' | 'down' }) {
-  return (
-    <Card className="p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">{label}</p>
-      <p
-        className={`mt-1 font-mono text-2xl font-bold tabular-nums ${tone === 'down' ? 'text-down' : tone === 'up' ? 'text-up' : 'text-ink'}`}
-      >
-        {value}
-      </p>
-    </Card>
   )
 }

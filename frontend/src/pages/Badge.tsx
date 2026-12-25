@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { api, type AtRiskResponse, type BuyerScore } from '../lib/api'
 import { HERO_BUYER_GSTIN, useDemo } from '../app/DemoContext'
-import { ScoreDial } from '../components/ScoreDial'
-import { Card, PrimaryButton, Tag } from '../components/ui'
-import { formatRupees } from '../lib/format'
+import { VernierGauge } from '../components/VernierGauge'
+import { Stamp } from '../components/Stamp'
+import { Card, PrimaryButton } from '../components/ui'
+import { formatRupees, stampForBand } from '../lib/format'
 
 export function Badge() {
   const { scoreBeforePayout } = useDemo()
@@ -37,31 +38,43 @@ export function Badge() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
-      <h1 className="font-display text-3xl font-bold text-ink">Score update</h1>
-      <p className="mt-1 text-ink-soft">
+      <h1 className="font-display text-4xl text-ink">Score update</h1>
+      <p className="mt-1 text-ink-secondary">
         Suppliers get paid faster. Buyers get a score. Kal Aana makes "kal aana" expensive.
       </p>
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <Card className="flex flex-col items-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">Before</p>
-          <ScoreDial score={scoreBeforePayout?.score ?? 540} />
+          <p className="eyebrow">Before</p>
+          <div className="mt-4 w-full max-w-xs">
+            <VernierGauge score={scoreBeforePayout?.score ?? 540} />
+          </div>
         </Card>
         <Card className="flex flex-col items-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">After</p>
-          {after ? <ScoreDial score={after.score} /> : <p className="py-10 text-ink-soft">Loading…</p>}
+          <p className="eyebrow">After</p>
+          {after ? (
+            <div className="mt-4 w-full max-w-xs">
+              <VernierGauge score={after.score} />
+            </div>
+          ) : (
+            <p className="py-10 text-ink-muted">Loading…</p>
+          )}
         </Card>
       </div>
 
       {improved ? (
         <div className="mt-6 flex justify-center">
-          <Tag tone="up">Verified Prompt Payer</Tag>
+          <Stamp kind="on-time" text="VERIFIED PROMPT PAYER" />
+        </div>
+      ) : after ? (
+        <div className="mt-6 flex justify-center">
+          <Stamp kind={stampForBand(after.band).kind} text={stampForBand(after.band).text} />
         </div>
       ) : null}
 
       <Card className="mt-6">
-        <p className="font-display font-semibold">Form No. 26, item 33 (preview)</p>
-        <p className="mt-1 text-sm text-ink-soft">
+        <p className="font-display text-xl text-ink">Form No. 26, item 33 (preview)</p>
+        <p className="mt-1 text-sm text-ink-secondary">
           Disallowable amount for invoices unpaid at year-end, and the interest, per supplier.
         </p>
         <div className="mt-4 flex justify-end">
@@ -70,7 +83,7 @@ export function Badge() {
       </Card>
 
       {atRisk ? (
-        <p className="mt-4 text-center text-xs text-ink-soft">
+        <p className="mt-4 text-center font-mono text-xs text-ink-muted">
           Current at-risk total: {formatRupees(atRisk.total_at_risk_amount)}. Deferred this year:{' '}
           {formatRupees(atRisk.total_deferral_amount)}.
         </p>

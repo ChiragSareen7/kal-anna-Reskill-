@@ -1,10 +1,10 @@
-import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
+import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts'
 import { formatRupees } from '../../lib/format'
 
 const SCOPE_COLORS: Record<string, string> = {
-  INCLUDE: '#22D3A6',
-  REVIEW: '#F5B94D',
-  EXCLUDE: '#8891A7',
+  INCLUDE: '#136149',
+  REVIEW: '#B26612',
+  EXCLUDE: '#8A8478',
 }
 
 const SCOPE_LABELS: Record<string, string> = {
@@ -13,53 +13,52 @@ const SCOPE_LABELS: Record<string, string> = {
   EXCLUDE: 'Excluded (Medium)',
 }
 
-export function ScopeDonutChart({ breakdown, height = 220 }: { breakdown: Record<string, number>; height?: number }) {
+export function ScopeDonutChart({ breakdown, height = 180 }: { breakdown: Record<string, number>; height?: number }) {
   const data = Object.entries(breakdown)
     .filter(([, value]) => value > 0)
     .map(([key, value]) => ({ key, name: SCOPE_LABELS[key] ?? key, value }))
 
   if (data.length === 0) {
-    return <p className="py-10 text-center text-sm text-ink-soft">No outstanding invoices.</p>
+    return <p className="py-10 text-center text-sm text-ink-muted">No outstanding invoices.</p>
   }
 
+  const total = data.reduce((sum, d) => sum + d.value, 0)
+
   return (
-    <div className="flex items-center gap-4">
-      <div style={{ height, width: height }}>
+    <div className="flex items-center gap-5">
+      <div className="relative shrink-0" style={{ height, width: height }}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={data}
               dataKey="value"
               nameKey="name"
-              innerRadius="60%"
-              outerRadius="90%"
+              innerRadius={62}
+              outerRadius={82}
               paddingAngle={2}
               strokeWidth={0}
             >
               {data.map((d) => (
-                <Cell key={d.key} fill={SCOPE_COLORS[d.key] ?? '#6C8CFF'} />
+                <Cell key={d.key} fill={SCOPE_COLORS[d.key] ?? '#234B7A'} />
               ))}
             </Pie>
-            <Tooltip
-              formatter={(v: number) => [formatRupees(v), 'Outstanding']}
-              contentStyle={{
-                background: '#171F32',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: 8,
-                color: '#E7EBF3',
-              }}
-            />
           </PieChart>
         </ResponsiveContainer>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="font-mono text-lg font-bold tabular-nums text-ink">
+            {formatRupees(total, { compact: true })}
+          </span>
+          <span className="eyebrow text-[9px]">Total</span>
+        </div>
       </div>
-      <div className="space-y-2 text-xs">
+      <div className="min-w-0 space-y-2.5 text-xs">
         {data.map((d) => (
-          <div key={d.key} className="flex items-center gap-2">
+          <div key={d.key} className="flex items-center gap-2 whitespace-nowrap">
             <span
               className="h-2 w-2 shrink-0 rounded-full"
-              style={{ backgroundColor: SCOPE_COLORS[d.key] ?? '#6C8CFF' }}
+              style={{ backgroundColor: SCOPE_COLORS[d.key] ?? '#234B7A' }}
             />
-            <span className="text-ink-soft">{d.name}</span>
+            <span className="text-ink-secondary">{d.name}</span>
             <span className="font-mono font-semibold text-ink">{formatRupees(d.value, { compact: true })}</span>
           </div>
         ))}

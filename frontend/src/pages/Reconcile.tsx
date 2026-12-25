@@ -44,17 +44,17 @@ export function Reconcile() {
     await refresh()
   }
 
-  if (loading) return <p className="py-10 text-center text-ink-soft">Loading…</p>
+  if (loading) return <p className="py-10 text-center text-ink-secondary">Loading…</p>
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-      <h1 className="font-display text-3xl font-bold text-ink">Reconciliation review</h1>
-      <p className="mt-1 text-ink-soft">Math decides. AI only suggests. Every match shows its confidence.</p>
+      <h1 className="font-display text-4xl text-ink">Reconciliation review</h1>
+      <p className="mt-1 text-ink-secondary">Math decides. AI only suggests. Every match shows its confidence.</p>
 
       <Card className="mt-6">
         <MatchMeter matched={matches.length} total={total} />
         {lastRun ? (
-          <p className="mt-2 text-xs text-ink-soft">
+          <p className="mt-2 text-xs text-ink-secondary">
             Last run: {lastRun.match_count} matches from {lastRun.unmatched_count + lastRun.matched_invoice_count}{' '}
             invoices ({(lastRun.match_rate * 100).toFixed(0)}% match rate).
           </p>
@@ -67,7 +67,7 @@ export function Reconcile() {
             key={t}
             onClick={() => setTab(t)}
             className={`-mb-px border-b-2 px-3 py-2 text-sm font-semibold capitalize ${
-              tab === t ? 'border-brand text-brand-light' : 'border-transparent text-ink-soft hover:text-ink'
+              tab === t ? 'border-brand text-cobalt' : 'border-transparent text-ink-secondary hover:text-ink'
             }`}
           >
             {t === 'batch'
@@ -80,8 +80,8 @@ export function Reconcile() {
       </div>
 
       {tab === 'matched' ? (
-        <Card className="mt-4 divide-y divide-ink/10">
-          {matches.length === 0 ? <p className="text-sm text-ink-soft">No matches yet.</p> : null}
+        <Card className="mt-4 divide-y divide-rule-hairline">
+          {matches.length === 0 ? <p className="text-sm text-ink-secondary">No matches yet.</p> : null}
           {matches.map((m) => (
             <div
               key={`${m.txn_id}-${m.invoice_no}`}
@@ -89,7 +89,7 @@ export function Reconcile() {
             >
               <div className="min-w-0">
                 <p className="truncate font-mono text-sm font-medium text-ink">{m.invoice_no}</p>
-                <p className="truncate text-xs text-ink-soft">{m.supplier_name}</p>
+                <p className="truncate text-xs text-ink-secondary">{m.supplier_name}</p>
               </div>
               <Tag tone={confidenceTone(m.confidence)}>
                 {methodLabel(m.method)} · {m.confidence.toFixed(1)}
@@ -103,8 +103,8 @@ export function Reconcile() {
       ) : null}
 
       {tab === 'batch' ? (
-        <Card className="mt-4 divide-y divide-ink/10">
-          {batch.length === 0 ? <p className="text-sm text-ink-soft">No batch payments in this run.</p> : null}
+        <Card className="mt-4 divide-y divide-rule-hairline">
+          {batch.length === 0 ? <p className="text-sm text-ink-secondary">No batch payments in this run.</p> : null}
           {batch.map((m) => (
             <div
               key={`${m.txn_id}-${m.invoice_no}`}
@@ -112,7 +112,7 @@ export function Reconcile() {
             >
               <div className="min-w-0">
                 <p className="truncate font-mono text-sm font-medium text-ink">{m.invoice_no}</p>
-                <p className="truncate text-xs text-ink-soft">Txn {m.txn_id}</p>
+                <p className="truncate text-xs text-ink-secondary">Txn {m.txn_id}</p>
               </div>
               <span className="shrink-0 font-mono text-sm font-semibold tabular-nums">
                 {formatRupees(m.allocated_amount)}
@@ -123,15 +123,15 @@ export function Reconcile() {
       ) : null}
 
       {tab === 'unmatched' ? (
-        <Card className="mt-4 divide-y divide-ink/10">
-          {unmatched.length === 0 ? <p className="text-sm text-ink-soft">Nothing unmatched.</p> : null}
+        <Card className="mt-4 divide-y divide-rule-hairline">
+          {unmatched.length === 0 ? <p className="text-sm text-ink-secondary">Nothing unmatched.</p> : null}
           {unmatched.map((u) => (
             <div key={u.txn_id} className="py-3 first:pt-0 last:pb-0">
               <div className="flex items-center justify-between gap-3">
                 <p className="font-mono text-sm font-medium text-ink">Txn {u.txn_id}</p>
                 <Tag tone="warn">AI suggestion · 0.5</Tag>
               </div>
-              <p className="mt-1 text-sm text-ink-soft">{u.ai_suggestion_text}</p>
+              <p className="mt-1 text-sm text-ink-secondary">{u.ai_suggestion_text}</p>
               {u.status === 'PENDING' ? (
                 <div className="mt-2 flex gap-2">
                   <PrimaryButton className="px-3 py-1.5 text-sm" onClick={() => confirm(u.txn_id)}>
@@ -142,14 +142,14 @@ export function Reconcile() {
                   </SecondaryButton>
                 </div>
               ) : (
-                <p className="mt-1 text-xs font-semibold uppercase text-ink-soft">{u.status}</p>
+                <p className="mt-1 text-xs font-semibold uppercase text-ink-secondary">{u.status}</p>
               )}
             </div>
           ))}
         </Card>
       ) : null}
 
-      <p className="mt-6 text-xs text-ink-soft">Suggested by AI, confirmed by you. Math is deterministic.</p>
+      <p className="mt-6 text-xs text-ink-secondary">Suggested by AI, confirmed by you. Math is deterministic.</p>
       <div className="mt-6 flex justify-end">
         <Link to="/supplier">
           <PrimaryButton>See the payer score</PrimaryButton>

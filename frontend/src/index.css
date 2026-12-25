@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
@@ -14,34 +14,51 @@ body,
 
 body {
   margin: 0;
-  background-color: #0a0e17;
-  color: #e7ebf3;
-  font-family: Inter, 'Public Sans', sans-serif;
+  background-color: #f6f3ec;
+  color: #181816;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Subtle archival paper grain - fixed, behind everything, never intercepts clicks */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: 'Instrument Serif', Georgia, serif;
 }
 
-.font-tabular {
+.font-tabular,
+.tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background: rgba(108, 140, 255, 0.35);
+  background: rgba(196, 58, 39, 0.18);
 }
 
 @layer components {
   .input {
-    @apply mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 font-mono text-sm text-ink placeholder:text-ink-soft/60 focus:border-brand/60 focus:outline-none focus:ring-1 focus:ring-brand/40;
+    @apply mt-1 w-full rounded-[3px] border border-rule-hairline bg-paper-sheet px-3 py-2 font-mono text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none;
   }
 
   .glass {
-    @apply border border-white/10 bg-base-raised/80 bg-panel-gradient backdrop-blur-xl;
+    @apply border border-rule-hairline bg-paper-sheet;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-secondary;
   }
 }
 

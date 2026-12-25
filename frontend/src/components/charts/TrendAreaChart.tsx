@@ -5,6 +5,7 @@ interface TrendAreaChartProps {
   data: { month: string; amount: number }[]
   color?: string
   height?: number
+  everyOther?: boolean
 }
 
 function formatMonth(month: string): string {
@@ -13,12 +14,14 @@ function formatMonth(month: string): string {
   return date.toLocaleDateString('en-IN', { month: 'short', year: '2-digit' })
 }
 
-export function TrendAreaChart({ data, color = '#6C8CFF', height = 220 }: TrendAreaChartProps) {
+export function TrendAreaChart({ data, color = '#136149', height = 220, everyOther = false }: TrendAreaChartProps) {
   if (data.length === 0) {
-    return <p className="py-10 text-center text-sm text-ink-soft">Not enough history yet.</p>
+    return <p className="py-10 text-center text-sm text-ink-muted">Not enough history yet.</p>
   }
-  const chartData = data.map((d) => ({ ...d, label: formatMonth(d.month) }))
+  const chartData = data.map((d, i) => ({ ...d, label: formatMonth(d.month), i }))
   const gradientId = `trend-${color.replace('#', '')}`
+  const maxLabels = everyOther ? 6 : 10
+  const tickInterval = Math.max(0, Math.ceil(chartData.length / maxLabels) - 1)
 
   return (
     <div style={{ height }}>
@@ -26,30 +29,37 @@ export function TrendAreaChart({ data, color = '#6C8CFF', height = 220 }: TrendA
         <AreaChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor={color} stopOpacity={0.4} />
-              <stop offset="95%" stopColor={color} stopOpacity={0} />
+              <stop offset="5%" stopColor={color} stopOpacity={0.12} />
+              <stop offset="95%" stopColor={color} stopOpacity={0.01} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
-          <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#8891A7' }} axisLine={false} tickLine={false} />
+          <CartesianGrid strokeDasharray="2 3" stroke="#DDD6C8" vertical={false} />
+          <XAxis
+            dataKey="label"
+            tick={{ fontSize: 11, fill: '#57534A' }}
+            axisLine={{ stroke: '#DDD6C8' }}
+            tickLine={false}
+            interval={tickInterval}
+          />
           <YAxis
-            tick={{ fontSize: 11, fill: '#8891A7' }}
+            tick={{ fontSize: 11, fill: '#57534A' }}
             axisLine={false}
             tickLine={false}
             tickFormatter={(v) => formatRupees(v, { compact: true })}
-            width={60}
+            width={68}
           />
           <Tooltip
             formatter={(v: number) => [formatRupees(v), 'Amount']}
             contentStyle={{
-              background: '#171F32',
-              border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: 8,
-              color: '#E7EBF3',
+              background: '#FFFDF9',
+              border: '1px solid #DDD6C8',
+              borderRadius: 3,
+              color: '#181816',
+              fontFamily: 'IBM Plex Mono',
             }}
-            labelStyle={{ color: '#8891A7' }}
+            labelStyle={{ color: '#57534A' }}
           />
-          <Area type="monotone" dataKey="amount" stroke={color} strokeWidth={2} fill={`url(#${gradientId})`} />
+          <Area type="monotone" dataKey="amount" stroke={color} strokeWidth={1.5} fill={`url(#${gradientId})`} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

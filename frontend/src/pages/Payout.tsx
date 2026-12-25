@@ -21,18 +21,18 @@ export function Payout() {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-6 sm:px-6 lg:px-8">
-      <h1 className="font-display text-3xl font-bold text-ink">NBFC payout</h1>
-      <p className="mt-1 text-ink-soft">SIMULATED. No money moves.</p>
+      <h1 className="font-display text-4xl text-ink">NBFC payout</h1>
+      <p className="mt-1 text-ink-secondary">SIMULATED. No money moves.</p>
 
       <Card className="mt-6">
         <p className="font-display font-semibold">Summary</p>
-        <p className="mt-2 text-sm text-ink-soft">{payoutSelection.length} invoice(s) · Partner NBFC (Demo)</p>
+        <p className="mt-2 text-sm text-ink-secondary">{payoutSelection.length} invoice(s) · Partner NBFC (Demo)</p>
 
         {!result ? (
           <div className="mt-5">
             {processing ? (
               <div>
-                <p className="text-sm text-ink-soft">Processing…</p>
+                <p className="text-sm text-ink-secondary">Processing…</p>
                 <div className="mt-2 h-1.5 w-full animate-pulse rounded-full bg-brand/40" />
               </div>
             ) : (

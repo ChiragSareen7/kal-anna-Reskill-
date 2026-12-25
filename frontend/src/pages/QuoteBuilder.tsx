@@ -32,8 +32,8 @@ export function QuoteBuilder() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
-      <h1 className="font-display text-3xl font-bold text-ink">Quote builder</h1>
-      <p className="mt-1 text-ink-soft">Price the delay honestly, before you quote the next order.</p>
+      <h1 className="font-display text-4xl text-ink">Quote builder</h1>
+      <p className="mt-1 text-ink-secondary">Price the delay honestly, before you quote the next order.</p>
 
       <Card className="mt-6">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -56,7 +56,7 @@ export function QuoteBuilder() {
                   key={d}
                   onClick={() => setBaseline(d as 15 | 45)}
                   className={`flex-1 rounded-md border px-3 py-2 text-sm font-semibold ${
-                    baseline === d ? 'border-brand bg-brand/10 text-brand-light' : 'border-white/10 text-ink-soft'
+                    baseline === d ? 'border-brand bg-brand/10 text-cobalt' : 'border-rule-hairline text-ink-secondary'
                   }`}
                 >
                   {d}-day {d === 45 ? '(written contract)' : '(no contract)'}
@@ -66,8 +66,8 @@ export function QuoteBuilder() {
           </Field>
           <Field label="Median / P75 days to pay (from the score)">
             <div className="mt-1 flex gap-2 font-mono text-sm">
-              <span className="rounded-md bg-white/5 px-3 py-2">median {median}</span>
-              <span className="rounded-md bg-white/5 px-3 py-2">P75 {p75}</span>
+              <span className="rounded-md bg-paper-inset px-3 py-2">median {median}</span>
+              <span className="rounded-md bg-paper-inset px-3 py-2">P75 {p75}</span>
             </div>
           </Field>
         </div>
@@ -79,8 +79,8 @@ export function QuoteBuilder() {
             <Card className={`h-full transition ${selected === i ? 'border-brand ring-2 ring-brand/40' : ''}`}>
               <p className="font-display font-semibold">{o.label}</p>
               <p className="mt-2 font-mono text-3xl font-bold text-warn">{formatPercent(o.buffer_pct, 2)}</p>
-              <p className="mt-1 font-mono text-sm text-ink-soft">{formatRupees(o.rupee_amount)}</p>
-              <p className="mt-2 text-xs text-ink-soft">
+              <p className="mt-1 font-mono text-sm text-ink-secondary">{formatRupees(o.rupee_amount)}</p>
+              <p className="mt-2 text-xs text-ink-secondary">
                 {o.actual_days} days vs a {o.baseline_days}-day baseline
               </p>
             </Card>
@@ -89,7 +89,7 @@ export function QuoteBuilder() {
       </div>
 
       <Card className="mt-6 bg-brand/5">
-        <p className="font-mono text-sm text-brand-light">buffer % = c / (1 − c), where c = rate × excess days / 365</p>
+        <p className="font-mono text-sm text-cobalt">buffer % = c / (1 − c), where c = rate × excess days / 365</p>
       </Card>
 
       <div className="mt-6 flex justify-end">
@@ -108,7 +108,7 @@ export function QuoteBuilder() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-ink-soft">{label}</span>
+      <span className="text-sm font-medium text-ink-secondary">{label}</span>
       {children}
     </label>
   )

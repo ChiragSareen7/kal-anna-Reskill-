@@ -39,6 +39,24 @@ export function confidenceLabel(confidence: string): string {
   return confidence === 'PROVISIONAL' ? 'Provisional' : 'Established'
 }
 
+export type StampKind = 'late' | 'on-time' | 'review' | 'neutral'
+
+/** Maps a payer score band (+ optional median days, for the stamp subtext)
+ * onto a Stamp kind and its printed text, e.g. "HIGH DELAY RISK · 84D AVG". */
+export function stampForBand(band: string, medianDays?: number | null): { kind: StampKind; text: string } {
+  const suffix = medianDays != null ? ` · ${Math.round(medianDays)}D AVG` : ''
+  switch (band) {
+    case 'PROMPT_PAYER':
+      return { kind: 'on-time', text: 'VERIFIED PROMPT PAYER' }
+    case 'MODERATE_RISK':
+      return { kind: 'review', text: `MODERATE DELAY RISK${suffix}` }
+    case 'HIGH_DELAY_RISK':
+      return { kind: 'late', text: `HIGH DELAY RISK${suffix}` }
+    default:
+      return { kind: 'neutral', text: band }
+  }
+}
+
 export const GLOSSARY: Record<string, string> = {
   UTR: 'A unique reference number for each bank transfer. It lets us match a payment to an invoice.',
   TDS: 'Tax Deducted at Source. The buyer keeps a small percentage and pays it to the government, so the amount received is a little less than the invoice.',

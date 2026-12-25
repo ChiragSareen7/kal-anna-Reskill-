@@ -5,14 +5,9 @@ import { api, type Supplier, type SupplierOverviewResponse } from '../lib/api'
 import { ActivityFeed } from '../components/ActivityFeed'
 import { AmountBarChart } from '../components/charts/AmountBarChart'
 import { TrendAreaChart } from '../components/charts/TrendAreaChart'
-import { Card, Tag } from '../components/ui'
-import { formatRupees, scoreBandLabel } from '../lib/format'
-
-function bandTone(band: string): 'up' | 'warn' | 'down' {
-  if (band === 'PROMPT_PAYER') return 'up'
-  if (band === 'MODERATE_RISK') return 'warn'
-  return 'down'
-}
+import { Stamp } from '../components/Stamp'
+import { Card, LedgerStrip, LedgerStripItem, Tag } from '../components/ui'
+import { formatRupees, stampForBand } from '../lib/format'
 
 export function ControlCenter() {
   const [suppliers, setSuppliers] = useState<Supplier[]>([])
@@ -40,8 +35,8 @@ export function ControlCenter() {
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold text-ink">Control Center</h1>
-          <p className="mt-1 text-ink-soft">Every buyer you sell to, in one place.</p>
+          <h1 className="font-display text-4xl text-ink">Control Center</h1>
+          <p className="mt-1 text-ink-secondary">Every buyer you sell to, in one place.</p>
         </div>
         <select className="input mt-0 w-64" value={selected} onChange={(e) => setSelected(e.target.value)}>
           {suppliers.map((s) => (
@@ -53,92 +48,78 @@ export function ControlCenter() {
       </div>
 
       {!overview ? (
-        <p className="py-10 text-center text-ink-soft">Loading…</p>
+        <p className="py-10 text-center text-ink-secondary">Loading…</p>
       ) : (
         <>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <Card>
-              <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">Total outstanding</p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-down">
-                {formatRupees(overview.total_outstanding)}
-              </p>
-            </Card>
-            <Card>
-              <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">Total paid to date</p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-up">
-                {formatRupees(overview.total_paid_amount)}
-              </p>
-            </Card>
-            <Card>
-              <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">Total invoices</p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-ink">
-                {overview.total_invoice_count.toLocaleString('en-IN')}
-              </p>
-            </Card>
-          </div>
+          <LedgerStrip columns={3} className="mt-6 border border-rule-hairline">
+            <LedgerStripItem label="Total outstanding" value={formatRupees(overview.total_outstanding)} tone="down" />
+            <LedgerStripItem label="Total paid to date" value={formatRupees(overview.total_paid_amount)} tone="up" />
+            <LedgerStripItem label="Total invoices" value={overview.total_invoice_count.toLocaleString('en-IN')} />
+          </LedgerStrip>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Card>
-              <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-ink-soft">
-                Outstanding by buyer
-              </h2>
+              <h2 className="font-display text-sm uppercase tracking-wide text-ink-secondary">Outstanding by buyer</h2>
               <div className="mt-2">
                 <AmountBarChart
                   data={overview.buyers.map((b) => ({
                     name: b.buyer_name.replace(' Ltd (Demo)', '').replace(' Pvt Ltd (Demo)', ''),
                     amount: b.outstanding_amount,
-                    color: b.band === 'PROMPT_PAYER' ? '#22D3A6' : b.band === 'MODERATE_RISK' ? '#F5B94D' : '#FB5B6E',
+                    color: b.band === 'PROMPT_PAYER' ? '#136149' : b.band === 'MODERATE_RISK' ? '#B26612' : '#C43A27',
                   }))}
                 />
               </div>
             </Card>
             <Card>
-              <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-ink-soft">
+              <h2 className="font-display text-sm uppercase tracking-wide text-ink-secondary">
                 Money received, by month
               </h2>
               <div className="mt-2">
-                <TrendAreaChart data={overview.monthly_received_trend} color="#22D3A6" />
+                <TrendAreaChart data={overview.monthly_received_trend} color="#136149" everyOther />
               </div>
             </Card>
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
             <div>
-              <h2 className="font-display text-lg font-semibold text-ink">Your buyers ({overview.buyers.length})</h2>
+              <h2 className="font-display text-lg text-ink">Your buyers ({overview.buyers.length})</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {overview.buyers.map((b) => (
                   <Card key={b.buyer_gstin}>
                     <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <p className="font-display font-semibold text-ink">{b.buyer_name}</p>
-                        <Tag tone={bandTone(b.band)}>{scoreBandLabel(b.band)}</Tag>
+                      <div className="min-w-0">
+                        <p className="truncate font-display text-xl text-ink">{b.buyer_name}</p>
+                        <div className="mt-1.5">
+                          <Stamp kind={stampForBand(b.band).kind} text={stampForBand(b.band).text} />
+                        </div>
                       </div>
-                      <span className="font-mono text-2xl font-bold tabular-nums text-ink">{b.score}</span>
+                      <span className="shrink-0 font-mono text-3xl font-bold tabular-nums text-ink">{b.score}</span>
                     </div>
-                    <div className="mt-3 flex justify-between text-xs text-ink-soft">
+                    <div className="mt-4 flex justify-between font-mono text-xs text-ink-secondary">
                       <span>Outstanding</span>
-                      <span className="font-mono font-semibold text-ink">{formatRupees(b.outstanding_amount)}</span>
+                      <span className="font-semibold text-ink">{formatRupees(b.outstanding_amount)}</span>
                     </div>
-                    <div className="mt-1 flex justify-between text-xs text-ink-soft">
+                    <div className="mt-1 flex justify-between font-mono text-xs text-ink-secondary">
                       <span>Invoices (paid / open)</span>
-                      <span className="font-mono text-ink">
+                      <span className="text-ink">
                         {b.paid_invoice_count} / {b.open_invoice_count}
                       </span>
                     </div>
                     {b.insights[0] ? (
-                      <p className="mt-3 border-t border-white/5 pt-3 text-xs italic leading-relaxed text-ink-soft">
-                        {b.insights[0]}
-                      </p>
+                      <div className="mt-3 border-t border-dashed border-rule-strong pt-3">
+                        <p className="eyebrow text-cobalt">Bureau Note</p>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-secondary">{b.insights[0]}</p>
+                      </div>
                     ) : null}
-                    <Link to="/pre-po" className="mt-3 inline-block text-xs font-semibold text-brand-light">
-                      View full score →
+                    <Link to="/pre-po" className="mt-3 inline-block font-mono text-xs font-semibold text-cobalt">
+                      Inspect full dossier →
                     </Link>
                   </Card>
                 ))}
               </div>
 
               <div className="mt-8 flex items-center justify-between">
-                <h2 className="font-display text-lg font-semibold text-ink">Payment history</h2>
+                <h2 className="font-display text-lg text-ink">Payment history</h2>
                 <div className="flex items-center gap-2">
                   <select
                     className="input mt-0 text-xs"
@@ -154,7 +135,7 @@ export function ControlCenter() {
                   </select>
                   <button
                     onClick={() => window.print()}
-                    className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-ink hover:border-white/20"
+                    className="flex items-center gap-1.5 rounded-[3px] border border-rule-hairline bg-paper-inset px-3 py-1.5 text-xs font-semibold text-ink hover:border-ink"
                   >
                     <Download size={13} /> Export
                   </button>
@@ -162,7 +143,7 @@ export function ControlCenter() {
               </div>
               <Card className="mt-3 max-h-[480px] overflow-y-auto p-0">
                 <table className="w-full text-left text-xs">
-                  <thead className="sticky top-0 bg-base-raised text-ink-soft">
+                  <thead className="sticky top-0 bg-paper-sheet text-ink-secondary">
                     <tr>
                       <th className="px-4 py-2 font-medium">Invoice</th>
                       <th className="px-4 py-2 font-medium">Buyer</th>
@@ -173,14 +154,14 @@ export function ControlCenter() {
                   </thead>
                   <tbody>
                     {history.map((row) => (
-                      <tr key={row.invoice_no} className="border-t border-white/5">
+                      <tr key={row.invoice_no} className="border-t border-rule-hairline">
                         <td className="px-4 py-2 font-mono text-ink">{row.invoice_no}</td>
-                        <td className="px-4 py-2 text-ink-soft">{row.buyer_name}</td>
+                        <td className="px-4 py-2 text-ink-secondary">{row.buyer_name}</td>
                         <td className="px-4 py-2 font-mono text-ink">{formatRupees(row.value)}</td>
                         <td className="px-4 py-2">
                           <Tag tone={row.status === 'PAID' ? 'up' : 'warn'}>{row.status}</Tag>
                         </td>
-                        <td className="px-4 py-2 font-mono text-ink-soft">
+                        <td className="px-4 py-2 font-mono text-ink-secondary">
                           {row.status === 'PAID' ? `${row.days_to_pay}d` : `${row.days_elapsed}d so far`}
                         </td>
                       </tr>

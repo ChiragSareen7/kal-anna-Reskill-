@@ -37,8 +37,8 @@ function DropZone({
         if (file) onFile(file)
       }}
       onClick={() => inputRef.current?.click()}
-      className={`flex min-h-[160px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition ${
-        dragging ? 'border-brand bg-brand/5' : 'border-white/15 bg-white/[0.02] hover:border-white/25'
+      className={`flex min-h-[160px] cursor-pointer flex-col items-center justify-center rounded-[4px] border-2 border-dashed px-4 py-6 text-center transition ${
+        dragging ? 'border-cobalt bg-cobalt/5' : 'border-rule-strong bg-paper-inset hover:border-ink'
       }`}
     >
       <input
@@ -52,9 +52,9 @@ function DropZone({
         }}
       />
       <p className="font-display font-semibold text-ink">{title}</p>
-      <p className="mt-1 text-xs text-ink-soft">{hint}</p>
+      <p className="mt-1 text-xs text-ink-secondary">{hint}</p>
       {result ? (
-        <div className="mt-3 w-full rounded-md bg-white/5 px-3 py-2 text-left text-xs">
+        <div className="mt-3 w-full rounded-md bg-paper-inset px-3 py-2 text-left text-xs">
           <p className="font-mono text-ink">{result.label}</p>
           {result.dropped_row_count > 0 ? (
             <p className="mt-1 text-down">{result.dropped_row_count} row(s) had readable errors</p>
@@ -152,8 +152,10 @@ export function Upload() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
-      <h1 className="font-display text-3xl font-bold text-ink">Upload your files</h1>
-      <p className="mt-1 text-ink-soft">GSTR-1 JSON and your bank statement CSV. We accept only these two formats.</p>
+      <h1 className="font-display text-4xl text-ink">Upload your files</h1>
+      <p className="mt-1 text-ink-secondary">
+        GSTR-1 JSON and your bank statement CSV. We accept only these two formats.
+      </p>
 
       <div className="mt-5">
         <SecondaryButton onClick={loadHeroSample}>Load hero sample</SecondaryButton>
@@ -188,13 +190,13 @@ export function Upload() {
         {running ? (
           <div>
             <p className="font-display font-semibold">Running reconciliation…</p>
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-paper-inset">
               <div className="h-full bg-gradient-to-r from-brand to-up" style={{ width: `${progress * 100}%` }} />
             </div>
           </div>
         ) : (
           <div className="flex items-center justify-between">
-            <p className="text-sm text-ink-soft">
+            <p className="text-sm text-ink-secondary">
               {ready ? 'Ready to run the matching engine.' : 'Load the hero sample or drop both files to continue.'}
             </p>
             <PrimaryButton disabled={!ready} onClick={runReconciliation}>

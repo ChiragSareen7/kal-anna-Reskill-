@@ -3,8 +3,9 @@ import { api, ApiError, type BuyerScoreWithHistogram, type Buyer } from '../lib/
 import { HERO_BUYER_GSTIN } from '../app/DemoContext'
 import { Card, PrimaryButton, Tag, AsOfNote, Banner } from '../components/ui'
 import { AiInsightsCard } from '../components/AiInsightsCard'
-import { ScoreDial } from '../components/ScoreDial'
-import { formatPercent, scoreBandLabel } from '../lib/format'
+import { VernierGauge } from '../components/VernierGauge'
+import { Stamp } from '../components/Stamp'
+import { formatPercent, stampForBand } from '../lib/format'
 
 export function PrePoCheck() {
   const [gstin, setGstin] = useState(HERO_BUYER_GSTIN)
@@ -33,8 +34,8 @@ export function PrePoCheck() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 lg:px-8">
-      <h1 className="font-display text-3xl font-bold text-ink">Check a buyer before you accept the PO</h1>
-      <p className="mt-1 text-ink-soft">
+      <h1 className="font-display text-4xl text-ink">Check a buyer before you accept the PO</h1>
+      <p className="mt-1 text-ink-secondary">
         Enter the buyer's GSTIN, or pick a known one. Try an unknown GSTIN to see the honest "not enough data" state.
       </p>
 
@@ -51,7 +52,7 @@ export function PrePoCheck() {
             <button
               key={b.gstin}
               onClick={() => setGstin(b.gstin)}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-ink-soft transition hover:border-white/20 hover:text-ink"
+              className="rounded-full border border-rule-hairline bg-paper-inset px-3 py-1 font-mono text-xs text-ink-secondary transition hover:border-ink hover:text-ink"
             >
               {b.name}
             </button>
@@ -70,11 +71,19 @@ export function PrePoCheck() {
       {result ? (
         <>
           <Card className="mt-6 flex flex-col items-center text-center">
-            <h2 className="font-display text-xl font-bold">{result.score.buyer_name}</h2>
-            <ScoreDial score={result.score.score} label={scoreBandLabel(result.score.band)} />
-            <Tag tone={result.score.confidence === 'ESTABLISHED' ? 'up' : 'warn'}>{result.score.confidence}</Tag>
+            <h2 className="font-display text-2xl text-ink">{result.score.buyer_name}</h2>
+            <div className="mt-4 w-full max-w-xs">
+              <VernierGauge score={result.score.score} />
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <Stamp
+                kind={stampForBand(result.score.band, result.score.median_days).kind}
+                text={stampForBand(result.score.band, result.score.median_days).text}
+              />
+              <Tag tone={result.score.confidence === 'ESTABLISHED' ? 'up' : 'warn'}>{result.score.confidence}</Tag>
+            </div>
             {result.score.pct_within_45 != null ? (
-              <p className="mt-3 text-sm text-ink-soft">
+              <p className="mt-3 text-sm text-ink-secondary">
                 {formatPercent(result.score.pct_within_45)} of invoices paid within 45 days
               </p>
             ) : null}

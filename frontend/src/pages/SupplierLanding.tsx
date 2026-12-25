@@ -38,33 +38,33 @@ export function SupplierLanding() {
           <span className="inline-flex items-center gap-2 rounded-full border border-up/30 bg-up/10 px-3 py-1 text-xs font-semibold text-up">
             <Banknote size={13} strokeWidth={2} /> Free, forever
           </span>
-          <h1 className="mt-5 font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
+          <h1 className="mt-5 font-display text-4xl leading-tight text-ink sm:text-5xl">
             Get paid on time, or price in the wait.
           </h1>
-          <p className="mt-5 max-w-lg text-lg text-ink-soft">
+          <p className="mt-5 max-w-lg text-lg text-ink-secondary">
             Upload your invoices and bank statement once. From then on, every buyer you sell to has a real,
             bank-verified Payer Score - and you have the numbers to back a better quote, or a harder conversation.
           </p>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {HIGHLIGHTS.map((h) => (
-              <div key={h.title} className="glass rounded-xl p-5">
+              <div key={h.title} className="glass rounded-[4px] p-5">
                 <h.icon size={18} strokeWidth={1.75} className="text-up" />
-                <h3 className="mt-3 font-display text-sm font-semibold text-ink">{h.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{h.body}</p>
+                <h3 className="mt-3 font-display text-base text-ink">{h.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{h.body}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="glass rounded-2xl p-7">
-          <p className="font-mono text-xs uppercase tracking-wider text-ink-soft">
+        <div className="glass rounded-[4px] p-7">
+          <p className="font-mono text-xs uppercase tracking-wider text-ink-secondary">
             Demo sign-up - nothing is sent anywhere
           </p>
-          <h2 className="mt-2 font-display text-xl font-bold text-ink">Start your free account</h2>
+          <h2 className="mt-2 font-display text-2xl text-ink">Start your free account</h2>
           <div className="mt-6 space-y-4">
             <label className="block">
-              <span className="text-sm font-medium text-ink-soft">Your name</span>
+              <span className="text-sm font-medium text-ink-secondary">Your name</span>
               <input
                 className="input"
                 placeholder="e.g. Rakesh Sharma"
@@ -73,7 +73,7 @@ export function SupplierLanding() {
               />
             </label>
             <label className="block">
-              <span className="text-sm font-medium text-ink-soft">Company</span>
+              <span className="text-sm font-medium text-ink-secondary">Company</span>
               <select className="input" value={company} onChange={(e) => setCompany(e.target.value)}>
                 <option>Shree Precision Auto</option>
                 <option>Noida Gears &amp; Forgings</option>
@@ -86,7 +86,7 @@ export function SupplierLanding() {
           >
             Continue <ArrowRight size={16} />
           </PrimaryButton>
-          <p className="mt-4 flex items-center gap-1.5 text-xs text-ink-soft">
+          <p className="mt-4 flex items-center gap-1.5 text-xs text-ink-secondary">
             <ShieldCheck size={13} /> Two minutes. No manual paperwork. Consent is simulated for this demo.
           </p>
         </div>

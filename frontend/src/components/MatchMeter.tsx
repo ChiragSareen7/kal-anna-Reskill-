@@ -39,17 +39,16 @@ export function MatchMeter({ matched, total, segments = 20 }: MatchMeterProps) {
     <div>
       <div className="flex items-end gap-2">
         <span className="font-mono text-4xl font-bold tabular-nums text-ink">{count}</span>
-        <span className="pb-1 font-mono text-lg text-ink-soft">/ {total} matched</span>
+        <span className="pb-1 font-mono text-lg text-ink-secondary">/ {total} matched</span>
       </div>
       <div className="mt-3 flex gap-[3px]">
         {Array.from({ length: segments }).map((_, i) => (
           <div
             key={i}
-            className="h-5 flex-1 rounded-[2px] border border-white/10"
+            className="h-5 flex-1 rounded-[2px] border border-rule-hairline"
             style={{
-              backgroundColor: i < filledSegments ? '#22D3A6' : 'rgba(255,255,255,0.03)',
-              boxShadow: i < filledSegments ? '0 0 8px -1px rgba(34,211,166,0.6)' : 'none',
-              transition: reducedMotion ? 'none' : 'background-color 120ms linear, box-shadow 120ms linear',
+              backgroundColor: i < filledSegments ? '#136149' : '#EFECE3',
+              transition: reducedMotion ? 'none' : 'background-color 120ms linear',
             }}
           />
         ))}

@@ -70,7 +70,7 @@ test('control center shows a multi-buyer supplier overview', async ({ page }) =>
 test('buyer center shows a multi-supplier overview with tax figures', async ({ page }) => {
   await page.goto('/buyer-center')
   await expect(page.getByText('Your suppliers')).toBeVisible({ timeout: 10_000 })
-  await expect(page.getByText('Tax deferred if unpaid at year-end')).toBeVisible()
+  await expect(page.getByText('Tax deferred (37(2)(g))')).toBeVisible()
 })
 
 test('unified top nav dropdowns reach every section', async ({ page }) => {

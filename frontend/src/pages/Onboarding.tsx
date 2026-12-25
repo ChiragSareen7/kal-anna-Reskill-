@@ -33,24 +33,24 @@ export function Onboarding() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 lg:px-8">
-      <h1 className="font-display text-3xl font-bold text-ink">Supplier onboarding</h1>
-      <p className="mt-1 text-ink-soft">Free. Two minutes. No manual paperwork.</p>
+      <h1 className="font-display text-4xl text-ink">Supplier onboarding</h1>
+      <p className="mt-1 text-ink-secondary">Free. Two minutes. No manual paperwork.</p>
 
       <div className="mt-6 flex gap-2">
         {[1, 2, 3].map((n) => (
-          <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= step ? 'bg-brand' : 'bg-white/10'}`} />
+          <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= step ? 'bg-brand' : 'bg-paper-inset'}`} />
         ))}
       </div>
 
       {step === 1 ? (
         <Card className="mt-6">
-          <h2 className="font-display text-lg font-semibold">Step 1 - Who are you?</h2>
-          <label className="mt-4 block text-sm font-medium text-ink-soft">Supplier</label>
+          <h2 className="font-display text-lg">Step 1 - Who are you?</h2>
+          <label className="mt-4 block text-sm font-medium text-ink-secondary">Supplier</label>
           <select className="input" value={supplierName} onChange={(e) => setSupplierName(e.target.value)}>
             <option>Shree Precision Auto (Micro)</option>
             <option>Noida Gears &amp; Forgings (Small)</option>
           </select>
-          <label className="mt-4 block text-sm font-medium text-ink-soft">GSTIN</label>
+          <label className="mt-4 block text-sm font-medium text-ink-secondary">GSTIN</label>
           <input className="input" value={gstin} onChange={(e) => setGstin(e.target.value)} />
           <div className="mt-6 flex justify-end">
             <PrimaryButton onClick={() => setStep(2)}>Continue</PrimaryButton>
@@ -60,8 +60,8 @@ export function Onboarding() {
 
       {step === 2 ? (
         <Card className="mt-6">
-          <h2 className="font-display text-lg font-semibold">Step 2 - Connect your bank</h2>
-          <p className="mt-2 text-sm text-ink-soft">
+          <h2 className="font-display text-lg">Step 2 - Connect your bank</h2>
+          <p className="mt-2 text-sm text-ink-secondary">
             Simulated AA consent. Production runs via our NBFC partner's FIU.
           </p>
           <div className="mt-4 flex justify-end gap-3">
@@ -84,8 +84,8 @@ export function Onboarding() {
 
       {step === 3 ? (
         <Card className="mt-6">
-          <h2 className="font-display text-lg font-semibold">Step 3 - Upload your files</h2>
-          <p className="mt-2 text-sm text-ink-soft">GSTR-1 JSON and your bank statement CSV.</p>
+          <h2 className="font-display text-lg">Step 3 - Upload your files</h2>
+          <p className="mt-2 text-sm text-ink-secondary">GSTR-1 JSON and your bank statement CSV.</p>
           <div className="mt-6 flex justify-end">
             <PrimaryButton onClick={() => navigate('/upload')}>Go to upload</PrimaryButton>
           </div>
@@ -94,15 +94,13 @@ export function Onboarding() {
 
       {consentOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm">
-          <div className="glass w-full max-w-sm rounded-2xl p-6 shadow-card">
-            <p className="font-mono text-xs uppercase tracking-wider text-brand-light">
-              Simulated · Account Aggregator
-            </p>
-            <h3 className="mt-2 font-display text-xl font-bold">{CONSENT_SCREENS[consentScreen].title}</h3>
-            <p className="mt-2 text-sm text-ink-soft">{CONSENT_SCREENS[consentScreen].body}</p>
+          <div className="glass w-full max-w-sm rounded-[4px] p-6 shadow-stack">
+            <p className="font-mono text-xs uppercase tracking-wider text-cobalt">Simulated · Account Aggregator</p>
+            <h3 className="mt-2 font-display text-xl">{CONSENT_SCREENS[consentScreen].title}</h3>
+            <p className="mt-2 text-sm text-ink-secondary">{CONSENT_SCREENS[consentScreen].body}</p>
             <div className="mt-5 flex justify-end">
               {consentScreen < CONSENT_SCREENS.length - 1 ? (
-                <span className="text-xs text-ink-soft">Continuing…</span>
+                <span className="text-xs text-ink-secondary">Continuing…</span>
               ) : (
                 <PrimaryButton
                   onClick={() => {
