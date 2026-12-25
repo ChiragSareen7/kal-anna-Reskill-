@@ -150,3 +150,28 @@ def unmatched_queue(session: Session, status: str | None = None) -> list[Unmatch
     if status:
         stmt = stmt.where(UnmatchedQueueRow.status == status)
     return list(session.scalars(stmt))
+
+
+def invoices_for_supplier(session: Session, supplier_gstin: str) -> list[InvoiceRow]:
+    """Every invoice this supplier has raised, across every buyer - the
+    data behind the multi-buyer Supplier Control Center."""
+    stmt = select(InvoiceRow).where(InvoiceRow.supplier_gstin == supplier_gstin)
+    return list(session.scalars(stmt))
+
+
+def recent_paid_invoices(session: Session, limit: int = 25) -> list[InvoiceRow]:
+    """Most-recently-paid invoices across every buyer and supplier, for the
+    live activity feed. Real data (actual paid_date values), not randomised."""
+    stmt = (
+        select(InvoiceRow)
+        .where(InvoiceRow.status == "PAID", InvoiceRow.paid_date.is_not(None))
+        .order_by(InvoiceRow.paid_date.desc())
+        .limit(limit)
+    )
+    return list(session.scalars(stmt))
+
+
+def all_unpaid_invoices(session: Session) -> list[InvoiceRow]:
+    """Unpaid invoices across every buyer - used for notifications (overdue
+    alerts) without needing a buyer_gstin filter."""
+    return list(session.scalars(select(InvoiceRow).where(InvoiceRow.status == "UNPAID")))

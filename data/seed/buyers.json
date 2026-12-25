@@ -4,5 +4,17 @@
     "name": "Apex Auto OEM Ltd (Demo)",
     "location": "Greater Noida, UP",
     "sector": "Auto OEM (anchor)"
+  },
+  {
+    "gstin": "09EBBFD6392C1ZD",
+    "name": "Varun Precision Industries Ltd (Demo)",
+    "location": "Chakan, Pune, MH",
+    "sector": "Industrial Equipment (anchor)"
+  },
+  {
+    "gstin": "09ABBEB8160C1ZR",
+    "name": "NorthStar Engineering Pvt Ltd (Demo)",
+    "location": "Bhosari, Pune, MH",
+    "sector": "Industrial Equipment (anchor)"
   }
 ]

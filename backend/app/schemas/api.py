@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from app.core.parsers import RowError
 from app.core.quotes import BufferResult
 from app.core.tax import EarlyPayPreview
-from app.schemas.domain import BuyerScore, CFOTaxRiskAlert
+from app.schemas.domain import BuyerScore, BuyerScoreConfidence, CFOTaxRiskAlert, ScoreBand
 
 
 class ErrorDetail(BaseModel):
@@ -105,6 +105,7 @@ class HistogramBucket(BaseModel):
 class BuyerScoreWithHistogram(BaseModel):
     score: BuyerScore
     histogram: list[HistogramBucket]
+    insights: list[str] = Field(default_factory=list)
 
 
 class MethodMetricsResponse(BaseModel):
@@ -114,3 +115,59 @@ class MethodMetricsResponse(BaseModel):
     legal_basis: dict[str, str]
     minimum_n: dict[str, int]
     data_as_of: str
+
+
+class LeaderboardEntry(BaseModel):
+    gstin: str
+    name: str
+    sector: str
+    score: int
+    band: ScoreBand
+    confidence: BuyerScoreConfidence
+    n_suppliers: int
+
+
+class SupplierBuyerSummary(BaseModel):
+    buyer_gstin: str
+    buyer_name: str
+    score: int
+    band: ScoreBand
+    confidence: BuyerScoreConfidence
+    outstanding_amount: float
+    paid_invoice_count: int
+    open_invoice_count: int
+    insights: list[str]
+
+
+class SupplierPaymentRow(BaseModel):
+    invoice_no: str
+    buyer_name: str
+    value: float
+    status: str
+    days_to_pay: int | None
+    days_elapsed: int | None
+    paid_date: str | None
+
+
+class SupplierOverviewResponse(BaseModel):
+    supplier_gstin: str
+    supplier_name: str
+    total_outstanding: float
+    total_paid_amount: float
+    total_invoice_count: int
+    buyers: list[SupplierBuyerSummary]
+    payment_history: list[SupplierPaymentRow]
+
+
+class ActivityEvent(BaseModel):
+    id: str
+    kind: str
+    text: str
+    amount: float
+    date: str
+
+
+class Notification(BaseModel):
+    id: str
+    severity: str  # info | warning | critical
+    text: str

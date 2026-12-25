@@ -18,12 +18,10 @@ from app import ai_cache, repo
 from app.config import get_config
 from app.core.parsers import parse_bank_csv_rows, parse_gstr1_bundle
 from app.core.reconcile import AMOUNT_EPSILON, run_reconciliation
-from app.core.scoring import compute_score
 from app.db.models import CreditNoteRow, InvoiceRow, UnmatchedQueueRow
 from app.db.session import get_db
 from app.schemas.api import MatchedRow, ReconcileRunResponse, UnmatchedQueueItem
-from app.schemas.config import AppConfig
-from app.schemas.domain import BuyerScore
+from app.scoring_service import compute_buyer_score
 from app.security import reconcile_rate_limiter
 
 router = APIRouter(prefix="/api/reconcile", tags=["reconcile"])
@@ -138,7 +136,11 @@ def run(payload: ReconcileRunRequest, request: Request, session: Session = Depen
     repo.set_demo_stage(session, "established")
     session.commit()
 
-    score = _recompute_score(session, buyer_gstin, config) if buyer_gstin else None
+    score = None
+    if buyer_gstin:
+        buyer_row = repo.get_buyer(session, buyer_gstin)
+        if buyer_row is not None:
+            score = compute_buyer_score(session, buyer_row, config)
     match_rate = len(matched_invoice_nos) / len(parsed_gstr1.invoices) if parsed_gstr1.invoices else 0.0
 
     return ReconcileRunResponse(
@@ -148,27 +150,6 @@ def run(payload: ReconcileRunRequest, request: Request, session: Session = Depen
         match_rate=round(match_rate, 4),
         buyer_score=score,
         demo_stage="established",
-    )
-
-
-def _recompute_score(session: Session, buyer_gstin: str, config: AppConfig) -> BuyerScore:
-    buyer = repo.get_buyer(session, buyer_gstin)
-    paid, open_ = repo.scoring_trails(session, buyer_gstin, config.demo_as_of_date, include_all_suppliers=True)
-    return compute_score(
-        buyer_gstin=buyer_gstin,
-        buyer_name=buyer.name if buyer else "Apex Auto OEM Ltd (Demo)",
-        paid_trails=paid,
-        open_trails=open_,
-        as_of=config.demo_as_of_date,
-        half_life_days=config.score_params.half_life_days,
-        supplier_weight_cap=config.score_params.supplier_weight_cap,
-        shrinkage_k=config.score_params.shrinkage_k,
-        score_min=config.score_params.score_min,
-        score_max=config.score_params.score_max,
-        sector_prior_score=config.score_params.sector_prior_score,
-        min_suppliers=config.minimum_n.suppliers,
-        min_invoices=config.minimum_n.invoices,
-        methodology_version=config.methodology_version,
     )
 
 

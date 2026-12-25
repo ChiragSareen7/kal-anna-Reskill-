@@ -8,10 +8,11 @@ from sqlalchemy.orm import Session
 
 from app import repo
 from app.config import get_config
-from app.core.scoring import compute_score
+from app.core.insights import generate_insights
 from app.db.session import get_db
-from app.schemas.api import BuyerScoreWithHistogram, HistogramBucket
+from app.schemas.api import BuyerScoreWithHistogram, HistogramBucket, LeaderboardEntry
 from app.schemas.domain import Buyer
+from app.scoring_service import compute_buyer_score, visibility_for_buyer
 
 HISTOGRAM_BUCKETS = [(0, 15), (15, 30), (30, 45), (45, 60), (60, 90), (90, 120), (120, None)]
 
@@ -35,6 +36,27 @@ def list_buyers(session: Session = Depends(get_db)) -> list[Buyer]:
     return [Buyer(gstin=b.gstin, name=b.name, location=b.location, sector=b.sector) for b in repo.list_buyers(session)]
 
 
+@router.get("/leaderboard", response_model=list[LeaderboardEntry])
+def leaderboard(session: Session = Depends(get_db)) -> list[LeaderboardEntry]:
+    config = get_config()
+    entries = []
+    for buyer in repo.list_buyers(session):
+        score = compute_buyer_score(session, buyer, config)
+        entries.append(
+            LeaderboardEntry(
+                gstin=buyer.gstin,
+                name=buyer.name,
+                sector=buyer.sector,
+                score=score.score,
+                band=score.band,
+                confidence=score.confidence,
+                n_suppliers=score.n_suppliers,
+            )
+        )
+    entries.sort(key=lambda e: e.score, reverse=True)
+    return entries
+
+
 @router.get("/{gstin}/score", response_model=BuyerScoreWithHistogram)
 def buyer_score(gstin: str, session: Session = Depends(get_db)) -> BuyerScoreWithHistogram:
     buyer = repo.get_buyer(session, gstin)
@@ -44,23 +66,8 @@ def buyer_score(gstin: str, session: Session = Depends(get_db)) -> BuyerScoreWit
             detail={"code": "NOT_ENOUGH_DATA", "message": "Not enough verified data. Score available after 3 suppliers.", "details": []},
         )
     config = get_config()
-    stage = repo.get_demo_stage(session)
-    paid, open_ = repo.scoring_trails(session, gstin, config.demo_as_of_date, include_all_suppliers=(stage == "established"))
-    score = compute_score(
-        buyer_gstin=gstin,
-        buyer_name=buyer.name,
-        paid_trails=paid,
-        open_trails=open_,
-        as_of=config.demo_as_of_date,
-        half_life_days=config.score_params.half_life_days,
-        supplier_weight_cap=config.score_params.supplier_weight_cap,
-        shrinkage_k=config.score_params.shrinkage_k,
-        score_min=config.score_params.score_min,
-        score_max=config.score_params.score_max,
-        sector_prior_score=config.score_params.sector_prior_score,
-        min_suppliers=config.minimum_n.suppliers,
-        min_invoices=config.minimum_n.invoices,
-        methodology_version=config.methodology_version,
-    )
+    score = compute_buyer_score(session, buyer, config)
+    paid, _ = repo.scoring_trails(session, gstin, config.demo_as_of_date, include_all_suppliers=visibility_for_buyer(session, gstin))
     histogram = _build_histogram([p.days_to_pay for p in paid])
-    return BuyerScoreWithHistogram(score=score, histogram=histogram)
+    insights = generate_insights(score)
+    return BuyerScoreWithHistogram(score=score, histogram=histogram, insights=insights)

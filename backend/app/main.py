@@ -11,7 +11,21 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import buyers, cfo, config_api, demo, health, method, quotes, reconciliation, simulate, uploads
+from app.api import (
+    activity,
+    buyers,
+    cfo,
+    config_api,
+    demo,
+    health,
+    method,
+    notifications,
+    quotes,
+    reconciliation,
+    simulate,
+    suppliers,
+    uploads,
+)
 from app.security import SecurityHeadersMiddleware
 
 logger = logging.getLogger("kal_aana")
@@ -29,7 +43,21 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-for router in (health, config_api, buyers, uploads, reconciliation, quotes, cfo, simulate, method, demo):
+for router in (
+    health,
+    config_api,
+    buyers,
+    uploads,
+    reconciliation,
+    quotes,
+    cfo,
+    simulate,
+    method,
+    demo,
+    suppliers,
+    activity,
+    notifications,
+):
     app.include_router(router.router)
 
 

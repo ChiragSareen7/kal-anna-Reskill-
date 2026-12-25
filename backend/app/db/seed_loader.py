@@ -81,6 +81,7 @@ SUPPLIERS: list[SupplierSpec] = [
 DELAY_PROFILES = {
     "prompt": {"prompt_share": 0.55, "fast_mean": 32, "fast_sd": 7, "slow_mean": 70, "slow_sd": 12},
     "typical": {"prompt_share": 0.18, "fast_mean": 34, "fast_sd": 7, "slow_mean": 90, "slow_sd": 14},
+    "moderate": {"prompt_share": 0.38, "fast_mean": 33, "fast_sd": 7, "slow_mean": 85, "slow_sd": 13},
     "slow": {"prompt_share": 0.08, "fast_mean": 36, "fast_sd": 6, "slow_mean": 100, "slow_sd": 16},
 }
 
@@ -238,6 +239,113 @@ def build_invoices(suppliers: dict[str, dict], as_of: date) -> tuple[list[dict],
         )
 
     return history, at_risk
+
+
+@dataclass
+class BuyerSpec:
+    """A second (or third) fictional buyer, for the multi-buyer Supplier
+    Control Center. Unlike Apex, these don't participate in the
+    PROVISIONAL->ESTABLISHED live-upload narrative - all their suppliers'
+    trails are visible from the start, so their scores are just genuinely
+    computed, different-flavoured comparison points."""
+
+    key: str
+    name: str
+    location: str
+    sector: str
+    supplier_keys: list[str]
+    delay_profile: str
+    paid_invoice_count_per_supplier: int
+    at_risk_count: int
+
+
+EXTRA_BUYERS: list[BuyerSpec] = [
+    BuyerSpec(
+        key="varun_precision",
+        name="Varun Precision Industries Ltd (Demo)",
+        location="Chakan, Pune, MH",
+        sector="Industrial Equipment (anchor)",
+        supplier_keys=["shree_precision", "ecotech_stamping", "sector62_wire", "hindon_logistics", "gagan_auto"],
+        delay_profile="prompt",
+        paid_invoice_count_per_supplier=40,
+        at_risk_count=2,
+    ),
+    BuyerSpec(
+        key="northstar_engineering",
+        name="NorthStar Engineering Pvt Ltd (Demo)",
+        location="Bhosari, Pune, MH",
+        sector="Industrial Equipment (anchor)",
+        supplier_keys=["noida_gears", "phase_ii_die", "dadri_rubber", "surajpur_machining", "yamuna_castings"],
+        delay_profile="moderate",
+        paid_invoice_count_per_supplier=40,
+        at_risk_count=2,
+    ),
+]
+
+
+def build_extra_buyers(suppliers: dict[str, dict], as_of: date) -> list[dict]:
+    """Returns one dict per extra buyer: {gstin, name, location, sector,
+    history: [...], at_risk: [...]} - same row shapes as Apex's, but in
+    their own invoice-number namespace so nothing collides."""
+    rng = random.Random(RNG_SEED + 100)
+    window_days = (date(2026, 11, 1) - HISTORY_START).days
+    out: list[dict] = []
+
+    for spec in EXTRA_BUYERS:
+        gstin = generate_gstin(spec.name)
+        profile = DELAY_PROFILES[spec.delay_profile]
+        history: list[dict] = []
+        at_risk: list[dict] = []
+        prefix = spec.key[:3].upper()
+
+        for supplier_key in spec.supplier_keys:
+            for i in range(spec.paid_invoice_count_per_supplier):
+                offset = rng.randint(0, window_days)
+                invoice_date = HISTORY_START + timedelta(days=offset)
+                days_to_pay = draw_days_to_pay(rng, profile)
+                paid_date = invoice_date + timedelta(days=days_to_pay)
+                if paid_date > as_of:
+                    paid_date = as_of - timedelta(days=rng.randint(1, 30))
+                    days_to_pay = (paid_date - invoice_date).days
+                value = round(rng.uniform(3_00_000, 25_00_000), 2)
+                history.append(
+                    {
+                        "invoice_no": f"{prefix}/{supplier_key.upper()[:4]}/H{i:04d}",
+                        "supplier": supplier_key,
+                        "invoice_date": invoice_date.isoformat(),
+                        "acceptance_date": invoice_date.isoformat(),
+                        "value": value,
+                        "paid_date": paid_date.isoformat(),
+                        "days_to_pay": days_to_pay,
+                    }
+                )
+
+            for j in range(spec.at_risk_count):
+                elapsed = rng.choice([10, 20, 30, 38])
+                acceptance_date = as_of - timedelta(days=elapsed)
+                value = round(rng.uniform(5_00_000, 20_00_000), 2)
+                at_risk.append(
+                    {
+                        "invoice_no": f"{prefix}/{supplier_key.upper()[:4]}/X{j:03d}",
+                        "supplier": supplier_key,
+                        "invoice_date": acceptance_date.isoformat(),
+                        "acceptance_date": acceptance_date.isoformat(),
+                        "value": value,
+                    }
+                )
+
+        out.append(
+            {
+                "gstin": gstin,
+                "name": spec.name,
+                "location": spec.location,
+                "sector": spec.sector,
+                "history": history,
+                "at_risk": at_risk,
+            }
+        )
+
+    return out
 
 
 def build_hero_upload(suppliers: dict[str, dict], as_of: date) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
@@ -419,9 +527,13 @@ def generate_fixtures() -> dict:
     udyam = build_udyam_cache(suppliers)
     history, at_risk = build_invoices(suppliers, as_of)
     gstr1_bundle, bank_rows, hero_invoices, credit_notes = build_hero_upload(suppliers, as_of)
+    extra_buyers = build_extra_buyers(suppliers, as_of)
 
     SEED_DIR.mkdir(parents=True, exist_ok=True)
-    write_json("buyers.json", [{"gstin": BUYER_GSTIN, "name": BUYER_NAME, "location": "Greater Noida, UP", "sector": "Auto OEM (anchor)"}])
+    all_buyers_json = [
+        {"gstin": BUYER_GSTIN, "name": BUYER_NAME, "location": "Greater Noida, UP", "sector": "Auto OEM (anchor)"}
+    ] + [{"gstin": b["gstin"], "name": b["name"], "location": b["location"], "sector": b["sector"]} for b in extra_buyers]
+    write_json("buyers.json", all_buyers_json)
     write_json(
         "suppliers.json",
         [
@@ -451,6 +563,7 @@ def generate_fixtures() -> dict:
         "hero_invoices": hero_invoices,
         "hero_credit_notes": credit_notes,
         "bank_rows": bank_rows,
+        "extra_buyers": extra_buyers,
     }
 
 
@@ -520,6 +633,36 @@ def load_into_db(fixtures: dict) -> None:
                     source_batch="seed",
                 )
             )
+
+        for buyer in fixtures["extra_buyers"]:
+            session.add(BuyerRow(gstin=buyer["gstin"], name=buyer["name"], location=buyer["location"], sector=buyer["sector"]))
+            for row in buyer["history"]:
+                session.add(
+                    InvoiceRow(
+                        invoice_no=row["invoice_no"],
+                        buyer_gstin=buyer["gstin"],
+                        supplier_gstin=gstin_by_key[row["supplier"]],
+                        invoice_date=date.fromisoformat(row["invoice_date"]),
+                        acceptance_date=date.fromisoformat(row["acceptance_date"]),
+                        value=row["value"],
+                        status="PAID",
+                        paid_date=date.fromisoformat(row["paid_date"]),
+                        source_batch="seed",
+                    )
+                )
+            for row in buyer["at_risk"]:
+                session.add(
+                    InvoiceRow(
+                        invoice_no=row["invoice_no"],
+                        buyer_gstin=buyer["gstin"],
+                        supplier_gstin=gstin_by_key[row["supplier"]],
+                        invoice_date=date.fromisoformat(row["invoice_date"]),
+                        acceptance_date=date.fromisoformat(row["acceptance_date"]),
+                        value=row["value"],
+                        status="UNPAID",
+                        source_batch="seed",
+                    )
+                )
 
         # Note: the hero_upload invoices and credit note are deliberately
         # NOT pre-seeded here. They are written to data/seed/gstr1_hero.json
