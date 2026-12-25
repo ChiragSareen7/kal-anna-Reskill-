@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from './app/Layout'
-import { MarketingLayout } from './app/MarketingLayout'
 import { Landing } from './pages/Landing'
 import { SupplierLanding } from './pages/SupplierLanding'
 import { CfoLanding } from './pages/CfoLanding'
@@ -11,6 +10,7 @@ import { Upload } from './pages/Upload'
 import { Reconcile } from './pages/Reconcile'
 import { SupplierScore } from './pages/SupplierScore'
 import { ControlCenter } from './pages/ControlCenter'
+import { BuyerCenter } from './pages/BuyerCenter'
 import { Leaderboard } from './pages/Leaderboard'
 import { QuoteBuilder } from './pages/QuoteBuilder'
 import { PrePoCheck } from './pages/PrePoCheck'
@@ -47,17 +47,15 @@ function page(node: ReactNode) {
 export default function App() {
   return (
     <Routes>
-      <Route element={<MarketingLayout />}>
+      <Route element={<Layout />}>
         <Route path="/" element={page(<Landing />)} />
         <Route path="/suppliers" element={page(<SupplierLanding />)} />
         <Route path="/for-cfos" element={page(<CfoLanding />)} />
-      </Route>
-
-      <Route element={<Layout />}>
         <Route path="/onboard" element={page(<Onboarding />)} />
         <Route path="/upload" element={page(<Upload />)} />
         <Route path="/reconcile" element={page(<Reconcile />)} />
         <Route path="/control-center" element={page(<ControlCenter />)} />
+        <Route path="/buyer-center" element={page(<BuyerCenter />)} />
         <Route path="/leaderboard" element={page(<Leaderboard />)} />
         <Route path="/supplier" element={page(<SupplierScore />)} />
         <Route path="/quote" element={page(<QuoteBuilder />)} />

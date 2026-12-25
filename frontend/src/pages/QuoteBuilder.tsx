@@ -31,7 +31,7 @@ export function QuoteBuilder() {
   }, [value, rate, baseline, median, p75])
 
   return (
-    <div className="mx-auto max-w-3xl py-6">
+    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl font-bold text-ink">Quote builder</h1>
       <p className="mt-1 text-ink-soft">Price the delay honestly, before you quote the next order.</p>
 

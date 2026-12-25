@@ -32,7 +32,7 @@ export function PrePoCheck() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl py-6">
+    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl font-bold text-ink">Check a buyer before you accept the PO</h1>
       <p className="mt-1 text-ink-soft">
         Enter the buyer's GSTIN, or pick a known one. Try an unknown GSTIN to see the honest "not enough data" state.

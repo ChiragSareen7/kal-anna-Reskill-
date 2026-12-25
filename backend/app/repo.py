@@ -159,6 +159,13 @@ def invoices_for_supplier(session: Session, supplier_gstin: str) -> list[Invoice
     return list(session.scalars(stmt))
 
 
+def all_invoices_for_buyer(session: Session, buyer_gstin: str) -> list[InvoiceRow]:
+    """Every invoice this buyer has received, across every supplier (paid
+    and unpaid) - the data behind the Buyer Center."""
+    stmt = select(InvoiceRow).where(InvoiceRow.buyer_gstin == buyer_gstin)
+    return list(session.scalars(stmt))
+
+
 def recent_paid_invoices(session: Session, limit: int = 25) -> list[InvoiceRow]:
     """Most-recently-paid invoices across every buyer and supplier, for the
     live activity feed. Real data (actual paid_date values), not randomised."""

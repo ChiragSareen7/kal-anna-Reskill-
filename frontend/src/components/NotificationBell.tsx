@@ -50,7 +50,7 @@ export function NotificationBell() {
         ) : null}
       </button>
       {open ? (
-        <div className="glass absolute right-0 top-full z-30 mt-2 w-80 rounded-xl p-2 shadow-card">
+        <div className="absolute right-0 top-full z-30 mt-2 w-80 rounded-xl border border-white/10 bg-base-raised p-2 shadow-card shadow-black/60">
           <p className="px-2 py-1 text-xs font-semibold uppercase tracking-wider text-ink-soft">Notifications</p>
           {items.length === 0 ? (
             <p className="px-2 py-3 text-sm text-ink-soft">Nothing new.</p>

@@ -26,7 +26,7 @@ export function Leaderboard() {
   }, [])
 
   return (
-    <div className="mx-auto max-w-3xl py-6">
+    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex items-center gap-2">
         <Trophy size={22} className="text-warn" strokeWidth={1.75} />
         <h1 className="font-display text-3xl font-bold text-ink">Buyer leaderboard</h1>

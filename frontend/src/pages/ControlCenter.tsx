@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type Supplier, type SupplierOverviewResponse } from '../lib/api'
 import { ActivityFeed } from '../components/ActivityFeed'
+import { AmountBarChart } from '../components/charts/AmountBarChart'
+import { TrendAreaChart } from '../components/charts/TrendAreaChart'
 import { Card, Tag } from '../components/ui'
 import { formatRupees, scoreBandLabel } from '../lib/format'
 
@@ -35,7 +37,7 @@ export function ControlCenter() {
   const history = overview?.payment_history.filter((p) => filterBuyer === 'all' || p.buyer_name === filterBuyer) ?? []
 
   return (
-    <div className="mx-auto max-w-6xl py-6">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-ink">Control Center</h1>
@@ -72,6 +74,31 @@ export function ControlCenter() {
               <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-ink">
                 {overview.total_invoice_count.toLocaleString('en-IN')}
               </p>
+            </Card>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <Card>
+              <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-ink-soft">
+                Outstanding by buyer
+              </h2>
+              <div className="mt-2">
+                <AmountBarChart
+                  data={overview.buyers.map((b) => ({
+                    name: b.buyer_name.replace(' Ltd (Demo)', '').replace(' Pvt Ltd (Demo)', ''),
+                    amount: b.outstanding_amount,
+                    color: b.band === 'PROMPT_PAYER' ? '#22D3A6' : b.band === 'MODERATE_RISK' ? '#F5B94D' : '#FB5B6E',
+                  }))}
+                />
+              </div>
+            </Card>
+            <Card>
+              <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-ink-soft">
+                Money received, by month
+              </h2>
+              <div className="mt-2">
+                <TrendAreaChart data={overview.monthly_received_trend} color="#22D3A6" />
+              </div>
             </Card>
           </div>
 

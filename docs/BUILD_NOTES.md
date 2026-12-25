@@ -39,6 +39,16 @@ Status as of 2026-12-25. Written before Phase 1, per the build brief's "read fir
 
 All of the above were proposed to the user as an explicit feature list and confirmed (design direction, which features, and "real backend data" for the extra buyers vs. a frontend-only mock) before implementation, per the user's own request to "ask me... approve it" first.
 
+### Follow-up pass: charts, a Buyer Center, and a unified top nav
+
+After seeing the first redesign, the user asked for three more things:
+
+1. **Charts in both control centers.** Added `backend/app/analytics.py` (pure, chart-shaping helpers: `monthly_paid_trend`, `average_days_to_pay`, `latest_payment_date`) and three reusable Recharts wrappers (`components/charts/TrendAreaChart`, `AmountBarChart`, `ScopeDonutChart`). The Supplier Control Center now shows an outstanding-by-buyer bar chart and a money-received-by-month area chart; the Buyer Center shows outstanding-by-supplier, a tax-scope donut, and a money-paid-out-by-month area chart.
+2. **A symmetric Buyer Center** (`/buyer-center`, `GET /api/cfo/{gstin}/overview`) - the buyer-side counterpart to the Supplier Control Center the user explicitly said was missing: every supplier a buyer purchases from (all 14 for Apex, not just the at-risk ones CFO Shield shows), each one's outstanding/paid/avg-days-to-pay/scope, plus the tax totals the user asked for by name ("how much taxes saved" - shown as **deferred**, not saved, per the project's own honesty rule, alongside the non-deductible Section 16 interest accrued).
+3. **One unified top navigation bar for every page.** `MarketingLayout` and the sidebar `Layout` are gone, replaced by a single `components/TopNav.tsx` (two click-to-open dropdowns, "Supplier" and "Buyer CFO", highlighting whichever section the current route belongs to) used by one shell for the entire app, marketing pages included. Every page's root container picked up its own horizontal padding (`px-4 sm:px-6 lg:px-8`) since the shell's `<main>` no longer supplies it.
+
+Verified with a 22/22 Playwright run (new routes, a dedicated Buyer Center assertion, and a nav-dropdown navigation test) and clean ESLint/TypeScript/ruff/mypy.
+
 ## Open [CHECK] / [VERIFY] items (unresolved as of this writing)
 
 | Item | Where it lives | Why it's open |

@@ -32,7 +32,7 @@ export function Onboarding() {
   }, [consentOpen, consentScreen])
 
   return (
-    <div className="mx-auto max-w-2xl py-6">
+    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl font-bold text-ink">Supplier onboarding</h1>
       <p className="mt-1 text-ink-soft">Free. Two minutes. No manual paperwork.</p>
 

@@ -36,7 +36,7 @@ export function Badge() {
   const improved = scoreBeforePayout && after ? after.score > scoreBeforePayout.score : false
 
   return (
-    <div className="mx-auto max-w-3xl py-6">
+    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl font-bold text-ink">Score update</h1>
       <p className="mt-1 text-ink-soft">
         Suppliers get paid faster. Buyers get a score. Kal Aana makes "kal aana" expensive.

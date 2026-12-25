@@ -19,7 +19,7 @@ export function SupplierScore() {
   const belowMinimumN = score.n_suppliers < 5 || score.n_invoices < 30
 
   return (
-    <div className="mx-auto max-w-4xl py-6">
+    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl font-bold text-ink">{score.buyer_name}</h1>
       <p className="mt-1 text-ink-soft">
         {score.median_days != null

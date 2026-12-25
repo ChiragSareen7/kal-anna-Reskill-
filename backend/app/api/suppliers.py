@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app import repo
+from app.analytics import monthly_paid_trend
 from app.config import get_config
 from app.core.insights import generate_insights
 from app.db.session import get_db
@@ -92,4 +93,5 @@ def overview(gstin: str, session: Session = Depends(get_db)) -> SupplierOverview
         total_invoice_count=len(rows),
         buyers=buyer_summaries,
         payment_history=payment_history,
+        monthly_received_trend=monthly_paid_trend(rows),
     )

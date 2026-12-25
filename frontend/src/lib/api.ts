@@ -138,6 +138,11 @@ export interface SupplierPaymentRow {
   paid_date: string | null
 }
 
+export interface MonthlyAmount {
+  month: string
+  amount: number
+}
+
 export interface SupplierOverviewResponse {
   supplier_gstin: string
   supplier_name: string
@@ -146,6 +151,33 @@ export interface SupplierOverviewResponse {
   total_invoice_count: number
   buyers: SupplierBuyerSummary[]
   payment_history: SupplierPaymentRow[]
+  monthly_received_trend: MonthlyAmount[]
+}
+
+export interface BuyerSupplierSummary {
+  supplier_gstin: string
+  supplier_name: string
+  udyam_type: string
+  activity: string
+  scope_flag: 'INCLUDE' | 'REVIEW' | 'EXCLUDE'
+  total_paid: number
+  total_outstanding: number
+  invoice_count: number
+  avg_days_to_pay: number | null
+  last_payment_date: string | null
+}
+
+export interface BuyerOverviewResponse {
+  buyer_gstin: string
+  buyer_name: string
+  total_paid_amount: number
+  total_outstanding: number
+  total_invoice_count: number
+  total_deferral_amount: number
+  total_s16_interest_accrued: number
+  suppliers: BuyerSupplierSummary[]
+  monthly_paid_trend: MonthlyAmount[]
+  scope_breakdown: Record<string, number>
 }
 
 export interface ActivityEvent {
@@ -293,6 +325,7 @@ export const api = {
     post<{ options: BufferOption[] }>('/api/quotes/buffer', body),
 
   cfoAtRisk: (gstin: string) => get<AtRiskResponse>(`/api/cfo/${gstin}/at-risk`),
+  buyerOverview: (gstin: string) => get<BuyerOverviewResponse>(`/api/cfo/${gstin}/overview`),
   earlyPayPreview: (invoiceNos: string[]) =>
     post<EarlyPayPreviewResponse>('/api/cfo/early-pay/preview', { invoice_nos: invoiceNos }),
 

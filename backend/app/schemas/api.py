@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from app.core.parsers import RowError
 from app.core.quotes import BufferResult
 from app.core.tax import EarlyPayPreview
-from app.schemas.domain import BuyerScore, BuyerScoreConfidence, CFOTaxRiskAlert, ScoreBand
+from app.schemas.domain import BuyerScore, BuyerScoreConfidence, CFOTaxRiskAlert, ScopeFlag, ScoreBand
 
 
 class ErrorDetail(BaseModel):
@@ -149,6 +149,11 @@ class SupplierPaymentRow(BaseModel):
     paid_date: str | None
 
 
+class MonthlyAmount(BaseModel):
+    month: str  # "2026-08"
+    amount: float
+
+
 class SupplierOverviewResponse(BaseModel):
     supplier_gstin: str
     supplier_name: str
@@ -157,6 +162,33 @@ class SupplierOverviewResponse(BaseModel):
     total_invoice_count: int
     buyers: list[SupplierBuyerSummary]
     payment_history: list[SupplierPaymentRow]
+    monthly_received_trend: list[MonthlyAmount] = Field(default_factory=list)
+
+
+class BuyerSupplierSummary(BaseModel):
+    supplier_gstin: str
+    supplier_name: str
+    udyam_type: str
+    activity: str
+    scope_flag: ScopeFlag
+    total_paid: float
+    total_outstanding: float
+    invoice_count: int
+    avg_days_to_pay: float | None
+    last_payment_date: str | None
+
+
+class BuyerOverviewResponse(BaseModel):
+    buyer_gstin: str
+    buyer_name: str
+    total_paid_amount: float
+    total_outstanding: float
+    total_invoice_count: int
+    total_deferral_amount: float
+    total_s16_interest_accrued: float
+    suppliers: list[BuyerSupplierSummary]
+    monthly_paid_trend: list[MonthlyAmount] = Field(default_factory=list)
+    scope_breakdown: dict[str, float] = Field(default_factory=dict)
 
 
 class ActivityEvent(BaseModel):

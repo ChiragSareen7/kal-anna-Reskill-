@@ -6,6 +6,7 @@ const APP_ROUTES = [
   '/onboard',
   '/upload',
   '/control-center',
+  '/buyer-center',
   '/supplier',
   '/quote',
   '/pre-po',
@@ -64,4 +65,21 @@ test('buyer leaderboard shows multiple buyers ranked', async ({ page }) => {
 test('control center shows a multi-buyer supplier overview', async ({ page }) => {
   await page.goto('/control-center')
   await expect(page.getByText('Your buyers')).toBeVisible({ timeout: 10_000 })
+})
+
+test('buyer center shows a multi-supplier overview with tax figures', async ({ page }) => {
+  await page.goto('/buyer-center')
+  await expect(page.getByText('Your suppliers')).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText('Tax deferred if unpaid at year-end')).toBeVisible()
+})
+
+test('unified top nav dropdowns reach every section', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Supplier' }).click()
+  await page.getByRole('link', { name: /Control Center/i }).click()
+  await page.waitForURL('**/control-center')
+
+  await page.getByRole('button', { name: 'Buyer CFO' }).click()
+  await page.getByRole('link', { name: /Buyer Center/i }).click()
+  await page.waitForURL('**/buyer-center')
 })
