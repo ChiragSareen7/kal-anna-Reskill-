@@ -1,0 +1,102 @@
+"""SQLAlchemy 2.0 models for demo.db. This is the only place invoice/match
+state is persisted; app.core stays pure and never touches a session."""
+
+from __future__ import annotations
+
+from datetime import date
+
+from sqlalchemy import Float, ForeignKey, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class BuyerRow(Base):
+    __tablename__ = "buyers"
+
+    gstin: Mapped[str] = mapped_column(String, primary_key=True)
+    name: Mapped[str] = mapped_column(String)
+    location: Mapped[str] = mapped_column(String)
+    sector: Mapped[str] = mapped_column(String)
+
+
+class SupplierRow(Base):
+    __tablename__ = "suppliers"
+
+    supplier_id: Mapped[str] = mapped_column(String, primary_key=True)
+    gstin: Mapped[str] = mapped_column(String, unique=True)
+    name: Mapped[str] = mapped_column(String)
+    udyam_type: Mapped[str] = mapped_column(String)
+    activity: Mapped[str] = mapped_column(String)
+    agreed_days: Mapped[int] = mapped_column()
+    written_contract: Mapped[bool] = mapped_column()
+    initially_visible: Mapped[bool] = mapped_column(default=False)
+
+
+class InvoiceRow(Base):
+    __tablename__ = "invoices"
+
+    invoice_no: Mapped[str] = mapped_column(String, primary_key=True)
+    buyer_gstin: Mapped[str] = mapped_column(String, ForeignKey("buyers.gstin"))
+    supplier_gstin: Mapped[str] = mapped_column(String, ForeignKey("suppliers.gstin"))
+    invoice_date: Mapped[date] = mapped_column()
+    acceptance_date: Mapped[date] = mapped_column()
+    acceptance_date_inferred: Mapped[bool] = mapped_column(default=False)
+    value: Mapped[float] = mapped_column(Float)
+    status: Mapped[str] = mapped_column(String)  # PAID | UNPAID
+    paid_date: Mapped[date | None] = mapped_column(nullable=True)
+    tds_pct_applied: Mapped[float] = mapped_column(Float, default=0.0)
+    confidence: Mapped[float] = mapped_column(Float, default=1.0)
+    method: Mapped[str] = mapped_column(String, default="HISTORICAL")
+    source_batch: Mapped[str] = mapped_column(String, default="seed")  # seed | live_upload | simulated_payout
+    matched_txn_id: Mapped[str | None] = mapped_column(nullable=True)
+
+
+class CreditNoteRow(Base):
+    __tablename__ = "credit_notes"
+
+    credit_note_no: Mapped[str] = mapped_column(String, primary_key=True)
+    against_invoice_no: Mapped[str] = mapped_column(String, ForeignKey("invoices.invoice_no"))
+    buyer_gstin: Mapped[str] = mapped_column(String)
+    supplier_gstin: Mapped[str] = mapped_column(String)
+    note_date: Mapped[date] = mapped_column()
+    value: Mapped[float] = mapped_column(Float)
+
+
+class UdyamRecordRow(Base):
+    __tablename__ = "udyam_records"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    gstin: Mapped[str] = mapped_column(String)
+    enterprise_type: Mapped[str] = mapped_column(String)
+    activity: Mapped[str] = mapped_column(String)
+    nic_2digit: Mapped[str] = mapped_column(String)
+    classification_year: Mapped[int] = mapped_column()
+    valid_from: Mapped[date] = mapped_column()
+    valid_to: Mapped[date | None] = mapped_column(nullable=True)
+    surrendered: Mapped[bool] = mapped_column(default=False)
+
+
+class DemoStateRow(Base):
+    """One singleton row tracking where the live demo currently is."""
+
+    __tablename__ = "demo_state"
+
+    id: Mapped[int] = mapped_column(primary_key=True, default=1)
+    stage: Mapped[str] = mapped_column(String, default="initial")  # initial | established
+
+
+class UnmatchedQueueRow(Base):
+    """Fuzzy-only rows from the most recent reconciliation run, pending
+    supplier confirm/reject (Page 03's unmatched queue)."""
+
+    __tablename__ = "unmatched_queue"
+
+    txn_id: Mapped[str] = mapped_column(String, primary_key=True)
+    value_date: Mapped[date] = mapped_column()
+    credit: Mapped[float] = mapped_column(Float)
+    ai_suggested_invoice_no: Mapped[str | None] = mapped_column(nullable=True)
+    ai_suggestion_text: Mapped[str | None] = mapped_column(nullable=True)
+    status: Mapped[str] = mapped_column(String, default="PENDING")  # PENDING | CONFIRMED | REJECTED

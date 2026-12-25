@@ -1,0 +1,7 @@
+{
+  "_comment": "Cached AI suggestion text for unmatched bank rows (plan rule 5). Never called live during the demo. Regenerate with scripts/regenerate_ai_cache.py if ANTHROPIC_API_KEY is set and you want fresh wording - the reconciliation math never depends on this file either way.",
+  "B008": {
+    "ai_suggested_invoice_no": "APX/25-26/0311",
+    "ai_suggestion_text": "No invoice number or supplier name in this narration. Based on the remaining open balance, this could be the rest of the part-payment to Phase-II Die Casters (invoice APX/25-26/0311) - but it's a weak guess. Please confirm or reject."
+  }
+}

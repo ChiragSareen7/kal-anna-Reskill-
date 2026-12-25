@@ -1,0 +1,156 @@
+[
+  {
+    "supplier_id": "shree_precision",
+    "gstin": "09ADFBB9336E1ZH",
+    "name": "Shree Precision Auto",
+    "udyam_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "hero_at_risk",
+    "initially_visible": true
+  },
+  {
+    "supplier_id": "noida_gears",
+    "gstin": "09EFFBA6325F1ZH",
+    "name": "Noida Gears & Forgings",
+    "udyam_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "hero_at_risk",
+    "initially_visible": true
+  },
+  {
+    "supplier_id": "kaveri_fasteners",
+    "gstin": "09CCAED9527F1ZB",
+    "name": "Kaveri Fasteners",
+    "udyam_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "hero_at_risk",
+    "initially_visible": true
+  },
+  {
+    "supplier_id": "ecotech_stamping",
+    "gstin": "09ECDFA8631A1ZM",
+    "name": "Ecotech Stamping Works",
+    "udyam_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "standard",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "phase_ii_die",
+    "gstin": "09EAAEA0965A1ZY",
+    "name": "Phase-II Die Casters",
+    "udyam_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "standard",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "sector62_wire",
+    "gstin": "09EABAF1368C1ZX",
+    "name": "Sector-62 Wire Harness Co",
+    "udyam_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "agreed_days": 30,
+    "written_contract": true,
+    "role": "short_terms",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "dadri_rubber",
+    "gstin": "09EFEED8409D1Z8",
+    "name": "Dadri Rubber Components",
+    "udyam_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "standard",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "surajpur_machining",
+    "gstin": "09EBBCF6294D1ZE",
+    "name": "Surajpur Machining Hub",
+    "udyam_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "standard",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "hindon_logistics",
+    "gstin": "09EFFBD2562B1ZN",
+    "name": "Hindon Logistics Services",
+    "udyam_type": "MICRO",
+    "activity": "SERVICES",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "services",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "greater_noida_tooling",
+    "gstin": "09FAAAB2303F1ZA",
+    "name": "Greater Noida Tooling Tech",
+    "udyam_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "agreed_days": 15,
+    "written_contract": false,
+    "role": "no_contract",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "trader_bros",
+    "gstin": "09DDFDE1258F1ZG",
+    "name": "Trader Bros Hardware (Demo)",
+    "udyam_type": "MICRO",
+    "activity": "TRADING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "review_flag",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "vardhman_medium",
+    "gstin": "09CFFFE8233B1ZC",
+    "name": "Vardhman Medium Forge (Demo)",
+    "udyam_type": "MEDIUM",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "excluded",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "gagan_auto",
+    "gstin": "09ACEDB6790C1ZG",
+    "name": "Gagan Auto Electricals (Demo)",
+    "udyam_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "standard",
+    "initially_visible": false
+  },
+  {
+    "supplier_id": "yamuna_castings",
+    "gstin": "09DBDCB4556F1ZK",
+    "name": "Yamuna Expressway Castings (Demo)",
+    "udyam_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "agreed_days": 45,
+    "written_contract": true,
+    "role": "standard",
+    "initially_visible": false
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "gstin": "09ADFBB9336E1ZH",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09ADFBB9336E1ZH",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09EFFBA6325F1ZH",
+    "enterprise_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09EFFBA6325F1ZH",
+    "enterprise_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09CCAED9527F1ZB",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09CCAED9527F1ZB",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09ECDFA8631A1ZM",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09ECDFA8631A1ZM",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09EAAEA0965A1ZY",
+    "enterprise_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09EAAEA0965A1ZY",
+    "enterprise_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09EABAF1368C1ZX",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09EABAF1368C1ZX",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09EFEED8409D1Z8",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09EFEED8409D1Z8",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09EBBCF6294D1ZE",
+    "enterprise_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09EBBCF6294D1ZE",
+    "enterprise_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": "2026-08-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09EBBCF6294D1ZE",
+    "enterprise_type": "MEDIUM",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-09-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09EFFBD2562B1ZN",
+    "enterprise_type": "MICRO",
+    "activity": "SERVICES",
+    "nic_2digit": "52",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09EFFBD2562B1ZN",
+    "enterprise_type": "MICRO",
+    "activity": "SERVICES",
+    "nic_2digit": "52",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09FAAAB2303F1ZA",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09FAAAB2303F1ZA",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": "2026-10-31",
+    "surrendered": true
+  },
+  {
+    "gstin": "09DDFDE1258F1ZG",
+    "enterprise_type": "MICRO",
+    "activity": "TRADING",
+    "nic_2digit": "45",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09DDFDE1258F1ZG",
+    "enterprise_type": "MICRO",
+    "activity": "TRADING",
+    "nic_2digit": "45",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09CFFFE8233B1ZC",
+    "enterprise_type": "MEDIUM",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2025-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09ACEDB6790C1ZG",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09ACEDB6790C1ZG",
+    "enterprise_type": "MICRO",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  },
+  {
+    "gstin": "09DBDCB4556F1ZK",
+    "enterprise_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2025,
+    "valid_from": "2025-04-01",
+    "valid_to": "2026-03-31",
+    "surrendered": false
+  },
+  {
+    "gstin": "09DBDCB4556F1ZK",
+    "enterprise_type": "SMALL",
+    "activity": "MANUFACTURING",
+    "nic_2digit": "29",
+    "classification_year": 2026,
+    "valid_from": "2026-04-01",
+    "valid_to": null,
+    "surrendered": false
+  }
+]

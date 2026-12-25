@@ -1,0 +1,116 @@
+"""Request/response shapes for the HTTP API. Every error response uses the
+same envelope: {"error": {"code", "message", "details"}}."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, Field
+
+from app.core.parsers import RowError
+from app.core.quotes import BufferResult
+from app.core.tax import EarlyPayPreview
+from app.schemas.domain import BuyerScore, CFOTaxRiskAlert
+
+
+class ErrorDetail(BaseModel):
+    code: str
+    message: str
+    details: list[str] = Field(default_factory=list)
+
+
+class ErrorResponse(BaseModel):
+    error: ErrorDetail
+
+
+class UploadResult(BaseModel):
+    accepted_row_count: int
+    dropped_row_count: int
+    errors: list[RowError]
+    label: str  # e.g. "14 rows detected: NEFT, RTGS, IMPS"
+
+
+class ReconcileRunResponse(BaseModel):
+    match_count: int
+    matched_invoice_count: int
+    unmatched_count: int
+    match_rate: float
+    buyer_score: BuyerScore | None
+    demo_stage: str
+
+
+class UnmatchedQueueItem(BaseModel):
+    txn_id: str
+    ai_suggested_invoice_no: str | None
+    ai_suggestion_text: str | None
+    status: str
+
+
+class MatchedRow(BaseModel):
+    txn_id: str
+    invoice_no: str
+    supplier_name: str
+    allocated_amount: float
+    confidence: float
+    method: str
+    tds_pct_applied: float
+
+
+class BufferQuoteRequest(BaseModel):
+    value: float = Field(gt=0)
+    rate: float = Field(gt=0, le=1)
+    baseline_days: int = Field(gt=0, le=45)
+    median_days: float = Field(ge=0)
+    p75_days: float = Field(ge=0)
+
+
+class BufferQuoteResponse(BaseModel):
+    options: list[BufferResult]
+
+
+class AtRiskResponse(BaseModel):
+    buyer_gstin: str
+    as_of: str
+    year_end_date: str
+    days_to_year_end: int
+    items: list[CFOTaxRiskAlert]
+    total_at_risk_amount: float
+    total_deferral_amount: float
+    data_quality_banner: str | None
+
+
+class EarlyPayPreviewRequest(BaseModel):
+    invoice_nos: list[str] = Field(min_length=1)
+
+
+class EarlyPayPreviewResponse(BaseModel):
+    previews: list[EarlyPayPreview]
+    total_net_benefit: float
+
+
+class PayoutRequest(BaseModel):
+    invoice_nos: list[str] = Field(min_length=1)
+
+
+class PayoutResponse(BaseModel):
+    status: str
+    message: str
+    invoice_nos: list[str]
+    total_amount: float
+
+
+class HistogramBucket(BaseModel):
+    label: str
+    count: int
+
+
+class BuyerScoreWithHistogram(BaseModel):
+    score: BuyerScore
+    histogram: list[HistogramBucket]
+
+
+class MethodMetricsResponse(BaseModel):
+    match_rate_overall: float
+    match_rate_by_confidence: dict[str, float]
+    score_params: dict
+    legal_basis: dict[str, str]
+    minimum_n: dict[str, int]
+    data_as_of: str
