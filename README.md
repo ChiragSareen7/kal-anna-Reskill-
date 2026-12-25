@@ -14,6 +14,16 @@ make demo    # starts the backend and frontend, opens the browser
 
 The app runs fully offline (no network needed after `npm install`/`pip install`), with every `.env` value blank.
 
+## What's in it
+
+A full marketing site (`/`) plus two role-specific landing pages (`/suppliers`, `/for-cfos`), and a dashboard app with:
+
+- **Multi-buyer Supplier Control Center** (`/control-center`) - every buyer a supplier sells to, each one's score, outstanding amount, and full payment history, in one place.
+- **Buyer Leaderboard** (`/leaderboard`) - every buyer ranked by Payer Score.
+- **AI Insights** - plain-language callouts on every score (cached/rule-based, never a live model call).
+- **Live Activity Feed** and **Notifications** - built from real `paid_date`/overdue data, not randomised.
+- The original 12-page demo flow: onboarding, upload, reconciliation review, payer score, quote builder, pre-PO check, CFO Shield, early-pay simulator, payout, score update, and the method page.
+
 ## What's real vs. simulated
 
 | Area | Status |
