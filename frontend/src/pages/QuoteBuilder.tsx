@@ -56,7 +56,7 @@ export function QuoteBuilder() {
                   key={d}
                   onClick={() => setBaseline(d as 15 | 45)}
                   className={`flex-1 rounded-md border px-3 py-2 text-sm font-semibold ${
-                    baseline === d ? 'border-orange bg-orange/10 text-orange-dark' : 'border-ink/20 text-ink-soft'
+                    baseline === d ? 'border-brand bg-brand/10 text-brand-light' : 'border-white/10 text-ink-soft'
                   }`}
                 >
                   {d}-day {d === 45 ? '(written contract)' : '(no contract)'}
@@ -66,8 +66,8 @@ export function QuoteBuilder() {
           </Field>
           <Field label="Median / P75 days to pay (from the score)">
             <div className="mt-1 flex gap-2 font-mono text-sm">
-              <span className="rounded-md bg-paper-dark px-3 py-2">median {median}</span>
-              <span className="rounded-md bg-paper-dark px-3 py-2">P75 {p75}</span>
+              <span className="rounded-md bg-white/5 px-3 py-2">median {median}</span>
+              <span className="rounded-md bg-white/5 px-3 py-2">P75 {p75}</span>
             </div>
           </Field>
         </div>
@@ -76,9 +76,9 @@ export function QuoteBuilder() {
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {options.map((o, i) => (
           <button key={o.label} onClick={() => setSelected(i)} className="text-left">
-            <Card className={`h-full transition ${selected === i ? 'border-orange ring-2 ring-orange/40' : ''}`}>
+            <Card className={`h-full transition ${selected === i ? 'border-brand ring-2 ring-brand/40' : ''}`}>
               <p className="font-display font-semibold">{o.label}</p>
-              <p className="mt-2 font-mono text-3xl font-bold text-orange-dark">{formatPercent(o.buffer_pct, 2)}</p>
+              <p className="mt-2 font-mono text-3xl font-bold text-warn">{formatPercent(o.buffer_pct, 2)}</p>
               <p className="mt-1 font-mono text-sm text-ink-soft">{formatRupees(o.rupee_amount)}</p>
               <p className="mt-2 text-xs text-ink-soft">
                 {o.actual_days} days vs a {o.baseline_days}-day baseline
@@ -88,13 +88,13 @@ export function QuoteBuilder() {
         ))}
       </div>
 
-      <Card className="mt-6 bg-navy/5">
-        <p className="font-mono text-sm text-navy">buffer % = c / (1 − c), where c = rate × excess days / 365</p>
+      <Card className="mt-6 bg-brand/5">
+        <p className="font-mono text-sm text-brand-light">buffer % = c / (1 − c), where c = rate × excess days / 365</p>
       </Card>
 
       <div className="mt-6 flex justify-end">
         {requested ? (
-          <p className="font-medium text-green-dark">Request sent (SIMULATED).</p>
+          <p className="font-medium text-up">Request sent (SIMULATED).</p>
         ) : (
           <SecondaryButton onClick={() => setRequested(true)}>
             Ask buyer to opt into Verified 30-Day Early-Pay Escrow

@@ -33,7 +33,7 @@ export function Payout() {
             {processing ? (
               <div>
                 <p className="text-sm text-ink-soft">Processing…</p>
-                <div className="mt-2 h-1.5 w-full animate-pulse rounded-full bg-orange/40" />
+                <div className="mt-2 h-1.5 w-full animate-pulse rounded-full bg-brand/40" />
               </div>
             ) : (
               <PrimaryButton onClick={confirm} disabled={payoutSelection.length === 0}>
@@ -42,8 +42,8 @@ export function Payout() {
             )}
           </div>
         ) : (
-          <div className="mt-5 rounded-md bg-green/10 p-4">
-            <p className="font-display font-semibold text-green-dark">Success</p>
+          <div className="mt-5 rounded-md bg-up/10 p-4">
+            <p className="font-display font-semibold text-up">Success</p>
             <p className="mt-1 text-sm text-ink">{result.message}</p>
             <p className="mt-1 font-mono text-sm font-semibold">{formatRupees(result.total_amount)} settled</p>
           </div>

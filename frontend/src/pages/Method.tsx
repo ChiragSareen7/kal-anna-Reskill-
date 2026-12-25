@@ -93,7 +93,7 @@ export function Method() {
 
 function RateRow({ label, rate }: { label: string; rate: AppConfig['bank_rate'][number] }) {
   return (
-    <div className="flex items-center justify-between rounded-md bg-paper-dark px-3 py-2">
+    <div className="flex items-center justify-between rounded-md bg-white/5 px-3 py-2">
       <div>
         <p className="font-medium text-ink">
           {label}: {rate.rate_pct}%
@@ -102,7 +102,7 @@ function RateRow({ label, rate }: { label: string; rate: AppConfig['bank_rate'][
           {rate.source}, effective {rate.effective_from}
         </p>
       </div>
-      <Tag tone={rate.verified ? 'green' : 'amber'}>{rate.verified ? 'Verified' : 'Source: unverified'}</Tag>
+      <Tag tone={rate.verified ? 'up' : 'warn'}>{rate.verified ? 'Verified' : 'Source: unverified'}</Tag>
     </div>
   )
 }

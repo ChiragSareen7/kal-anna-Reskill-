@@ -8,10 +8,10 @@ import { formatRupees, methodLabel } from '../lib/format'
 
 type Tab = 'matched' | 'unmatched' | 'batch'
 
-function confidenceTone(confidence: number): 'green' | 'amber' | 'orange' {
-  if (confidence >= 0.9) return 'green'
-  if (confidence >= 0.7) return 'amber'
-  return 'orange'
+function confidenceTone(confidence: number): 'up' | 'warn' | 'down' {
+  if (confidence >= 0.9) return 'up'
+  if (confidence >= 0.7) return 'warn'
+  return 'down'
 }
 
 export function Reconcile() {
@@ -67,7 +67,7 @@ export function Reconcile() {
             key={t}
             onClick={() => setTab(t)}
             className={`-mb-px border-b-2 px-3 py-2 text-sm font-semibold capitalize ${
-              tab === t ? 'border-orange text-orange-dark' : 'border-transparent text-ink-soft hover:text-ink'
+              tab === t ? 'border-brand text-brand-light' : 'border-transparent text-ink-soft hover:text-ink'
             }`}
           >
             {t === 'batch'
@@ -129,7 +129,7 @@ export function Reconcile() {
             <div key={u.txn_id} className="py-3 first:pt-0 last:pb-0">
               <div className="flex items-center justify-between gap-3">
                 <p className="font-mono text-sm font-medium text-ink">Txn {u.txn_id}</p>
-                <Tag tone="orange">AI suggestion · 0.5</Tag>
+                <Tag tone="warn">AI suggestion · 0.5</Tag>
               </div>
               <p className="mt-1 text-sm text-ink-soft">{u.ai_suggestion_text}</p>
               {u.status === 'PENDING' ? (

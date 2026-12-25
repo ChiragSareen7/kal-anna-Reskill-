@@ -93,6 +93,73 @@ export interface HistogramBucket {
 export interface BuyerScoreWithHistogram {
   score: BuyerScore
   histogram: HistogramBucket[]
+  insights: string[]
+}
+
+export interface LeaderboardEntry {
+  gstin: string
+  name: string
+  sector: string
+  score: number
+  band: BuyerScore['band']
+  confidence: BuyerScore['confidence']
+  n_suppliers: number
+}
+
+export interface Supplier {
+  supplier_id: string
+  gstin: string
+  name: string
+  udyam_type: string
+  activity: string
+  agreed_days: number
+  written_contract: boolean
+}
+
+export interface SupplierBuyerSummary {
+  buyer_gstin: string
+  buyer_name: string
+  score: number
+  band: BuyerScore['band']
+  confidence: BuyerScore['confidence']
+  outstanding_amount: number
+  paid_invoice_count: number
+  open_invoice_count: number
+  insights: string[]
+}
+
+export interface SupplierPaymentRow {
+  invoice_no: string
+  buyer_name: string
+  value: number
+  status: 'PAID' | 'UNPAID'
+  days_to_pay: number | null
+  days_elapsed: number | null
+  paid_date: string | null
+}
+
+export interface SupplierOverviewResponse {
+  supplier_gstin: string
+  supplier_name: string
+  total_outstanding: number
+  total_paid_amount: number
+  total_invoice_count: number
+  buyers: SupplierBuyerSummary[]
+  payment_history: SupplierPaymentRow[]
+}
+
+export interface ActivityEvent {
+  id: string
+  kind: 'PAYMENT_ON_TIME' | 'PAYMENT_LATE'
+  text: string
+  amount: number
+  date: string
+}
+
+export interface Notification {
+  id: string
+  severity: 'info' | 'warning' | 'critical'
+  text: string
 }
 
 export interface RowError {
@@ -203,6 +270,13 @@ export const api = {
   config: () => get<AppConfig>('/api/config'),
   buyers: () => get<Buyer[]>('/api/buyers'),
   buyerScore: (gstin: string) => get<BuyerScoreWithHistogram>(`/api/buyers/${gstin}/score`),
+  leaderboard: () => get<LeaderboardEntry[]>('/api/buyers/leaderboard'),
+
+  suppliers: () => get<Supplier[]>('/api/suppliers'),
+  supplierOverview: (gstin: string) => get<SupplierOverviewResponse>(`/api/suppliers/${gstin}/overview`),
+
+  recentActivity: (limit = 20) => get<ActivityEvent[]>(`/api/activity/recent?limit=${limit}`),
+  notifications: () => get<Notification[]>('/api/notifications'),
 
   uploadGstr1: (body: { use_hero_sample: boolean; filings?: unknown[] }) =>
     post<UploadResult>('/api/uploads/gstr1', body),

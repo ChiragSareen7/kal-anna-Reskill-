@@ -45,10 +45,11 @@ export function MatchMeter({ matched, total, segments = 20 }: MatchMeterProps) {
         {Array.from({ length: segments }).map((_, i) => (
           <div
             key={i}
-            className="h-5 flex-1 rounded-[2px] border border-ink/15"
+            className="h-5 flex-1 rounded-[2px] border border-white/10"
             style={{
-              backgroundColor: i < filledSegments ? '#2F7D5B' : 'transparent',
-              transition: reducedMotion ? 'none' : 'background-color 120ms linear',
+              backgroundColor: i < filledSegments ? '#22D3A6' : 'rgba(255,255,255,0.03)',
+              boxShadow: i < filledSegments ? '0 0 8px -1px rgba(34,211,166,0.6)' : 'none',
+              transition: reducedMotion ? 'none' : 'background-color 120ms linear, box-shadow 120ms linear',
             }}
           />
         ))}

@@ -38,7 +38,7 @@ function DropZone({
       }}
       onClick={() => inputRef.current?.click()}
       className={`flex min-h-[160px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition ${
-        dragging ? 'border-orange bg-orange/5' : 'border-ink/25 bg-white/50 hover:border-ink/40'
+        dragging ? 'border-brand bg-brand/5' : 'border-white/15 bg-white/[0.02] hover:border-white/25'
       }`}
     >
       <input
@@ -54,12 +54,12 @@ function DropZone({
       <p className="font-display font-semibold text-ink">{title}</p>
       <p className="mt-1 text-xs text-ink-soft">{hint}</p>
       {result ? (
-        <div className="mt-3 w-full rounded-md bg-paper-dark px-3 py-2 text-left text-xs">
+        <div className="mt-3 w-full rounded-md bg-white/5 px-3 py-2 text-left text-xs">
           <p className="font-mono text-ink">{result.label}</p>
           {result.dropped_row_count > 0 ? (
-            <p className="mt-1 text-orange-dark">{result.dropped_row_count} row(s) had readable errors</p>
+            <p className="mt-1 text-down">{result.dropped_row_count} row(s) had readable errors</p>
           ) : (
-            <p className="mt-1 text-green-dark">0 dropped rows</p>
+            <p className="mt-1 text-up">0 dropped rows</p>
           )}
         </div>
       ) : null}
@@ -161,7 +161,7 @@ export function Upload() {
 
       {error ? (
         <div className="mt-4">
-          <Banner tone="orange">{error}</Banner>
+          <Banner tone="down">{error}</Banner>
         </div>
       ) : null}
 
@@ -188,8 +188,8 @@ export function Upload() {
         {running ? (
           <div>
             <p className="font-display font-semibold">Running reconciliation…</p>
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-ink/10">
-              <div className="h-full bg-orange" style={{ width: `${progress * 100}%` }} />
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="h-full bg-gradient-to-r from-brand to-up" style={{ width: `${progress * 100}%` }} />
             </div>
           </div>
         ) : (

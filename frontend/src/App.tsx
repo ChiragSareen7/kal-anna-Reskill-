@@ -1,11 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import type { ReactNode } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from './app/Layout'
+import { MarketingLayout } from './app/MarketingLayout'
 import { Landing } from './pages/Landing'
+import { SupplierLanding } from './pages/SupplierLanding'
+import { CfoLanding } from './pages/CfoLanding'
 import { Onboarding } from './pages/Onboarding'
 import { Upload } from './pages/Upload'
 import { Reconcile } from './pages/Reconcile'
 import { SupplierScore } from './pages/SupplierScore'
+import { ControlCenter } from './pages/ControlCenter'
+import { Leaderboard } from './pages/Leaderboard'
 import { QuoteBuilder } from './pages/QuoteBuilder'
 import { PrePoCheck } from './pages/PrePoCheck'
 import { CfoShield } from './pages/CfoShield'
@@ -15,7 +21,7 @@ import { Badge } from './pages/Badge'
 import { Method } from './pages/Method'
 import { usePrefersReducedMotion } from './lib/useReducedMotion'
 
-function PageFade({ children }: { children: React.ReactNode }) {
+function PageFade({ children }: { children: ReactNode }) {
   const reducedMotion = usePrefersReducedMotion()
   const location = useLocation()
   if (reducedMotion) return <>{children}</>
@@ -34,106 +40,33 @@ function PageFade({ children }: { children: React.ReactNode }) {
   )
 }
 
+function page(node: ReactNode) {
+  return <PageFade>{node}</PageFade>
+}
+
 export default function App() {
   return (
     <Routes>
+      <Route element={<MarketingLayout />}>
+        <Route path="/" element={page(<Landing />)} />
+        <Route path="/suppliers" element={page(<SupplierLanding />)} />
+        <Route path="/for-cfos" element={page(<CfoLanding />)} />
+      </Route>
+
       <Route element={<Layout />}>
-        <Route
-          path="/"
-          element={
-            <PageFade>
-              <Landing />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/onboard"
-          element={
-            <PageFade>
-              <Onboarding />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/upload"
-          element={
-            <PageFade>
-              <Upload />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/reconcile"
-          element={
-            <PageFade>
-              <Reconcile />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/supplier"
-          element={
-            <PageFade>
-              <SupplierScore />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/quote"
-          element={
-            <PageFade>
-              <QuoteBuilder />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/pre-po"
-          element={
-            <PageFade>
-              <PrePoCheck />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/cfo"
-          element={
-            <PageFade>
-              <CfoShield />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/early-pay"
-          element={
-            <PageFade>
-              <EarlyPay />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/payout"
-          element={
-            <PageFade>
-              <Payout />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/badge"
-          element={
-            <PageFade>
-              <Badge />
-            </PageFade>
-          }
-        />
-        <Route
-          path="/method"
-          element={
-            <PageFade>
-              <Method />
-            </PageFade>
-          }
-        />
+        <Route path="/onboard" element={page(<Onboarding />)} />
+        <Route path="/upload" element={page(<Upload />)} />
+        <Route path="/reconcile" element={page(<Reconcile />)} />
+        <Route path="/control-center" element={page(<ControlCenter />)} />
+        <Route path="/leaderboard" element={page(<Leaderboard />)} />
+        <Route path="/supplier" element={page(<SupplierScore />)} />
+        <Route path="/quote" element={page(<QuoteBuilder />)} />
+        <Route path="/pre-po" element={page(<PrePoCheck />)} />
+        <Route path="/cfo" element={page(<CfoShield />)} />
+        <Route path="/early-pay" element={page(<EarlyPay />)} />
+        <Route path="/payout" element={page(<Payout />)} />
+        <Route path="/badge" element={page(<Badge />)} />
+        <Route path="/method" element={page(<Method />)} />
       </Route>
     </Routes>
   )

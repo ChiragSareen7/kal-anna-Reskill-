@@ -38,7 +38,7 @@ export function Onboarding() {
 
       <div className="mt-6 flex gap-2">
         {[1, 2, 3].map((n) => (
-          <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= step ? 'bg-orange' : 'bg-ink/10'}`} />
+          <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= step ? 'bg-brand' : 'bg-white/10'}`} />
         ))}
       </div>
 
@@ -46,20 +46,12 @@ export function Onboarding() {
         <Card className="mt-6">
           <h2 className="font-display text-lg font-semibold">Step 1 - Who are you?</h2>
           <label className="mt-4 block text-sm font-medium text-ink-soft">Supplier</label>
-          <select
-            className="mt-1 w-full rounded-md border border-ink/20 bg-white px-3 py-2 font-mono text-sm"
-            value={supplierName}
-            onChange={(e) => setSupplierName(e.target.value)}
-          >
+          <select className="input" value={supplierName} onChange={(e) => setSupplierName(e.target.value)}>
             <option>Shree Precision Auto (Micro)</option>
             <option>Noida Gears &amp; Forgings (Small)</option>
           </select>
           <label className="mt-4 block text-sm font-medium text-ink-soft">GSTIN</label>
-          <input
-            className="mt-1 w-full rounded-md border border-ink/20 bg-white px-3 py-2 font-mono text-sm"
-            value={gstin}
-            onChange={(e) => setGstin(e.target.value)}
-          />
+          <input className="input" value={gstin} onChange={(e) => setGstin(e.target.value)} />
           <div className="mt-6 flex justify-end">
             <PrimaryButton onClick={() => setStep(2)}>Continue</PrimaryButton>
           </div>
@@ -101,9 +93,11 @@ export function Onboarding() {
       ) : null}
 
       {consentOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-4">
-          <div className="w-full max-w-sm rounded-lg bg-white p-6 shadow-card">
-            <p className="font-mono text-xs uppercase tracking-wider text-orange">Simulated · Account Aggregator</p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm">
+          <div className="glass w-full max-w-sm rounded-2xl p-6 shadow-card">
+            <p className="font-mono text-xs uppercase tracking-wider text-brand-light">
+              Simulated · Account Aggregator
+            </p>
             <h3 className="mt-2 font-display text-xl font-bold">{CONSENT_SCREENS[consentScreen].title}</h3>
             <p className="mt-2 text-sm text-ink-soft">{CONSENT_SCREENS[consentScreen].body}</p>
             <div className="mt-5 flex justify-end">

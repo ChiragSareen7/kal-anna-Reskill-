@@ -1,12 +1,15 @@
 import { expect, test } from '@playwright/test'
 
-const ROUTES = [
-  '/',
+const MARKETING_ROUTES = ['/', '/suppliers', '/for-cfos']
+
+const APP_ROUTES = [
   '/onboard',
   '/upload',
+  '/control-center',
   '/supplier',
   '/quote',
   '/pre-po',
+  '/leaderboard',
   '/cfo',
   '/early-pay',
   '/payout',
@@ -23,7 +26,7 @@ test.beforeEach(async ({ page }) => {
   ;(test.info() as any).consoleErrors = errors
 })
 
-for (const route of ROUTES) {
+for (const route of [...MARKETING_ROUTES, ...APP_ROUTES]) {
   test(`route ${route} renders without console errors`, async ({ page }) => {
     await page.goto(route)
     await expect(page.locator('body')).toBeVisible()
@@ -37,7 +40,7 @@ test('fictional demo data footer is present on landing', async ({ page }) => {
 })
 
 test('the Kal Aana flip: upload hero sample moves the score', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/upload')
   await page.getByRole('button', { name: /reset demo/i }).click()
   await page.waitForTimeout(800)
 
@@ -50,4 +53,15 @@ test('the Kal Aana flip: upload hero sample moves the score', async ({ page }) =
 
   await page.goto('/supplier')
   await expect(page.getByText('ESTABLISHED')).toBeVisible({ timeout: 10_000 })
+})
+
+test('buyer leaderboard shows multiple buyers ranked', async ({ page }) => {
+  await page.goto('/leaderboard')
+  await expect(page.getByText('Apex Auto OEM')).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText('Varun Precision')).toBeVisible()
+})
+
+test('control center shows a multi-buyer supplier overview', async ({ page }) => {
+  await page.goto('/control-center')
+  await expect(page.getByText('Your buyers')).toBeVisible({ timeout: 10_000 })
 })

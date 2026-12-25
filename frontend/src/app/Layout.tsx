@@ -1,26 +1,45 @@
+import {
+  BadgeCheck,
+  FileUp,
+  GitMerge,
+  LayoutDashboard,
+  LineChart,
+  Repeat,
+  ScrollText,
+  Search,
+  ShieldCheck,
+  Trophy,
+  UploadCloud,
+  Wallet,
+} from 'lucide-react'
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { api } from '../lib/api'
+import { NotificationBell } from '../components/NotificationBell'
 
 const SUPPLIER_LINKS = [
-  { to: '/onboard', label: '01 Onboarding' },
-  { to: '/upload', label: '02 Upload' },
-  { to: '/reconcile', label: '03 Reconciliation' },
-  { to: '/supplier', label: '04 Payer score' },
-  { to: '/quote', label: '05 Quote builder' },
-  { to: '/pre-po', label: '06 Pre-PO check' },
+  { to: '/onboard', label: 'Onboarding', icon: UploadCloud },
+  { to: '/upload', label: 'Upload', icon: FileUp },
+  { to: '/reconcile', label: 'Reconciliation', icon: GitMerge },
+  { to: '/control-center', label: 'Control Center', icon: LayoutDashboard },
+  { to: '/supplier', label: 'Payer score', icon: LineChart },
+  { to: '/quote', label: 'Quote builder', icon: Repeat },
+  { to: '/pre-po', label: 'Pre-PO check', icon: Search },
+  { to: '/leaderboard', label: 'Buyer leaderboard', icon: Trophy },
 ]
 
 const CFO_LINKS = [
-  { to: '/cfo', label: '07 CFO shield' },
-  { to: '/early-pay', label: '08 Early-pay simulator' },
-  { to: '/payout', label: '09 Payout' },
-  { to: '/badge', label: '10 Score update' },
+  { to: '/cfo', label: 'CFO shield', icon: ShieldCheck },
+  { to: '/early-pay', label: 'Early-pay simulator', icon: Wallet },
+  { to: '/payout', label: 'Payout', icon: Repeat },
+  { to: '/badge', label: 'Score update', icon: BadgeCheck },
 ]
 
 function linkClasses(isActive: boolean): string {
-  return `block rounded-md px-3 py-2 text-sm font-medium transition ${
-    isActive ? 'bg-navy text-paper' : 'text-ink-soft hover:bg-ink/5 hover:text-ink'
+  return `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+    isActive
+      ? 'bg-brand/15 text-brand-light shadow-[inset_0_0_0_1px_rgba(108,140,255,0.3)]'
+      : 'text-ink-soft hover:bg-white/5 hover:text-ink'
   }`
 }
 
@@ -43,49 +62,54 @@ export function Layout() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink">
-      <header className="flex items-center justify-between border-b border-ink/10 bg-paper px-4 py-3 sm:px-6">
-        <NavLink to="/" className="font-display text-lg font-bold tracking-tight">
+    <div className="flex min-h-screen flex-col bg-base text-ink">
+      <div className="pointer-events-none fixed inset-0 bg-grid-fade" />
+      <header className="relative z-10 flex items-center justify-between border-b border-white/5 bg-base/80 px-4 py-3 backdrop-blur-xl sm:px-6">
+        <NavLink to="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-brand to-up text-xs text-[#060810]">
+            K
+          </span>
           Kal Aana
         </NavLink>
         <div className="flex items-center gap-3">
-          <span className="hidden rounded-full border border-ink/15 px-3 py-1 font-mono text-xs text-ink-soft sm:inline">
+          <span className="hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-ink-soft sm:inline">
             Fictional demo data
           </span>
+          <NotificationBell />
           <button
             onClick={handleReset}
             disabled={resetting}
-            className="rounded-md border border-ink/20 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-ink/5 disabled:opacity-50"
+            className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-white/20 disabled:opacity-50"
           >
             {resetting ? 'Resetting…' : 'Reset demo'}
           </button>
         </div>
       </header>
 
-      <div className="flex flex-1">
-        <aside className="hidden w-56 shrink-0 border-r border-ink/10 bg-paper px-3 py-5 md:block">
+      <div className="relative z-10 flex flex-1">
+        <aside className="hidden w-60 shrink-0 border-r border-white/5 bg-base/40 px-3 py-5 md:block">
           <NavLink to="/" className={({ isActive }) => linkClasses(isActive)}>
-            00 Landing
+            <LayoutDashboard size={16} strokeWidth={1.75} /> Home
           </NavLink>
-          <p className="mb-1 mt-4 px-3 text-xs font-semibold uppercase tracking-wider text-ink-soft">Supplier</p>
+          <p className="mb-1 mt-5 px-3 text-xs font-semibold uppercase tracking-wider text-ink-soft/70">Supplier</p>
           <nav className="space-y-0.5">
             {SUPPLIER_LINKS.map((l) => (
               <NavLink key={l.to} to={l.to} className={({ isActive }) => linkClasses(isActive)}>
-                {l.label}
+                <l.icon size={16} strokeWidth={1.75} /> {l.label}
               </NavLink>
             ))}
           </nav>
-          <p className="mb-1 mt-4 px-3 text-xs font-semibold uppercase tracking-wider text-ink-soft">Buyer CFO</p>
+          <p className="mb-1 mt-5 px-3 text-xs font-semibold uppercase tracking-wider text-ink-soft/70">Buyer CFO</p>
           <nav className="space-y-0.5">
             {CFO_LINKS.map((l) => (
               <NavLink key={l.to} to={l.to} className={({ isActive }) => linkClasses(isActive)}>
-                {l.label}
+                <l.icon size={16} strokeWidth={1.75} /> {l.label}
               </NavLink>
             ))}
           </nav>
-          <div className="mt-4 border-t border-ink/10 pt-3">
+          <div className="mt-5 border-t border-white/5 pt-3">
             <NavLink to="/method" className={({ isActive }) => linkClasses(isActive)}>
-              11 Method & metrics
+              <ScrollText size={16} strokeWidth={1.75} /> Method &amp; metrics
             </NavLink>
           </div>
         </aside>
@@ -95,12 +119,12 @@ export function Layout() {
         </main>
       </div>
 
-      <footer className="border-t border-ink/10 px-4 py-4 text-center text-xs text-ink-soft sm:px-6">
+      <footer className="relative z-10 border-t border-white/5 px-4 py-4 text-center text-xs text-ink-soft sm:px-6">
         All data on this site is fictional demo data. No real companies, suppliers or payments are represented.
       </footer>
 
       {toast ? (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-md bg-ink px-4 py-2 text-sm text-paper shadow-card">
+        <div className="glass fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm text-ink shadow-card">
           {toast}
         </div>
       ) : null}

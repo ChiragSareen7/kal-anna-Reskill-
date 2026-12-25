@@ -55,7 +55,7 @@ export function Badge() {
 
       {improved ? (
         <div className="mt-6 flex justify-center">
-          <Tag tone="green">Verified Prompt Payer</Tag>
+          <Tag tone="up">Verified Prompt Payer</Tag>
         </div>
       ) : null}
 

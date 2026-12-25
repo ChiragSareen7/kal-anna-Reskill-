@@ -53,7 +53,7 @@ export function EarlyPay() {
                 type="checkbox"
                 checked={selected.has(item.invoice_no)}
                 onChange={() => toggle(item.invoice_no)}
-                className="h-4 w-4 accent-orange"
+                className="h-4 w-4 accent-brand"
               />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-mono text-sm font-medium text-ink">{item.invoice_no}</p>
@@ -68,7 +68,7 @@ export function EarlyPay() {
           <Card>
             <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">Net benefit</p>
             <p
-              className={`mt-1 font-mono text-3xl font-bold tabular-nums ${preview && preview.total_net_benefit < 0 ? 'text-orange-dark' : 'text-green-dark'}`}
+              className={`mt-1 font-mono text-3xl font-bold tabular-nums ${preview && preview.total_net_benefit < 0 ? 'text-down' : 'text-up'}`}
             >
               {preview ? formatRupeesSigned(preview.total_net_benefit) : '—'}
             </p>
@@ -81,8 +81,8 @@ export function EarlyPay() {
               <Row label="SaaS fee" value={-sum(preview, 'saas_fee')} />
             </Card>
           ) : null}
-          <Card className="bg-navy/5">
-            <p className="font-mono text-xs text-navy">
+          <Card className="bg-brand/5">
+            <p className="font-mono text-xs text-brand-light">
               net = avoided timing cost + avoided s.16 interest − (financing cost + SaaS fee)
             </p>
           </Card>

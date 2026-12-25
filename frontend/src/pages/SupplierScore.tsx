@@ -3,6 +3,7 @@ import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Toolt
 import { api, type BuyerScoreWithHistogram } from '../lib/api'
 import { HERO_BUYER_GSTIN } from '../app/DemoContext'
 import { ScoreDial } from '../components/ScoreDial'
+import { AiInsightsCard } from '../components/AiInsightsCard'
 import { AsOfNote, Banner, Card, Tag } from '../components/ui'
 import { formatPercent, scoreBandLabel } from '../lib/format'
 
@@ -14,7 +15,7 @@ export function SupplierScore() {
   }, [])
 
   if (!data) return <p className="py-10 text-center text-ink-soft">Loading…</p>
-  const { score, histogram } = data
+  const { score, histogram, insights } = data
   const belowMinimumN = score.n_suppliers < 5 || score.n_invoices < 30
 
   return (
@@ -29,7 +30,7 @@ export function SupplierScore() {
       <div className="mt-6 grid gap-6 md:grid-cols-[auto_1fr]">
         <Card className="flex flex-col items-center justify-center">
           <ScoreDial score={score.score} label={scoreBandLabel(score.band)} />
-          <Tag tone={score.confidence === 'ESTABLISHED' ? 'green' : 'amber'}>{score.confidence}</Tag>
+          <Tag tone={score.confidence === 'ESTABLISHED' ? 'up' : 'warn'}>{score.confidence}</Tag>
         </Card>
 
         <div className="grid grid-cols-2 gap-4">
@@ -44,17 +45,23 @@ export function SupplierScore() {
             value={
               score.trend_90d_days != null ? `${score.trend_90d_days > 0 ? '+' : ''}${score.trend_90d_days} days` : '—'
             }
-            tone={score.trend_90d_days != null && score.trend_90d_days > 0 ? 'orange' : 'green'}
+            tone={score.trend_90d_days != null && score.trend_90d_days > 0 ? 'down' : 'up'}
           />
         </div>
       </div>
 
       {belowMinimumN ? (
         <div className="mt-6">
-          <Banner tone="amber">
+          <Banner tone="warn">
             Provisional score. Shown from {score.n_suppliers} supplier(s). A public number needs at least 5 suppliers
             and 30 invoices.
           </Banner>
+        </div>
+      ) : null}
+
+      {insights.length ? (
+        <div className="mt-6">
+          <AiInsightsCard insights={insights} />
         </div>
       ) : null}
 
@@ -63,17 +70,25 @@ export function SupplierScore() {
         <div className="mt-4 h-56">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={histogram}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1C1B1915" />
-              <XAxis dataKey="label" tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono' }} />
-              <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+              <XAxis dataKey="label" tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono', fill: '#8891A7' }} />
+              <YAxis tick={{ fontSize: 11, fill: '#8891A7' }} allowDecimals={false} />
               <ReferenceLine
                 x="30-45"
-                stroke="#2F7D5B"
+                stroke="#22D3A6"
                 strokeDasharray="4 4"
-                label={{ value: '45-day line', fontSize: 10, fill: '#2F7D5B' }}
+                label={{ value: '45-day line', fontSize: 10, fill: '#22D3A6' }}
               />
-              <Tooltip formatter={(v) => [`${v} invoices`, 'Count']} />
-              <Bar dataKey="count" fill="#14213D" radius={[3, 3, 0, 0]} />
+              <Tooltip
+                formatter={(v) => [`${v} invoices`, 'Count']}
+                contentStyle={{
+                  background: '#171F32',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  borderRadius: 8,
+                  color: '#E7EBF3',
+                }}
+              />
+              <Bar dataKey="count" fill="#6C8CFF" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -86,12 +101,12 @@ export function SupplierScore() {
   )
 }
 
-function StatTile({ label, value, tone }: { label: string; value: string; tone?: 'green' | 'orange' }) {
+function StatTile({ label, value, tone }: { label: string; value: string; tone?: 'up' | 'down' }) {
   return (
     <Card className="p-4">
       <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">{label}</p>
       <p
-        className={`mt-1 font-mono text-2xl font-bold tabular-nums ${tone === 'orange' ? 'text-orange-dark' : tone === 'green' ? 'text-green-dark' : 'text-ink'}`}
+        className={`mt-1 font-mono text-2xl font-bold tabular-nums ${tone === 'down' ? 'text-down' : tone === 'up' ? 'text-up' : 'text-ink'}`}
       >
         {value}
       </p>
