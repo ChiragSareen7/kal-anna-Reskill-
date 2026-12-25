@@ -22,8 +22,23 @@ def generate_insights(score: BuyerScore) -> list[str]:
 
     insights: list[str] = []
 
+    # Lead with a band-consistent headline insight so it never reads as a
+    # contradiction next to the score stamp (e.g. a "slower this quarter"
+    # caveat sitting right under a VERIFIED PROMPT PAYER stamp).
+    if score.band == ScoreBand.PROMPT_PAYER:
+        settlement = f"{score.median_days:.0f}-day" if score.median_days is not None else "fast"
+        insights.append(
+            f"Consistent {settlement} settlement across {score.n_invoices} bank-verified payments - "
+            "a comparatively safe buyer for a larger order. No delay buffer needed on new quotes."
+        )
+    elif score.band == ScoreBand.HIGH_DELAY_RISK:
+        insights.append(
+            "This buyer sits in the highest-risk band. Treat any new order's payment terms as negotiable, "
+            "not fixed, and price in a delay buffer."
+        )
+
     if score.trend_90d_days is not None:
-        if score.trend_90d_days >= TREND_NOTABLE_DAYS:
+        if score.trend_90d_days >= TREND_NOTABLE_DAYS and score.band != ScoreBand.PROMPT_PAYER:
             insights.append(
                 f"Payments have gotten {score.trend_90d_days:.0f} days slower over the last 90 days. "
                 "Consider pricing in a larger buffer on new quotes until this turns around."
@@ -35,21 +50,16 @@ def generate_insights(score: BuyerScore) -> list[str]:
             )
 
     if score.pct_within_45 is not None:
-        if score.pct_within_45 < 0.3:
+        if score.pct_within_45 < 0.3 and score.band != ScoreBand.HIGH_DELAY_RISK:
             insights.append(
                 f"Only {score.pct_within_45 * 100:.0f}% of invoices make the {COMPLIANCE_WINDOW_DAYS}-day legal "
                 "deadline. Most of this buyer's suppliers are financing it, whether they realise it or not."
             )
-        elif score.pct_within_45 >= 0.8:
+        elif score.pct_within_45 >= 0.8 and score.band != ScoreBand.PROMPT_PAYER:
             insights.append(
                 f"{score.pct_within_45 * 100:.0f}% of invoices are paid within the {COMPLIANCE_WINDOW_DAYS}-day "
                 "deadline - this buyer mostly honours the legal timeline."
             )
-
-    if score.band == ScoreBand.HIGH_DELAY_RISK:
-        insights.append("This buyer sits in the highest-risk band. Treat any new order's payment terms as negotiable, not fixed.")
-    elif score.band == ScoreBand.PROMPT_PAYER:
-        insights.append("One of the faster payers in the data - a comparatively safe buyer for a larger order.")
 
     if not insights:
         insights.append("No notable pattern yet - this buyer's payment behaviour has been steady.")

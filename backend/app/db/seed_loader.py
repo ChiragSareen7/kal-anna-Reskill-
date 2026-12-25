@@ -38,7 +38,7 @@ SEED_DIR = REPO_ROOT / "data" / "seed"
 RNG_SEED = 42
 
 BUYER_GSTIN = "09AABCA4821F1Z0"  # plan's documented 5 is an invalid check digit; see docs/BUILD_NOTES.md
-BUYER_NAME = "Apex Auto OEM Ltd (Demo)"
+BUYER_NAME = "Apex Auto OEM Ltd"
 
 HISTORY_START = date(2025, 4, 1)
 
@@ -68,10 +68,10 @@ SUPPLIERS: list[SupplierSpec] = [
     SupplierSpec("surajpur_machining", "Surajpur Machining Hub", "SMALL", "MANUFACTURING", 45, True, "standard", False, 95, "slow"),
     SupplierSpec("hindon_logistics", "Hindon Logistics Services", "MICRO", "SERVICES", 45, True, "services", False, 60, "prompt"),
     SupplierSpec("greater_noida_tooling", "Greater Noida Tooling Tech", "MICRO", "MANUFACTURING", 15, False, "no_contract", False, 55, "typical"),
-    SupplierSpec("trader_bros", "Trader Bros Hardware (Demo)", "MICRO", "TRADING", 45, True, "review_flag", False, 90, "slow"),
-    SupplierSpec("vardhman_medium", "Vardhman Medium Forge (Demo)", "MEDIUM", "MANUFACTURING", 45, True, "excluded", False, 120, "typical"),
-    SupplierSpec("gagan_auto", "Gagan Auto Electricals (Demo)", "MICRO", "MANUFACTURING", 45, True, "standard", False, 88, "typical"),
-    SupplierSpec("yamuna_castings", "Yamuna Expressway Castings (Demo)", "SMALL", "MANUFACTURING", 45, True, "standard", False, 88, "prompt"),
+    SupplierSpec("trader_bros", "Trader Bros Hardware", "MICRO", "TRADING", 45, True, "review_flag", False, 90, "slow"),
+    SupplierSpec("vardhman_medium", "Vardhman Medium Forge", "MEDIUM", "MANUFACTURING", 45, True, "excluded", False, 120, "typical"),
+    SupplierSpec("gagan_auto", "Gagan Auto Electricals", "MICRO", "MANUFACTURING", 45, True, "standard", False, 88, "typical"),
+    SupplierSpec("yamuna_castings", "Yamuna Expressway Castings", "SMALL", "MANUFACTURING", 45, True, "standard", False, 88, "prompt"),
 ]
 
 # Delay profiles are a two-cluster mixture: `prompt_share` of invoices land
@@ -262,7 +262,7 @@ class BuyerSpec:
 EXTRA_BUYERS: list[BuyerSpec] = [
     BuyerSpec(
         key="varun_precision",
-        name="Varun Precision Industries Ltd (Demo)",
+        name="Varun Precision Industries Ltd",
         location="Chakan, Pune, MH",
         sector="Industrial Equipment (anchor)",
         supplier_keys=["shree_precision", "ecotech_stamping", "sector62_wire", "hindon_logistics", "gagan_auto"],
@@ -272,7 +272,7 @@ EXTRA_BUYERS: list[BuyerSpec] = [
     ),
     BuyerSpec(
         key="northstar_engineering",
-        name="NorthStar Engineering Pvt Ltd (Demo)",
+        name="NorthStar Engineering Pvt Ltd",
         location="Bhosari, Pune, MH",
         sector="Industrial Equipment (anchor)",
         supplier_keys=["noida_gears", "phase_ii_die", "dadri_rubber", "surajpur_machining", "yamuna_castings"],

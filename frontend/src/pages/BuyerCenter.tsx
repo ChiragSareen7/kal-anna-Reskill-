@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type Buyer, type BuyerOverviewResponse } from '../lib/api'
 import { ActivityFeed } from '../components/ActivityFeed'
-import { AmountBarChart } from '../components/charts/AmountBarChart'
+import { LedgerBarList } from '../components/charts/LedgerBarList'
 import { ScopeDonutChart } from '../components/charts/ScopeDonutChart'
 import { TrendAreaChart } from '../components/charts/TrendAreaChart'
 import { Card, LedgerStrip, LedgerStripItem, Tag } from '../components/ui'
@@ -34,7 +34,7 @@ export function BuyerCenter() {
   }, [selected])
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1280px] px-6 py-6 lg:px-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl text-ink">Buyer Center</h1>
@@ -59,7 +59,7 @@ export function BuyerCenter() {
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-ochre bg-ochre-bg px-5 py-4">
               <p className="text-sm text-ink">
                 <span className="font-mono font-bold text-ochre">{formatRupees(overview.total_deferral_amount)}</span>{' '}
-                in tax deductions at risk under Section 37(2)(g) if unpaid by 31 March.
+                in tax deductions at risk under Sec. 43B(h) / 37(2)(g) if unpaid by 31 March.
               </p>
               <Link
                 to="/early-pay"
@@ -74,7 +74,7 @@ export function BuyerCenter() {
             <LedgerStripItem label="Total outstanding" value={formatRupees(overview.total_outstanding)} tone="down" />
             <LedgerStripItem label="Total paid to date" value={formatRupees(overview.total_paid_amount)} tone="up" />
             <LedgerStripItem
-              label="Tax deferred (37(2)(g))"
+              label="Tax deferred (43B(h)/37(2)(g))"
               value={formatRupees(overview.total_deferral_amount)}
               tone="warn"
               caption="Deferred, not lost - recovered when paid"
@@ -89,23 +89,22 @@ export function BuyerCenter() {
 
           <div className="mt-6 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
             <Card>
-              <h2 className="font-display text-sm uppercase tracking-wide text-ink-secondary">
-                Outstanding by supplier
-              </h2>
-              <div className="mt-2">
-                <AmountBarChart
+              <h2 className="eyebrow">Outstanding by Supplier</h2>
+              <div className="mt-5">
+                <LedgerBarList
                   data={overview.suppliers.slice(0, 8).map((s) => ({
                     name: s.supplier_name,
                     amount: s.total_outstanding,
                     color: s.scope_flag === 'INCLUDE' ? '#234B7A' : s.scope_flag === 'REVIEW' ? '#B26612' : '#8A8478',
+                    tag: s.scope_flag === 'INCLUDE' ? 'MSE' : s.scope_flag === 'EXCLUDE' ? 'MED' : 'REV',
+                    invoiceCount: s.invoice_count,
+                    avgDays: s.avg_days_to_pay,
                   }))}
                 />
               </div>
             </Card>
             <Card>
-              <h2 className="font-display text-sm uppercase tracking-wide text-ink-secondary">
-                Outstanding by tax scope
-              </h2>
+              <h2 className="eyebrow">Outstanding by Tax Scope</h2>
               <div className="mt-4">
                 <ScopeDonutChart breakdown={overview.scope_breakdown} height={180} />
               </div>
@@ -113,9 +112,7 @@ export function BuyerCenter() {
           </div>
 
           <Card className="mt-4">
-            <h2 className="font-display text-sm uppercase tracking-wide text-ink-secondary">
-              Money paid out, by month
-            </h2>
+            <h2 className="eyebrow">Money Paid Out, by Month</h2>
             <div className="mt-2">
               <TrendAreaChart data={overview.monthly_paid_trend} color="#234B7A" everyOther />
             </div>
@@ -123,7 +120,7 @@ export function BuyerCenter() {
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
             <div>
-              <h2 className="font-display text-lg text-ink">Your suppliers ({overview.suppliers.length})</h2>
+              <h2 className="font-display text-2xl text-ink">Your suppliers ({overview.suppliers.length})</h2>
               <Card className="mt-3 max-h-[560px] overflow-y-auto p-0">
                 <table className="w-full text-left text-xs">
                   <thead className="sticky top-0 bg-paper-sheet text-ink-secondary">

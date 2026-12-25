@@ -29,7 +29,7 @@ const HIGHLIGHTS = [
 export function CfoLanding() {
   const navigate = useNavigate()
   const [name, setName] = useState('')
-  const [company] = useState('Apex Auto OEM Ltd (Demo)')
+  const [company] = useState('Apex Auto OEM Ltd')
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
@@ -39,7 +39,7 @@ export function CfoLanding() {
             <Building2 size={13} strokeWidth={2} /> Buyer CFO
           </span>
           <h1 className="mt-5 font-display text-4xl leading-tight text-ink sm:text-5xl">
-            Section 37(2)(g) made late payment your problem too.
+            Sec. 43B(h) / 37(2)(g) made late payment your problem too.
           </h1>
           <p className="mt-5 max-w-lg text-lg text-ink-secondary">
             If an MSME invoice is still unpaid when the financial year ends, you lose the deduction for now. Kal Aana

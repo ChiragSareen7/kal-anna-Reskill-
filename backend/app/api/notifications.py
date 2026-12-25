@@ -58,7 +58,7 @@ def notifications(session: Session = Depends(get_db)) -> list[Notification]:
         )
 
     if repo.get_demo_stage(session) == "established":
-        apex_name = buyer_names.get(APEX_GSTIN, "Apex Auto OEM Ltd (Demo)")
+        apex_name = buyer_names.get(APEX_GSTIN, "Apex Auto OEM Ltd")
         items.append(
             Notification(
                 id="stage-established",

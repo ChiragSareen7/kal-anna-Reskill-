@@ -197,6 +197,7 @@ class ActivityEvent(BaseModel):
     text: str
     amount: float
     date: str
+    days: int | None = None
 
 
 class Notification(BaseModel):

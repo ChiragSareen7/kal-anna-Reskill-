@@ -92,13 +92,17 @@ export function SupplierScore() {
                 label={{ value: '45-day line', fontSize: 10, fill: '#136149' }}
               />
               <Tooltip
-                formatter={(v) => [`${v} invoices`, 'Count']}
-                contentStyle={{
-                  background: '#FFFDF9',
-                  border: '1px solid #DDD6C8',
-                  borderRadius: 3,
-                  color: '#181816',
-                  fontFamily: 'IBM Plex Mono',
+                content={({ active, payload }) => {
+                  if (!active || !payload?.length) return null
+                  const { label, count } = payload[0].payload as { label: string; count: number }
+                  return (
+                    <div className="rounded-[4px] border border-ink bg-ink px-3 py-2 shadow-[3px_3px_0px_rgba(24,24,22,0.18)]">
+                      <p className="font-mono text-[10px] tracking-wide text-[#A8A29E]">{label} DAYS</p>
+                      <p className="mt-0.5 font-mono text-sm font-bold text-[#FAF8F5]">
+                        {count} invoice{count === 1 ? '' : 's'}
+                      </p>
+                    </div>
+                  )
                 }}
               />
               <Bar dataKey="count" fill="#234B7A" radius={[2, 2, 0, 0]} />

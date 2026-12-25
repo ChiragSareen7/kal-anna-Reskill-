@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type Supplier, type SupplierOverviewResponse } from '../lib/api'
 import { ActivityFeed } from '../components/ActivityFeed'
-import { AmountBarChart } from '../components/charts/AmountBarChart'
+import { LedgerBarList } from '../components/charts/LedgerBarList'
 import { TrendAreaChart } from '../components/charts/TrendAreaChart'
 import { Stamp } from '../components/Stamp'
 import { Card, LedgerStrip, LedgerStripItem, Tag } from '../components/ui'
@@ -32,7 +32,7 @@ export function ControlCenter() {
   const history = overview?.payment_history.filter((p) => filterBuyer === 'all' || p.buyer_name === filterBuyer) ?? []
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1280px] px-6 py-6 lg:px-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl text-ink">Control Center</h1>
@@ -59,21 +59,20 @@ export function ControlCenter() {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Card>
-              <h2 className="font-display text-sm uppercase tracking-wide text-ink-secondary">Outstanding by buyer</h2>
-              <div className="mt-2">
-                <AmountBarChart
+              <h2 className="eyebrow">Outstanding by Buyer</h2>
+              <div className="mt-5">
+                <LedgerBarList
                   data={overview.buyers.map((b) => ({
-                    name: b.buyer_name.replace(' Ltd (Demo)', '').replace(' Pvt Ltd (Demo)', ''),
+                    name: b.buyer_name,
                     amount: b.outstanding_amount,
                     color: b.band === 'PROMPT_PAYER' ? '#136149' : b.band === 'MODERATE_RISK' ? '#B26612' : '#C43A27',
+                    invoiceCount: b.paid_invoice_count + b.open_invoice_count,
                   }))}
                 />
               </div>
             </Card>
             <Card>
-              <h2 className="font-display text-sm uppercase tracking-wide text-ink-secondary">
-                Money received, by month
-              </h2>
+              <h2 className="eyebrow">Money Received, by Month</h2>
               <div className="mt-2">
                 <TrendAreaChart data={overview.monthly_received_trend} color="#136149" everyOther />
               </div>
@@ -82,13 +81,16 @@ export function ControlCenter() {
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
             <div>
-              <h2 className="font-display text-lg text-ink">Your buyers ({overview.buyers.length})</h2>
+              <h2 className="font-display text-2xl text-ink">Your buyers ({overview.buyers.length})</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {overview.buyers.map((b) => (
-                  <Card key={b.buyer_gstin}>
+                  <Card
+                    key={b.buyer_gstin}
+                    className="transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-[4px_4px_0px_#DDD6C8]"
+                  >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="truncate font-display text-xl text-ink">{b.buyer_name}</p>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-display text-xl leading-snug text-ink">{b.buyer_name}</p>
                         <div className="mt-1.5">
                           <Stamp kind={stampForBand(b.band).kind} text={stampForBand(b.band).text} />
                         </div>
@@ -119,7 +121,7 @@ export function ControlCenter() {
               </div>
 
               <div className="mt-8 flex items-center justify-between">
-                <h2 className="font-display text-lg text-ink">Payment history</h2>
+                <h2 className="font-display text-2xl text-ink">Payment history</h2>
                 <div className="flex items-center gap-2">
                   <select
                     className="input mt-0 text-xs"

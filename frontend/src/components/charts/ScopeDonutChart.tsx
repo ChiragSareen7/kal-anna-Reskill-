@@ -1,5 +1,5 @@
 import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts'
-import { formatRupees } from '../../lib/format'
+import { formatPercent, formatRupees } from '../../lib/format'
 
 const SCOPE_COLORS: Record<string, string> = {
   INCLUDE: '#136149',
@@ -51,15 +51,20 @@ export function ScopeDonutChart({ breakdown, height = 180 }: { breakdown: Record
           <span className="eyebrow text-[9px]">Total</span>
         </div>
       </div>
-      <div className="min-w-0 space-y-2.5 text-xs">
+      <div className="min-w-0 flex-1 space-y-3 text-xs">
         {data.map((d) => (
-          <div key={d.key} className="flex items-center gap-2 whitespace-nowrap">
-            <span
-              className="h-2 w-2 shrink-0 rounded-full"
-              style={{ backgroundColor: SCOPE_COLORS[d.key] ?? '#234B7A' }}
-            />
-            <span className="text-ink-secondary">{d.name}</span>
-            <span className="font-mono font-semibold text-ink">{formatRupees(d.value, { compact: true })}</span>
+          <div key={d.key} className="flex items-center justify-between gap-4">
+            <span className="flex min-w-0 items-center gap-2">
+              <span
+                className="h-2 w-2 shrink-0 rounded-full"
+                style={{ backgroundColor: SCOPE_COLORS[d.key] ?? '#234B7A' }}
+              />
+              <span className="truncate text-ink-secondary">{d.name}</span>
+            </span>
+            <span className="flex shrink-0 items-baseline gap-2 whitespace-nowrap font-mono">
+              <span className="text-[10px] text-ink-muted">{formatPercent(d.value / total, 1)}</span>
+              <span className="font-semibold text-ink">{formatRupees(d.value, { compact: true })}</span>
+            </span>
           </div>
         ))}
       </div>

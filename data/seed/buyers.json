@@ -1,19 +1,19 @@
 [
   {
     "gstin": "09AABCA4821F1Z0",
-    "name": "Apex Auto OEM Ltd (Demo)",
+    "name": "Apex Auto OEM Ltd",
     "location": "Greater Noida, UP",
     "sector": "Auto OEM (anchor)"
   },
   {
-    "gstin": "09EBBFD6392C1ZD",
-    "name": "Varun Precision Industries Ltd (Demo)",
+    "gstin": "09DFDEA0536C1ZR",
+    "name": "Varun Precision Industries Ltd",
     "location": "Chakan, Pune, MH",
     "sector": "Industrial Equipment (anchor)"
   },
   {
-    "gstin": "09ABBEB8160C1ZR",
-    "name": "NorthStar Engineering Pvt Ltd (Demo)",
+    "gstin": "09BEABC4295F1ZG",
+    "name": "NorthStar Engineering Pvt Ltd",
     "location": "Bhosari, Pune, MH",
     "sector": "Industrial Equipment (anchor)"
   }

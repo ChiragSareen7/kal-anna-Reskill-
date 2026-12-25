@@ -111,8 +111,8 @@
   },
   {
     "supplier_id": "trader_bros",
-    "gstin": "09DDFDE1258F1ZG",
-    "name": "Trader Bros Hardware (Demo)",
+    "gstin": "09EDACE5468E1ZC",
+    "name": "Trader Bros Hardware",
     "udyam_type": "MICRO",
     "activity": "TRADING",
     "agreed_days": 45,
@@ -122,8 +122,8 @@
   },
   {
     "supplier_id": "vardhman_medium",
-    "gstin": "09CFFFE8233B1ZC",
-    "name": "Vardhman Medium Forge (Demo)",
+    "gstin": "09CDBFF0660B1ZS",
+    "name": "Vardhman Medium Forge",
     "udyam_type": "MEDIUM",
     "activity": "MANUFACTURING",
     "agreed_days": 45,
@@ -133,8 +133,8 @@
   },
   {
     "supplier_id": "gagan_auto",
-    "gstin": "09ACEDB6790C1ZG",
-    "name": "Gagan Auto Electricals (Demo)",
+    "gstin": "09BADEA4103C1Z8",
+    "name": "Gagan Auto Electricals",
     "udyam_type": "MICRO",
     "activity": "MANUFACTURING",
     "agreed_days": 45,
@@ -144,8 +144,8 @@
   },
   {
     "supplier_id": "yamuna_castings",
-    "gstin": "09DBDCB4556F1ZK",
-    "name": "Yamuna Expressway Castings (Demo)",
+    "gstin": "09BCEEE8528A1ZI",
+    "name": "Yamuna Expressway Castings",
     "udyam_type": "SMALL",
     "activity": "MANUFACTURING",
     "agreed_days": 45,

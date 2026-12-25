@@ -186,6 +186,7 @@ export interface ActivityEvent {
   text: string
   amount: number
   date: string
+  days: number | null
 }
 
 export interface Notification {

@@ -27,10 +27,7 @@ def recent(limit: int = 20, session: Session = Depends(get_db)) -> list[Activity
         buyer_name = buyer_names.get(row.buyer_gstin, "A buyer")
         days = (row.paid_date - row.acceptance_date).days if row.paid_date else None
         on_time = days is not None and days <= 45
-        text = (
-            f"{supplier_name} was paid by {buyer_name} - "
-            f"₹{row.value:,.0f} in {days} days" if days is not None else f"{supplier_name} was paid by {buyer_name}"
-        )
+        text = f"{supplier_name} was paid by {buyer_name}"
         events.append(
             ActivityEvent(
                 id=row.invoice_no,
@@ -38,6 +35,7 @@ def recent(limit: int = 20, session: Session = Depends(get_db)) -> list[Activity
                 text=text,
                 amount=row.value,
                 date=row.paid_date.isoformat() if row.paid_date else "",
+                days=days,
             )
         )
     return events

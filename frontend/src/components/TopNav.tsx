@@ -112,16 +112,16 @@ export function TopNav() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-rule-hairline bg-paper">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 h-16 border-b border-rule-hairline bg-paper">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
-            <Link to="/" className="flex shrink-0 items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-[3px] border-[1.5px] border-vermilion bg-vermilion-bg font-mono text-xs font-bold text-vermilion">
+            <Link to="/" className="flex shrink-0 items-center gap-2.5">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border-[1.5px] border-vermilion bg-vermilion-bg font-mono text-xs font-bold text-vermilion">
                 KA
               </span>
-              <span className="flex flex-col leading-none">
-                <span className="font-display text-xl font-semibold text-ink">Kal Aana</span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-ink-muted">
+              <span className="flex flex-col justify-center gap-0.5">
+                <span className="font-display text-[20px] leading-none text-ink">Kal Aana</span>
+                <span className="font-mono text-[9.5px] uppercase leading-none tracking-[0.14em] text-ink-muted">
                   Payer Bureau · IN
                 </span>
               </span>

@@ -59,9 +59,9 @@ export function VernierGauge({
   return (
     <div className="w-full">
       {variant === 'full' ? (
-        <div className="mb-2 flex items-baseline justify-between">
-          <span className="font-mono text-4xl font-bold tabular-nums text-ink">{displayScore}</span>
-          <span className="font-mono text-xs text-ink-muted">/ {max}</span>
+        <div className="mb-3 flex items-baseline gap-1.5">
+          <span className="font-mono text-[44px] font-bold leading-none tabular-nums text-ink">{displayScore}</span>
+          <span className="font-mono text-[15px] leading-none text-ink-muted">/ {max}</span>
         </div>
       ) : null}
 
@@ -73,12 +73,18 @@ export function VernierGauge({
         </div>
 
         <motion.div
-          className="absolute top-1/2 w-0.5 bg-ink"
-          style={{ height: variant === 'full' ? 20 : 12, marginTop: variant === 'full' ? -10 : -6 }}
+          className="absolute top-1/2"
+          style={{ marginTop: variant === 'full' ? -10 : -6 }}
           initial={reducedMotion ? { left: `${needlePct}%` } : { left: `${pct(min, min, max)}%` }}
           animate={{ left: `${needlePct}%` }}
           transition={{ duration: reducedMotion ? 0 : 1.1, ease: [0.22, 1, 0.36, 1] }}
-        />
+        >
+          <div className="-translate-x-1/2 bg-ink" style={{ width: 2, height: variant === 'full' ? 20 : 12 }} />
+          <div
+            className="-translate-x-1/2 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-ink"
+            style={{ marginTop: -1 }}
+          />
+        </motion.div>
 
         {variant === 'full' ? (
           <div className="mt-1.5 flex justify-between font-mono text-[10px] text-ink-muted">

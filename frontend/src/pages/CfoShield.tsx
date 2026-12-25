@@ -42,7 +42,7 @@ export function CfoShield() {
             Items at risk: <span className="text-down">{data.items.length}</span>
           </p>
           <p className="mt-1 font-mono text-2xl font-bold tabular-nums">{formatRupees(data.total_at_risk_amount)}</p>
-          <p className="text-xs text-ink-secondary">amount at risk, in scope for Section 37(2)(g)</p>
+          <p className="text-xs text-ink-secondary">amount at risk, in scope for Sec. 43B(h) / 37(2)(g)</p>
           <p className="mt-2 font-mono text-sm text-ink-secondary">
             Tax deferred if unpaid at year-end:{' '}
             <span className="font-semibold text-ink">{formatRupees(data.total_deferral_amount)}</span>

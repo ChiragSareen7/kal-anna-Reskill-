@@ -210,7 +210,7 @@
     "surrendered": true
   },
   {
-    "gstin": "09DDFDE1258F1ZG",
+    "gstin": "09EDACE5468E1ZC",
     "enterprise_type": "MICRO",
     "activity": "TRADING",
     "nic_2digit": "45",
@@ -220,7 +220,7 @@
     "surrendered": false
   },
   {
-    "gstin": "09DDFDE1258F1ZG",
+    "gstin": "09EDACE5468E1ZC",
     "enterprise_type": "MICRO",
     "activity": "TRADING",
     "nic_2digit": "45",
@@ -230,7 +230,7 @@
     "surrendered": false
   },
   {
-    "gstin": "09CFFFE8233B1ZC",
+    "gstin": "09CDBFF0660B1ZS",
     "enterprise_type": "MEDIUM",
     "activity": "MANUFACTURING",
     "nic_2digit": "29",
@@ -240,7 +240,7 @@
     "surrendered": false
   },
   {
-    "gstin": "09ACEDB6790C1ZG",
+    "gstin": "09BADEA4103C1Z8",
     "enterprise_type": "MICRO",
     "activity": "MANUFACTURING",
     "nic_2digit": "29",
@@ -250,7 +250,7 @@
     "surrendered": false
   },
   {
-    "gstin": "09ACEDB6790C1ZG",
+    "gstin": "09BADEA4103C1Z8",
     "enterprise_type": "MICRO",
     "activity": "MANUFACTURING",
     "nic_2digit": "29",
@@ -260,7 +260,7 @@
     "surrendered": false
   },
   {
-    "gstin": "09DBDCB4556F1ZK",
+    "gstin": "09BCEEE8528A1ZI",
     "enterprise_type": "SMALL",
     "activity": "MANUFACTURING",
     "nic_2digit": "29",
@@ -270,7 +270,7 @@
     "surrendered": false
   },
   {
-    "gstin": "09DBDCB4556F1ZK",
+    "gstin": "09BCEEE8528A1ZI",
     "enterprise_type": "SMALL",
     "activity": "MANUFACTURING",
     "nic_2digit": "29",

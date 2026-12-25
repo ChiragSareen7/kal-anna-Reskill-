@@ -8,6 +8,20 @@ export function formatRupees(value: number, opts: { compact?: boolean } = {}): s
   return `₹${rounded.toLocaleString('en-IN')}`
 }
 
+/** A concise axis-tick formatter: no space before the unit, no trailing
+ * ".0" - "₹0", "₹80L", "₹1.6Cr", "₹2.4Cr". */
+export function formatRupeesTick(value: number): string {
+  const abs = Math.abs(value)
+  if (abs === 0) return '₹0'
+  if (abs >= 1_00_00_000) return `₹${trimTrailingZero(value / 1_00_00_000)}Cr`
+  if (abs >= 1_00_000) return `₹${trimTrailingZero(value / 1_00_000)}L`
+  return `₹${Math.round(value).toLocaleString('en-IN')}`
+}
+
+function trimTrailingZero(n: number): string {
+  return n.toFixed(1).replace(/\.0$/, '')
+}
+
 export function formatRupeesSigned(value: number): string {
   const sign = value < 0 ? '-' : ''
   return `${sign}${formatRupees(Math.abs(value))}`

@@ -45,7 +45,7 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: 'CFO Tax Shield',
-    body: 'Section 37(2)(g) makes unpaid MSME invoices a tax problem at year-end. See the at-risk amount, the deferral, and the honest cost of paying early - before 31 March.',
+    body: 'Sec. 43B(h) / 37(2)(g) makes unpaid MSME invoices a tax problem at year-end. See the at-risk amount, the deferral, and the honest cost of paying early - before 31 March.',
   },
   {
     icon: FileText,
@@ -79,12 +79,14 @@ const STEPS = [
 
 function Stat({
   value,
+  prefix = '',
   suffix = '',
   label,
   caption,
   decimals = 0,
 }: {
   value: number
+  prefix?: string
   suffix?: string
   label: string
   caption: string
@@ -94,6 +96,7 @@ function Stat({
   return (
     <div className="border-l border-rule-hairline px-5 py-5 first:border-l-0">
       <div className="font-mono text-4xl font-bold tabular-nums text-ink sm:text-5xl">
+        {prefix}
         {n.toFixed(decimals)}
         {suffix}
       </div>
@@ -156,10 +159,7 @@ function CreditDossier() {
   const { score } = active.score
   const stamp = stampForBand(score.band, score.median_days)
   const bureauNote = active.score.insights[0] ?? 'No notable pattern yet.'
-  const bufferLine =
-    active.bufferPct != null && active.bufferPct > 0.0005
-      ? `Suggested PO Buffer: +${formatPercent(active.bufferPct, 2)}`
-      : 'Standard Terms Safe: 0.00% Buffer'
+  const hasBuffer = active.bufferPct != null && active.bufferPct > 0.0005
 
   return (
     <div className="relative">
@@ -193,9 +193,20 @@ function CreditDossier() {
           </div>
         ) : null}
 
-        <div className="mt-6 border-t border-dashed border-rule-strong pt-4">
-          <p className="font-mono text-sm font-bold text-ink">{bufferLine}</p>
-          <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{bureauNote}</p>
+        <div className="mt-6 border-t border-dashed border-[#B8AFA0] pt-4">
+          <div className="flex items-center justify-between gap-3">
+            <span className="font-mono text-xs uppercase tracking-wide text-ink-muted">
+              {hasBuffer ? 'Suggested PO Buffer' : 'Standard Terms'}
+            </span>
+            <span
+              className={`rounded-[3px] border px-2.5 py-1 font-mono text-sm font-bold ${
+                hasBuffer ? 'border-ochre/30 bg-ochre-bg text-ochre' : 'border-emerald/30 bg-emerald-bg text-emerald'
+              }`}
+            >
+              {hasBuffer ? `+${formatPercent(active.bufferPct!, 2)}` : 'Safe · 0.00%'}
+            </span>
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-ink-secondary">{bureauNote}</p>
         </div>
       </div>
     </div>
@@ -243,7 +254,7 @@ export function Landing() {
                 <CheckCircle2 size={13} className="text-emerald" /> GSTR-1 + UTR verified
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={13} className="text-emerald" /> Sec. 37(2)(g) ready
+                <CheckCircle2 size={13} className="text-emerald" /> Sec. 43B(h)/37(2)(g) ready
               </span>
             </div>
           </div>
@@ -260,15 +271,22 @@ export function Landing() {
           <div className="grid grid-cols-2 sm:grid-cols-4">
             <Stat
               value={9.4}
-              suffix=" L Cr"
+              prefix="₹"
+              suffix="L Cr"
               decimals={1}
               label="Stuck in late payments"
               caption="Economic Survey / GAME-D&B estimate, yearly"
             />
-            <Stat value={84} label="Average days to pay" caption="vs. a 45-day legal limit (MSMED Act)" />
+            <Stat
+              value={84}
+              suffix=" Days"
+              label="Average days to pay"
+              caption="vs. a 45-day legal limit (MSMED Act)"
+            />
             <Stat value={33} suffix="%" label="MSME Samadhaan claims pending" caption="PIB, as of 15 Dec 2026" />
             <Stat
               value={1}
+              prefix="< "
               suffix="%"
               label="Suppliers who ever complain"
               caption="GAME report - fear of losing the order"
