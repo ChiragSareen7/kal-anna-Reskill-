@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - KAL_AANA_ENV=production
+      - KAL_AANA_DB_PATH=/data/demo.db
+      - KAL_AANA_CORS_ORIGIN=http://localhost:5173
+    volumes:
+      - demo-db:/data
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      - backend
+
+volumes:
+  demo-db:
