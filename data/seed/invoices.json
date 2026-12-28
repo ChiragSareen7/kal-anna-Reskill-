@@ -305,7 +305,9 @@
       "acceptance_date": "2026-08-11",
       "value": 702433.64,
       "paid_date": "2026-12-13",
-      "days_to_pay": 124.88698573868757
+      "days_to_pay": 124.88698573868757,
+      "credited_amount": 689171.66,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "SHRE/25-26/H0034",
@@ -440,7 +442,9 @@
       "acceptance_date": "2026-10-06",
       "value": 1056414.37,
       "paid_date": "2026-11-26",
-      "days_to_pay": 51
+      "days_to_pay": 51,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 950772.93
     },
     {
       "invoice_no": "SHRE/25-26/H0049",
@@ -458,7 +462,9 @@
       "acceptance_date": "2026-05-16",
       "value": 1549349.62,
       "paid_date": "2026-08-14",
-      "days_to_pay": 90
+      "days_to_pay": 90,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 1518362.63
     },
     {
       "invoice_no": "SHRE/25-26/H0051",
@@ -539,7 +545,9 @@
       "acceptance_date": "2025-10-27",
       "value": 1305388.36,
       "paid_date": "2026-01-16",
-      "days_to_pay": 81
+      "days_to_pay": 81,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1174849.52
     },
     {
       "invoice_no": "SHRE/25-26/H0060",
@@ -728,7 +736,9 @@
       "acceptance_date": "2026-07-26",
       "value": 1276610.78,
       "paid_date": "2026-10-30",
-      "days_to_pay": 96.80489146682237
+      "days_to_pay": 96.80489146682237,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 1263844.67
     },
     {
       "invoice_no": "SHRE/25-26/H0081",
@@ -746,7 +756,9 @@
       "acceptance_date": "2026-05-14",
       "value": 1193199.98,
       "paid_date": "2026-09-05",
-      "days_to_pay": 114
+      "days_to_pay": 114,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1073879.98
     },
     {
       "invoice_no": "SHRE/25-26/H0083",
@@ -791,7 +803,8 @@
       "acceptance_date": "2026-04-30",
       "value": 1695384.05,
       "paid_date": "2026-07-31",
-      "days_to_pay": 92
+      "days_to_pay": 92,
+      "credited_amount": 1633581.9
     },
     {
       "invoice_no": "SHRE/25-26/H0088",
@@ -845,7 +858,9 @@
       "acceptance_date": "2026-04-24",
       "value": 1263039.6,
       "paid_date": "2026-08-08",
-      "days_to_pay": 106
+      "days_to_pay": 106,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 1250409.2
     },
     {
       "invoice_no": "SHRE/25-26/H0094",
@@ -863,7 +878,8 @@
       "acceptance_date": "2026-02-24",
       "value": 1714911.36,
       "paid_date": "2026-06-03",
-      "days_to_pay": 99
+      "days_to_pay": 99,
+      "credited_amount": 1640947.99
     },
     {
       "invoice_no": "NOID/25-26/H0001",
@@ -899,7 +915,9 @@
       "acceptance_date": "2025-10-21",
       "value": 447883.9,
       "paid_date": "2025-11-22",
-      "days_to_pay": 32
+      "days_to_pay": 32,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 443405.06
     },
     {
       "invoice_no": "NOID/25-26/H0005",
@@ -1007,7 +1025,9 @@
       "acceptance_date": "2026-04-28",
       "value": 2560541.25,
       "paid_date": "2026-07-23",
-      "days_to_pay": 86
+      "days_to_pay": 86,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 2304487.12
     },
     {
       "invoice_no": "NOID/25-26/H0017",
@@ -1043,7 +1063,9 @@
       "acceptance_date": "2026-03-27",
       "value": 1547957.27,
       "paid_date": "2026-06-11",
-      "days_to_pay": 76
+      "days_to_pay": 76,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 1532477.7
     },
     {
       "invoice_no": "NOID/25-26/H0021",
@@ -1151,7 +1173,8 @@
       "acceptance_date": "2025-07-27",
       "value": 2754073.91,
       "paid_date": "2025-10-29",
-      "days_to_pay": 94
+      "days_to_pay": 94,
+      "credited_amount": 2535969.77
     },
     {
       "invoice_no": "NOID/25-26/H0033",
@@ -1430,7 +1453,9 @@
       "acceptance_date": "2025-05-25",
       "value": 2895654.64,
       "paid_date": "2025-07-01",
-      "days_to_pay": 37
+      "days_to_pay": 37,
+      "credited_amount": 2865176.91,
+      "deduction_narration": "NEFT/DEBIT NOTE RAISED BY BUYER - RECOVERY"
     },
     {
       "invoice_no": "NOID/25-26/H0064",
@@ -1745,7 +1770,9 @@
       "acceptance_date": "2026-08-15",
       "value": 1363807.86,
       "paid_date": "2026-11-11",
-      "days_to_pay": 88.5172567414678
+      "days_to_pay": 88.5172567414678,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1227427.07
     },
     {
       "invoice_no": "NOID/25-26/H0099",
@@ -1826,7 +1853,9 @@
       "acceptance_date": "2026-09-29",
       "value": 1861431.95,
       "paid_date": "2026-11-29",
-      "days_to_pay": 61
+      "days_to_pay": 61,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1675288.75
     },
     {
       "invoice_no": "NOID/25-26/H0108",
@@ -1844,7 +1873,9 @@
       "acceptance_date": "2025-11-19",
       "value": 2327993.05,
       "paid_date": "2026-02-11",
-      "days_to_pay": 84
+      "days_to_pay": 84,
+      "credited_amount": 2291285.8,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "KAVE/25-26/H0000",
@@ -1916,7 +1947,8 @@
       "acceptance_date": "2026-03-20",
       "value": 1257293.6,
       "paid_date": "2026-06-20",
-      "days_to_pay": 92
+      "days_to_pay": 92,
+      "credited_amount": 1186111.37
     },
     {
       "invoice_no": "KAVE/25-26/H0008",
@@ -1979,7 +2011,8 @@
       "acceptance_date": "2025-10-12",
       "value": 2468846.27,
       "paid_date": "2026-02-18",
-      "days_to_pay": 129
+      "days_to_pay": 129,
+      "credited_amount": 2384619.24
     },
     {
       "invoice_no": "KAVE/25-26/H0015",
@@ -2114,7 +2147,9 @@
       "acceptance_date": "2025-05-17",
       "value": 611014.4,
       "paid_date": "2025-08-19",
-      "days_to_pay": 94
+      "days_to_pay": 94,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 549912.96
     },
     {
       "invoice_no": "KAVE/25-26/H0030",
@@ -2159,7 +2194,8 @@
       "acceptance_date": "2026-04-07",
       "value": 3429096.09,
       "paid_date": "2026-07-08",
-      "days_to_pay": 92
+      "days_to_pay": 92,
+      "credited_amount": 3198833.44
     },
     {
       "invoice_no": "KAVE/25-26/H0035",
@@ -2366,7 +2402,9 @@
       "acceptance_date": "2026-10-28",
       "value": 2429089.66,
       "paid_date": "2026-11-26",
-      "days_to_pay": 29
+      "days_to_pay": 29,
+      "credited_amount": 2397285.05,
+      "deduction_narration": "NEFT/SHORT PAYMENT - QUALITY REJECTION"
     },
     {
       "invoice_no": "KAVE/25-26/H0058",
@@ -2447,7 +2485,9 @@
       "acceptance_date": "2025-06-11",
       "value": 2326150.44,
       "paid_date": "2025-09-27",
-      "days_to_pay": 108
+      "days_to_pay": 108,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 2279627.43
     },
     {
       "invoice_no": "KAVE/25-26/H0067",
@@ -2591,7 +2631,9 @@
       "acceptance_date": "2025-12-06",
       "value": 1581439.41,
       "paid_date": "2026-03-13",
-      "days_to_pay": 97
+      "days_to_pay": 97,
+      "credited_amount": 1561185.89,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "KAVE/25-26/H0083",
@@ -2645,7 +2687,9 @@
       "acceptance_date": "2026-08-19",
       "value": 2479627.13,
       "paid_date": "2026-11-17",
-      "days_to_pay": 90.94749914757827
+      "days_to_pay": 90.94749914757827,
+      "credited_amount": 2417313.24,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "KAVE/25-26/H0089",
@@ -2888,7 +2932,8 @@
       "acceptance_date": "2026-06-26",
       "value": 1987871.32,
       "paid_date": "2026-09-21",
-      "days_to_pay": 87
+      "days_to_pay": 87,
+      "credited_amount": 1906414.58
     },
     {
       "invoice_no": "ECOT/25-26/H0026",
@@ -2915,7 +2960,9 @@
       "acceptance_date": "2025-07-15",
       "value": 1950910.04,
       "paid_date": "2025-10-18",
-      "days_to_pay": 95
+      "days_to_pay": 95,
+      "credited_amount": 1924371.63,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "ECOT/25-26/H0029",
@@ -3068,7 +3115,8 @@
       "acceptance_date": "2025-05-15",
       "value": 351975.14,
       "paid_date": "2025-08-24",
-      "days_to_pay": 101
+      "days_to_pay": 101,
+      "credited_amount": 341241.09
     },
     {
       "invoice_no": "ECOT/25-26/H0046",
@@ -3131,7 +3179,8 @@
       "acceptance_date": "2026-10-09",
       "value": 1442317.36,
       "paid_date": "2026-12-14",
-      "days_to_pay": 66
+      "days_to_pay": 66,
+      "credited_amount": 1424498.72
     },
     {
       "invoice_no": "ECOT/25-26/H0053",
@@ -3221,7 +3270,8 @@
       "acceptance_date": "2025-05-29",
       "value": 2340040.12,
       "paid_date": "2025-07-06",
-      "days_to_pay": 38
+      "days_to_pay": 38,
+      "credited_amount": 2298441.82
     },
     {
       "invoice_no": "ECOT/25-26/H0063",
@@ -3320,7 +3370,9 @@
       "acceptance_date": "2026-03-22",
       "value": 1259861.37,
       "paid_date": "2026-06-09",
-      "days_to_pay": 79
+      "days_to_pay": 79,
+      "credited_amount": 1237480.28,
+      "deduction_narration": "NEFT/DEBIT NOTE RAISED BY BUYER - RECOVERY"
     },
     {
       "invoice_no": "ECOT/25-26/H0074",
@@ -3392,7 +3444,8 @@
       "acceptance_date": "2026-10-17",
       "value": 1909164.12,
       "paid_date": "2026-12-10",
-      "days_to_pay": 54
+      "days_to_pay": 54,
+      "credited_amount": 1816822.05
     },
     {
       "invoice_no": "ECOT/25-26/H0082",
@@ -3428,7 +3481,9 @@
       "acceptance_date": "2026-01-07",
       "value": 1269038.74,
       "paid_date": "2026-04-07",
-      "days_to_pay": 90
+      "days_to_pay": 90,
+      "credited_amount": 1248400.21,
+      "deduction_narration": "NEFT/SHORT PAYMENT - QUALITY REJECTION"
     },
     {
       "invoice_no": "PHAS/25-26/H0001",
@@ -3608,7 +3663,8 @@
       "acceptance_date": "2026-10-28",
       "value": 1741134.02,
       "paid_date": "2026-12-07",
-      "days_to_pay": 40
+      "days_to_pay": 40,
+      "credited_amount": 1707796.79
     },
     {
       "invoice_no": "PHAS/25-26/H0021",
@@ -3653,7 +3709,8 @@
       "acceptance_date": "2026-09-14",
       "value": 1349490.71,
       "paid_date": "2026-12-17",
-      "days_to_pay": 94.01851917566174
+      "days_to_pay": 94.01851917566174,
+      "credited_amount": 1249665.23
     },
     {
       "invoice_no": "PHAS/25-26/H0026",
@@ -3707,7 +3764,9 @@
       "acceptance_date": "2025-11-20",
       "value": 2312880.77,
       "paid_date": "2026-02-20",
-      "days_to_pay": 92
+      "days_to_pay": 92,
+      "credited_amount": 2260680.26,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "PHAS/25-26/H0032",
@@ -3797,7 +3856,8 @@
       "acceptance_date": "2026-01-21",
       "value": 1835370.95,
       "paid_date": "2026-04-24",
-      "days_to_pay": 93
+      "days_to_pay": 93,
+      "credited_amount": 1777762.75
     },
     {
       "invoice_no": "PHAS/25-26/H0042",
@@ -3851,7 +3911,9 @@
       "acceptance_date": "2026-10-28",
       "value": 1065702.61,
       "paid_date": "2026-12-05",
-      "days_to_pay": 38
+      "days_to_pay": 38,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 959132.35
     },
     {
       "invoice_no": "PHAS/25-26/H0048",
@@ -3887,7 +3949,9 @@
       "acceptance_date": "2026-08-01",
       "value": 1327736.65,
       "paid_date": "2026-11-13",
-      "days_to_pay": 104.21951105822254
+      "days_to_pay": 104.21951105822254,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 1314459.28
     },
     {
       "invoice_no": "PHAS/25-26/H0052",
@@ -4049,7 +4113,9 @@
       "acceptance_date": "2026-01-28",
       "value": 1830182.08,
       "paid_date": "2026-05-15",
-      "days_to_pay": 107
+      "days_to_pay": 107,
+      "credited_amount": 1776626.6,
+      "deduction_narration": "NEFT/SHORT PAYMENT - QUALITY REJECTION"
     },
     {
       "invoice_no": "PHAS/25-26/H0070",
@@ -4112,7 +4178,8 @@
       "acceptance_date": "2026-09-05",
       "value": 1761755.12,
       "paid_date": "2026-12-10",
-      "days_to_pay": 96
+      "days_to_pay": 96,
+      "credited_amount": 1657200.28
     },
     {
       "invoice_no": "PHAS/25-26/H0077",
@@ -4130,7 +4197,9 @@
       "acceptance_date": "2026-02-10",
       "value": 2686574.35,
       "paid_date": "2026-04-28",
-      "days_to_pay": 77
+      "days_to_pay": 77,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 2632842.86
     },
     {
       "invoice_no": "PHAS/25-26/H0079",
@@ -4139,7 +4208,9 @@
       "acceptance_date": "2025-06-14",
       "value": 1402492.37,
       "paid_date": "2025-07-27",
-      "days_to_pay": 43
+      "days_to_pay": 43,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 1374442.52
     },
     {
       "invoice_no": "PHAS/25-26/H0080",
@@ -4202,7 +4273,8 @@
       "acceptance_date": "2026-05-08",
       "value": 311114.54,
       "paid_date": "2026-08-14",
-      "days_to_pay": 98
+      "days_to_pay": 98,
+      "credited_amount": 290609.74
     },
     {
       "invoice_no": "PHAS/25-26/H0087",
@@ -4283,7 +4355,9 @@
       "acceptance_date": "2026-02-23",
       "value": 1968003.37,
       "paid_date": "2026-07-06",
-      "days_to_pay": 133
+      "days_to_pay": 133,
+      "credited_amount": 1945114.85,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "PHAS/25-26/H0096",
@@ -4346,7 +4420,9 @@
       "acceptance_date": "2026-10-23",
       "value": 1356841.58,
       "paid_date": "2026-11-28",
-      "days_to_pay": 36.65472821037933
+      "days_to_pay": 36.65472821037933,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 1329704.75
     },
     {
       "invoice_no": "SECT/25-26/H0003",
@@ -4472,7 +4548,9 @@
       "acceptance_date": "2026-03-12",
       "value": 2929094.21,
       "paid_date": "2026-04-06",
-      "days_to_pay": 25
+      "days_to_pay": 25,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 2636184.79
     },
     {
       "invoice_no": "SECT/25-26/H0017",
@@ -4607,7 +4685,8 @@
       "acceptance_date": "2026-04-24",
       "value": 1823216.32,
       "paid_date": "2026-05-17",
-      "days_to_pay": 23
+      "days_to_pay": 23,
+      "credited_amount": 1711907.95
     },
     {
       "invoice_no": "SECT/25-26/H0032",
@@ -4679,7 +4758,9 @@
       "acceptance_date": "2025-09-14",
       "value": 2113426.94,
       "paid_date": "2025-11-11",
-      "days_to_pay": 58
+      "days_to_pay": 58,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 2092292.67
     },
     {
       "invoice_no": "SECT/25-26/H0040",
@@ -4724,7 +4805,9 @@
       "acceptance_date": "2026-01-05",
       "value": 2069720.72,
       "paid_date": "2026-03-08",
-      "days_to_pay": 62
+      "days_to_pay": 62,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 2049023.51
     },
     {
       "invoice_no": "SECT/25-26/H0045",
@@ -4832,7 +4915,9 @@
       "acceptance_date": "2025-09-19",
       "value": 1647527.49,
       "paid_date": "2025-10-26",
-      "days_to_pay": 37
+      "days_to_pay": 37,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 1614576.94
     },
     {
       "invoice_no": "SECT/25-26/H0057",
@@ -4868,7 +4953,8 @@
       "acceptance_date": "2026-03-09",
       "value": 2935312.77,
       "paid_date": "2026-04-01",
-      "days_to_pay": 23
+      "days_to_pay": 23,
+      "credited_amount": 2829937.42
     },
     {
       "invoice_no": "SECT/25-26/H0061",
@@ -4904,7 +4990,8 @@
       "acceptance_date": "2026-02-28",
       "value": 2912782.45,
       "paid_date": "2026-03-18",
-      "days_to_pay": 18
+      "days_to_pay": 18,
+      "credited_amount": 2818674.76
     },
     {
       "invoice_no": "SECT/25-26/H0065",
@@ -4922,7 +5009,9 @@
       "acceptance_date": "2025-10-02",
       "value": 2060317.3,
       "paid_date": "2025-12-08",
-      "days_to_pay": 67
+      "days_to_pay": 67,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1854285.57
     },
     {
       "invoice_no": "SECT/25-26/H0067",
@@ -4940,7 +5029,9 @@
       "acceptance_date": "2025-06-10",
       "value": 1897770.29,
       "paid_date": "2025-08-22",
-      "days_to_pay": 73
+      "days_to_pay": 73,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1707993.26
     },
     {
       "invoice_no": "SECT/25-26/H0069",
@@ -4976,7 +5067,8 @@
       "acceptance_date": "2025-05-08",
       "value": 1450494.38,
       "paid_date": "2025-07-24",
-      "days_to_pay": 77
+      "days_to_pay": 77,
+      "credited_amount": 1423269.72
     },
     {
       "invoice_no": "DADR/25-26/H0003",
@@ -5003,7 +5095,8 @@
       "acceptance_date": "2026-05-15",
       "value": 1361109.45,
       "paid_date": "2026-08-01",
-      "days_to_pay": 78
+      "days_to_pay": 78,
+      "credited_amount": 1257951.0
     },
     {
       "invoice_no": "DADR/25-26/H0006",
@@ -5057,7 +5150,9 @@
       "acceptance_date": "2026-03-23",
       "value": 1702131.0,
       "paid_date": "2026-07-11",
-      "days_to_pay": 110
+      "days_to_pay": 110,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1531917.9
     },
     {
       "invoice_no": "DADR/25-26/H0012",
@@ -5174,7 +5269,9 @@
       "acceptance_date": "2025-06-26",
       "value": 1302194.38,
       "paid_date": "2025-09-13",
-      "days_to_pay": 79
+      "days_to_pay": 79,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 1276150.49
     },
     {
       "invoice_no": "DADR/25-26/H0025",
@@ -5192,7 +5289,8 @@
       "acceptance_date": "2026-06-03",
       "value": 2139379.34,
       "paid_date": "2026-09-21",
-      "days_to_pay": 110
+      "days_to_pay": 110,
+      "credited_amount": 1981823.71
     },
     {
       "invoice_no": "DADR/25-26/H0027",
@@ -5255,7 +5353,8 @@
       "acceptance_date": "2025-09-19",
       "value": 1234687.71,
       "paid_date": "2025-11-04",
-      "days_to_pay": 46
+      "days_to_pay": 46,
+      "credited_amount": 1137323.69
     },
     {
       "invoice_no": "DADR/25-26/H0034",
@@ -5444,7 +5543,8 @@
       "acceptance_date": "2025-07-05",
       "value": 1446312.73,
       "paid_date": "2025-09-13",
-      "days_to_pay": 70
+      "days_to_pay": 70,
+      "credited_amount": 1392272.12
     },
     {
       "invoice_no": "DADR/25-26/H0055",
@@ -5480,7 +5580,8 @@
       "acceptance_date": "2025-05-20",
       "value": 2303774.47,
       "paid_date": "2025-06-20",
-      "days_to_pay": 31
+      "days_to_pay": 31,
+      "credited_amount": 2225394.9
     },
     {
       "invoice_no": "DADR/25-26/H0059",
@@ -5489,7 +5590,8 @@
       "acceptance_date": "2026-07-15",
       "value": 1760858.04,
       "paid_date": "2026-08-22",
-      "days_to_pay": 38
+      "days_to_pay": 38,
+      "credited_amount": 1742819.63
     },
     {
       "invoice_no": "DADR/25-26/H0060",
@@ -5570,7 +5672,9 @@
       "acceptance_date": "2026-04-28",
       "value": 2879061.87,
       "paid_date": "2026-06-03",
-      "days_to_pay": 36
+      "days_to_pay": 36,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 2821480.63
     },
     {
       "invoice_no": "DADR/25-26/H0069",
@@ -5669,7 +5773,9 @@
       "acceptance_date": "2025-10-11",
       "value": 3173320.19,
       "paid_date": "2026-01-08",
-      "days_to_pay": 89
+      "days_to_pay": 89,
+      "credited_amount": 3134131.48,
+      "deduction_narration": "NEFT/SHORT PAYMENT - QUALITY REJECTION"
     },
     {
       "invoice_no": "SURA/25-26/H0000",
@@ -5687,7 +5793,9 @@
       "acceptance_date": "2026-08-25",
       "value": 3458024.11,
       "paid_date": "2026-12-23",
-      "days_to_pay": 120
+      "days_to_pay": 120,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 3112221.7
     },
     {
       "invoice_no": "SURA/25-26/H0002",
@@ -6092,7 +6200,9 @@
       "acceptance_date": "2025-05-12",
       "value": 3041034.47,
       "paid_date": "2025-08-26",
-      "days_to_pay": 106
+      "days_to_pay": 106,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 3010624.13
     },
     {
       "invoice_no": "SURA/25-26/H0047",
@@ -6173,7 +6283,8 @@
       "acceptance_date": "2025-08-10",
       "value": 692088.51,
       "paid_date": "2025-12-05",
-      "days_to_pay": 117
+      "days_to_pay": 117,
+      "credited_amount": 652611.09
     },
     {
       "invoice_no": "SURA/25-26/H0056",
@@ -6191,7 +6302,8 @@
       "acceptance_date": "2026-06-18",
       "value": 2486281.33,
       "paid_date": "2026-09-23",
-      "days_to_pay": 97
+      "days_to_pay": 97,
+      "credited_amount": 2449046.37
     },
     {
       "invoice_no": "SURA/25-26/H0058",
@@ -6200,7 +6312,9 @@
       "acceptance_date": "2025-09-24",
       "value": 3206573.49,
       "paid_date": "2026-01-04",
-      "days_to_pay": 102
+      "days_to_pay": 102,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 3142442.02
     },
     {
       "invoice_no": "SURA/25-26/H0059",
@@ -6245,7 +6359,8 @@
       "acceptance_date": "2026-04-03",
       "value": 2110083.57,
       "paid_date": "2026-07-15",
-      "days_to_pay": 103
+      "days_to_pay": 103,
+      "credited_amount": 2070803.69
     },
     {
       "invoice_no": "SURA/25-26/H0064",
@@ -6254,7 +6369,8 @@
       "acceptance_date": "2026-02-24",
       "value": 875410.8,
       "paid_date": "2026-05-21",
-      "days_to_pay": 86
+      "days_to_pay": 86,
+      "credited_amount": 847961.37
     },
     {
       "invoice_no": "SURA/25-26/H0065",
@@ -6299,7 +6415,8 @@
       "acceptance_date": "2026-05-03",
       "value": 863521.18,
       "paid_date": "2026-08-27",
-      "days_to_pay": 116
+      "days_to_pay": 116,
+      "credited_amount": 849975.51
     },
     {
       "invoice_no": "SURA/25-26/H0070",
@@ -6461,7 +6578,9 @@
       "acceptance_date": "2025-06-19",
       "value": 3443614.9,
       "paid_date": "2025-10-08",
-      "days_to_pay": 111
+      "days_to_pay": 111,
+      "credited_amount": 3371674.08,
+      "deduction_narration": "NEFT/SHORT PAYMENT - QUALITY REJECTION"
     },
     {
       "invoice_no": "SURA/25-26/H0088",
@@ -6497,7 +6616,9 @@
       "acceptance_date": "2025-05-20",
       "value": 2644270.38,
       "paid_date": "2025-09-20",
-      "days_to_pay": 123
+      "days_to_pay": 123,
+      "credited_amount": 2598968.33,
+      "deduction_narration": "NEFT/SHORT PAYMENT - QUALITY REJECTION"
     },
     {
       "invoice_no": "SURA/25-26/H0092",
@@ -6506,7 +6627,9 @@
       "acceptance_date": "2025-09-18",
       "value": 2047276.7,
       "paid_date": "2025-12-11",
-      "days_to_pay": 84
+      "days_to_pay": 84,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1842549.03
     },
     {
       "invoice_no": "SURA/25-26/H0093",
@@ -6533,7 +6656,8 @@
       "acceptance_date": "2026-02-21",
       "value": 635120.16,
       "paid_date": "2026-03-31",
-      "days_to_pay": 38
+      "days_to_pay": 38,
+      "credited_amount": 590918.83
     },
     {
       "invoice_no": "HIND/25-26/H0001",
@@ -6596,7 +6720,9 @@
       "acceptance_date": "2026-08-16",
       "value": 1242558.24,
       "paid_date": "2026-09-12",
-      "days_to_pay": 27
+      "days_to_pay": 27,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 1230132.66
     },
     {
       "invoice_no": "HIND/25-26/H0008",
@@ -6659,7 +6785,9 @@
       "acceptance_date": "2025-07-09",
       "value": 1400132.44,
       "paid_date": "2025-08-15",
-      "days_to_pay": 37
+      "days_to_pay": 37,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1260119.2
     },
     {
       "invoice_no": "HIND/25-26/H0015",
@@ -6686,7 +6814,8 @@
       "acceptance_date": "2026-07-31",
       "value": 1563373.97,
       "paid_date": "2026-10-28",
-      "days_to_pay": 89.30366548829836
+      "days_to_pay": 89.30366548829836,
+      "credited_amount": 1465991.77
     },
     {
       "invoice_no": "HIND/25-26/H0018",
@@ -6740,7 +6869,9 @@
       "acceptance_date": "2025-06-08",
       "value": 3041197.38,
       "paid_date": "2025-07-02",
-      "days_to_pay": 24
+      "days_to_pay": 24,
+      "credited_amount": 2969649.82,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "HIND/25-26/H0024",
@@ -6767,7 +6898,9 @@
       "acceptance_date": "2025-07-12",
       "value": 2100588.03,
       "paid_date": "2025-09-24",
-      "days_to_pay": 74
+      "days_to_pay": 74,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 2079582.15
     },
     {
       "invoice_no": "HIND/25-26/H0027",
@@ -6893,7 +7026,9 @@
       "acceptance_date": "2025-05-30",
       "value": 1760635.73,
       "paid_date": "2025-07-02",
-      "days_to_pay": 33
+      "days_to_pay": 33,
+      "credited_amount": 1735071.02,
+      "deduction_narration": "NEFT/SHORT PAYMENT - QUALITY REJECTION"
     },
     {
       "invoice_no": "HIND/25-26/H0041",
@@ -7028,7 +7163,9 @@
       "acceptance_date": "2026-08-07",
       "value": 3462755.09,
       "paid_date": "2026-09-05",
-      "days_to_pay": 29
+      "days_to_pay": 29,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 3428127.54
     },
     {
       "invoice_no": "HIND/25-26/H0056",
@@ -7091,7 +7228,8 @@
       "acceptance_date": "2025-11-14",
       "value": 2342603.49,
       "paid_date": "2026-02-11",
-      "days_to_pay": 89
+      "days_to_pay": 89,
+      "credited_amount": 2308960.52
     },
     {
       "invoice_no": "GREA/25-26/H0003",
@@ -7325,7 +7463,9 @@
       "acceptance_date": "2026-09-30",
       "value": 2391416.38,
       "paid_date": "2026-12-20",
-      "days_to_pay": 81
+      "days_to_pay": 81,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 2367502.22
     },
     {
       "invoice_no": "GREA/25-26/H0029",
@@ -7352,7 +7492,9 @@
       "acceptance_date": "2025-04-10",
       "value": 1163926.88,
       "paid_date": "2025-06-28",
-      "days_to_pay": 79
+      "days_to_pay": 79,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1047534.19
     },
     {
       "invoice_no": "GREA/25-26/H0032",
@@ -7532,7 +7674,9 @@
       "acceptance_date": "2026-04-03",
       "value": 3060242.48,
       "paid_date": "2026-06-24",
-      "days_to_pay": 82
+      "days_to_pay": 82,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 2999037.63
     },
     {
       "invoice_no": "GREA/25-26/H0052",
@@ -7595,7 +7739,9 @@
       "acceptance_date": "2025-04-12",
       "value": 802167.59,
       "paid_date": "2025-06-21",
-      "days_to_pay": 70
+      "days_to_pay": 70,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 721950.83
     },
     {
       "invoice_no": "TRAD/25-26/H0004",
@@ -7640,7 +7786,9 @@
       "acceptance_date": "2026-02-18",
       "value": 628458.63,
       "paid_date": "2026-05-06",
-      "days_to_pay": 77
+      "days_to_pay": 77,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 622174.04
     },
     {
       "invoice_no": "TRAD/25-26/H0009",
@@ -7712,7 +7860,9 @@
       "acceptance_date": "2026-05-25",
       "value": 2254725.65,
       "paid_date": "2026-08-28",
-      "days_to_pay": 95
+      "days_to_pay": 95,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 2209631.14
     },
     {
       "invoice_no": "TRAD/25-26/H0017",
@@ -7838,7 +7988,8 @@
       "acceptance_date": "2025-08-14",
       "value": 1912459.0,
       "paid_date": "2025-10-29",
-      "days_to_pay": 76
+      "days_to_pay": 76,
+      "credited_amount": 1772203.77
     },
     {
       "invoice_no": "TRAD/25-26/H0031",
@@ -7973,7 +8124,8 @@
       "acceptance_date": "2025-06-16",
       "value": 1507034.33,
       "paid_date": "2025-10-03",
-      "days_to_pay": 109
+      "days_to_pay": 109,
+      "credited_amount": 1407620.52
     },
     {
       "invoice_no": "TRAD/25-26/H0046",
@@ -8018,7 +8170,9 @@
       "acceptance_date": "2026-04-02",
       "value": 3362360.7,
       "paid_date": "2026-05-06",
-      "days_to_pay": 34
+      "days_to_pay": 34,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 3328737.09
     },
     {
       "invoice_no": "TRAD/25-26/H0051",
@@ -8081,7 +8235,8 @@
       "acceptance_date": "2025-07-26",
       "value": 2028759.4,
       "paid_date": "2025-10-21",
-      "days_to_pay": 87
+      "days_to_pay": 87,
+      "credited_amount": 1891830.85
     },
     {
       "invoice_no": "TRAD/25-26/H0058",
@@ -8153,7 +8308,8 @@
       "acceptance_date": "2025-12-14",
       "value": 1127673.47,
       "paid_date": "2026-03-14",
-      "days_to_pay": 90
+      "days_to_pay": 90,
+      "credited_amount": 1045545.04
     },
     {
       "invoice_no": "TRAD/25-26/H0066",
@@ -8270,7 +8426,9 @@
       "acceptance_date": "2025-10-06",
       "value": 2971194.77,
       "paid_date": "2025-12-28",
-      "days_to_pay": 83
+      "days_to_pay": 83,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 2911770.87
     },
     {
       "invoice_no": "TRAD/25-26/H0079",
@@ -8315,7 +8473,8 @@
       "acceptance_date": "2025-06-11",
       "value": 1316915.0,
       "paid_date": "2025-09-09",
-      "days_to_pay": 90
+      "days_to_pay": 90,
+      "credited_amount": 1236685.89
     },
     {
       "invoice_no": "TRAD/25-26/H0084",
@@ -8333,7 +8492,8 @@
       "acceptance_date": "2026-04-09",
       "value": 1302287.3,
       "paid_date": "2026-07-27",
-      "days_to_pay": 109
+      "days_to_pay": 109,
+      "credited_amount": 1246194.24
     },
     {
       "invoice_no": "TRAD/25-26/H0086",
@@ -8342,7 +8502,9 @@
       "acceptance_date": "2025-11-13",
       "value": 2350683.34,
       "paid_date": "2026-02-19",
-      "days_to_pay": 98
+      "days_to_pay": 98,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 2115615.01
     },
     {
       "invoice_no": "TRAD/25-26/H0087",
@@ -8432,7 +8594,9 @@
       "acceptance_date": "2025-04-11",
       "value": 3013541.89,
       "paid_date": "2025-07-10",
-      "days_to_pay": 90
+      "days_to_pay": 90,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 2983406.47
     },
     {
       "invoice_no": "VARD/25-26/H0007",
@@ -8558,7 +8722,9 @@
       "acceptance_date": "2025-11-22",
       "value": 2460734.16,
       "paid_date": "2026-02-17",
-      "days_to_pay": 87
+      "days_to_pay": 87,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 2411519.48
     },
     {
       "invoice_no": "VARD/25-26/H0021",
@@ -8567,7 +8733,8 @@
       "acceptance_date": "2026-08-04",
       "value": 371827.32,
       "paid_date": "2026-11-24",
-      "days_to_pay": 112.00734593354284
+      "days_to_pay": 112.00734593354284,
+      "credited_amount": 368011.62
     },
     {
       "invoice_no": "VARD/25-26/H0022",
@@ -8621,7 +8788,8 @@
       "acceptance_date": "2026-07-27",
       "value": 2222683.89,
       "paid_date": "2026-11-25",
-      "days_to_pay": 121.61555930957925
+      "days_to_pay": 121.61555930957925,
+      "credited_amount": 2078529.69
     },
     {
       "invoice_no": "VARD/25-26/H0028",
@@ -8648,7 +8816,9 @@
       "acceptance_date": "2025-04-17",
       "value": 3050693.41,
       "paid_date": "2025-07-22",
-      "days_to_pay": 96
+      "days_to_pay": 96,
+      "credited_amount": 2991720.55,
+      "deduction_narration": "NEFT/DEBIT NOTE RAISED BY BUYER - RECOVERY"
     },
     {
       "invoice_no": "VARD/25-26/H0031",
@@ -8693,7 +8863,9 @@
       "acceptance_date": "2026-04-15",
       "value": 2532456.98,
       "paid_date": "2026-06-24",
-      "days_to_pay": 70
+      "days_to_pay": 70,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 2279211.28
     },
     {
       "invoice_no": "VARD/25-26/H0036",
@@ -8765,7 +8937,9 @@
       "acceptance_date": "2026-04-10",
       "value": 3473755.76,
       "paid_date": "2026-08-06",
-      "days_to_pay": 118
+      "days_to_pay": 118,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 3126380.18
     },
     {
       "invoice_no": "VARD/25-26/H0044",
@@ -8792,7 +8966,9 @@
       "acceptance_date": "2026-02-09",
       "value": 741819.26,
       "paid_date": "2026-05-12",
-      "days_to_pay": 92
+      "days_to_pay": 92,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 726982.87
     },
     {
       "invoice_no": "VARD/25-26/H0047",
@@ -8810,7 +8986,9 @@
       "acceptance_date": "2025-09-13",
       "value": 2862731.95,
       "paid_date": "2025-10-05",
-      "days_to_pay": 22
+      "days_to_pay": 22,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 2805477.31
     },
     {
       "invoice_no": "VARD/25-26/H0049",
@@ -8819,7 +8997,9 @@
       "acceptance_date": "2025-05-24",
       "value": 3386624.8,
       "paid_date": "2025-06-26",
-      "days_to_pay": 33
+      "days_to_pay": 33,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 3047962.32
     },
     {
       "invoice_no": "VARD/25-26/H0050",
@@ -8846,7 +9026,9 @@
       "acceptance_date": "2025-06-21",
       "value": 1582063.55,
       "paid_date": "2025-09-14",
-      "days_to_pay": 85
+      "days_to_pay": 85,
+      "credited_amount": 1540656.32,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "VARD/25-26/H0053",
@@ -8918,7 +9100,9 @@
       "acceptance_date": "2025-06-10",
       "value": 2089164.37,
       "paid_date": "2025-08-18",
-      "days_to_pay": 69
+      "days_to_pay": 69,
+      "credited_amount": 2034879.79,
+      "deduction_narration": "NEFT/PENALTY FOR LATE DELIVERY (LD)"
     },
     {
       "invoice_no": "VARD/25-26/H0061",
@@ -9071,7 +9255,9 @@
       "acceptance_date": "2026-08-18",
       "value": 435242.01,
       "paid_date": "2026-12-18",
-      "days_to_pay": 122.4464653540617
+      "days_to_pay": 122.4464653540617,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 391717.81
     },
     {
       "invoice_no": "VARD/25-26/H0078",
@@ -9107,7 +9293,9 @@
       "acceptance_date": "2026-06-08",
       "value": 1559894.15,
       "paid_date": "2026-08-21",
-      "days_to_pay": 74
+      "days_to_pay": 74,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 1528696.27
     },
     {
       "invoice_no": "VARD/25-26/H0082",
@@ -9260,7 +9448,8 @@
       "acceptance_date": "2026-01-17",
       "value": 2454217.09,
       "paid_date": "2026-04-03",
-      "days_to_pay": 76
+      "days_to_pay": 76,
+      "credited_amount": 2313792.18
     },
     {
       "invoice_no": "VARD/25-26/H0099",
@@ -9296,7 +9485,9 @@
       "acceptance_date": "2025-06-21",
       "value": 1030297.41,
       "paid_date": "2025-07-20",
-      "days_to_pay": 29
+      "days_to_pay": 29,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 1009691.46
     },
     {
       "invoice_no": "VARD/25-26/H0103",
@@ -9359,7 +9550,8 @@
       "acceptance_date": "2025-06-25",
       "value": 3281086.66,
       "paid_date": "2025-07-27",
-      "days_to_pay": 32
+      "days_to_pay": 32,
+      "credited_amount": 3233179.95
     },
     {
       "invoice_no": "VARD/25-26/H0110",
@@ -9404,7 +9596,9 @@
       "acceptance_date": "2026-10-14",
       "value": 2190658.97,
       "paid_date": "2026-12-18",
-      "days_to_pay": 65
+      "days_to_pay": 65,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1971593.07
     },
     {
       "invoice_no": "VARD/25-26/H0115",
@@ -9557,7 +9751,8 @@
       "acceptance_date": "2025-08-28",
       "value": 2782089.31,
       "paid_date": "2025-10-04",
-      "days_to_pay": 37
+      "days_to_pay": 37,
+      "credited_amount": 2743791.66
     },
     {
       "invoice_no": "GAGA/25-26/H0012",
@@ -9584,7 +9779,8 @@
       "acceptance_date": "2025-12-11",
       "value": 3482513.31,
       "paid_date": "2026-03-21",
-      "days_to_pay": 100
+      "days_to_pay": 100,
+      "credited_amount": 3311099.23
     },
     {
       "invoice_no": "GAGA/25-26/H0015",
@@ -9620,7 +9816,9 @@
       "acceptance_date": "2025-12-16",
       "value": 1256201.87,
       "paid_date": "2026-03-25",
-      "days_to_pay": 99
+      "days_to_pay": 99,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 1243639.85
     },
     {
       "invoice_no": "GAGA/25-26/H0019",
@@ -9638,7 +9836,8 @@
       "acceptance_date": "2026-06-19",
       "value": 835553.14,
       "paid_date": "2026-09-10",
-      "days_to_pay": 83
+      "days_to_pay": 83,
+      "credited_amount": 784956.8
     },
     {
       "invoice_no": "GAGA/25-26/H0021",
@@ -9746,7 +9945,8 @@
       "acceptance_date": "2026-10-07",
       "value": 2647704.77,
       "paid_date": "2026-12-11",
-      "days_to_pay": 65
+      "days_to_pay": 65,
+      "credited_amount": 2529017.17
     },
     {
       "invoice_no": "GAGA/25-26/H0033",
@@ -9809,7 +10009,9 @@
       "acceptance_date": "2025-07-11",
       "value": 1867710.84,
       "paid_date": "2025-08-10",
-      "days_to_pay": 30
+      "days_to_pay": 30,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 1830356.62
     },
     {
       "invoice_no": "GAGA/25-26/H0040",
@@ -10079,7 +10281,9 @@
       "acceptance_date": "2026-08-28",
       "value": 3491575.37,
       "paid_date": "2026-12-24",
-      "days_to_pay": 118.91244514109756
+      "days_to_pay": 118.91244514109756,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 3142417.83
     },
     {
       "invoice_no": "GAGA/25-26/H0070",
@@ -10160,7 +10364,9 @@
       "acceptance_date": "2026-02-07",
       "value": 1419092.48,
       "paid_date": "2026-03-21",
-      "days_to_pay": 42
+      "days_to_pay": 42,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 1390710.63
     },
     {
       "invoice_no": "GAGA/25-26/H0079",
@@ -10286,7 +10492,9 @@
       "acceptance_date": "2025-07-11",
       "value": 581666.14,
       "paid_date": "2025-09-03",
-      "days_to_pay": 54
+      "days_to_pay": 54,
+      "credited_amount": 570991.81,
+      "deduction_narration": "NEFT/SHORT PAYMENT - QUALITY REJECTION"
     },
     {
       "invoice_no": "YAMU/25-26/H0005",
@@ -10349,7 +10557,8 @@
       "acceptance_date": "2026-05-08",
       "value": 580944.05,
       "paid_date": "2026-07-14",
-      "days_to_pay": 67
+      "days_to_pay": 67,
+      "credited_amount": 536456.48
     },
     {
       "invoice_no": "YAMU/25-26/H0012",
@@ -10412,7 +10621,9 @@
       "acceptance_date": "2025-08-27",
       "value": 517004.93,
       "paid_date": "2025-10-30",
-      "days_to_pay": 64
+      "days_to_pay": 64,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 506664.83
     },
     {
       "invoice_no": "YAMU/25-26/H0019",
@@ -10538,7 +10749,8 @@
       "acceptance_date": "2026-04-25",
       "value": 1561282.27,
       "paid_date": "2026-06-26",
-      "days_to_pay": 62
+      "days_to_pay": 62,
+      "credited_amount": 1460433.65
     },
     {
       "invoice_no": "YAMU/25-26/H0033",
@@ -10592,7 +10804,9 @@
       "acceptance_date": "2025-05-26",
       "value": 3191762.07,
       "paid_date": "2025-08-11",
-      "days_to_pay": 77
+      "days_to_pay": 77,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 2872585.86
     },
     {
       "invoice_no": "YAMU/25-26/H0039",
@@ -10619,7 +10833,9 @@
       "acceptance_date": "2025-10-24",
       "value": 588574.92,
       "paid_date": "2026-01-09",
-      "days_to_pay": 77
+      "days_to_pay": 77,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 582689.17
     },
     {
       "invoice_no": "YAMU/25-26/H0042",
@@ -10637,7 +10853,9 @@
       "acceptance_date": "2025-08-05",
       "value": 2559925.47,
       "paid_date": "2025-08-30",
-      "days_to_pay": 25
+      "days_to_pay": 25,
+      "credited_amount": 2489488.38,
+      "deduction_narration": "NEFT/SHORT PAYMENT - QUALITY REJECTION"
     },
     {
       "invoice_no": "YAMU/25-26/H0044",
@@ -10682,7 +10900,9 @@
       "acceptance_date": "2026-06-04",
       "value": 1224097.72,
       "paid_date": "2026-07-04",
-      "days_to_pay": 30
+      "days_to_pay": 30,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 1211856.74
     },
     {
       "invoice_no": "YAMU/25-26/H0049",
@@ -10772,7 +10992,8 @@
       "acceptance_date": "2026-10-28",
       "value": 3280735.42,
       "paid_date": "2026-12-14",
-      "days_to_pay": 47.944495317526076
+      "days_to_pay": 47.944495317526076,
+      "credited_amount": 3220181.09
     },
     {
       "invoice_no": "YAMU/25-26/H0059",
@@ -10781,7 +11002,9 @@
       "acceptance_date": "2025-07-05",
       "value": 1333029.92,
       "paid_date": "2025-09-17",
-      "days_to_pay": 74
+      "days_to_pay": 74,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1199726.93
     },
     {
       "invoice_no": "YAMU/25-26/H0060",
@@ -10790,7 +11013,8 @@
       "acceptance_date": "2026-04-24",
       "value": 507762.77,
       "paid_date": "2026-07-04",
-      "days_to_pay": 71
+      "days_to_pay": 71,
+      "credited_amount": 479457.66
     },
     {
       "invoice_no": "YAMU/25-26/H0061",
@@ -10808,7 +11032,9 @@
       "acceptance_date": "2026-01-07",
       "value": 968963.14,
       "paid_date": "2026-02-04",
-      "days_to_pay": 28
+      "days_to_pay": 28,
+      "tds_pct_applied": 0.01,
+      "credited_amount": 959273.51
     },
     {
       "invoice_no": "YAMU/25-26/H0063",
@@ -10907,7 +11133,9 @@
       "acceptance_date": "2025-06-09",
       "value": 319620.04,
       "paid_date": "2025-07-05",
-      "days_to_pay": 26
+      "days_to_pay": 26,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 313227.64
     },
     {
       "invoice_no": "YAMU/25-26/H0074",
@@ -10970,7 +11198,8 @@
       "acceptance_date": "2025-10-31",
       "value": 1361501.74,
       "paid_date": "2025-12-30",
-      "days_to_pay": 60
+      "days_to_pay": 60,
+      "credited_amount": 1253585.61
     },
     {
       "invoice_no": "YAMU/25-26/H0081",
@@ -10997,7 +11226,9 @@
       "acceptance_date": "2026-05-04",
       "value": 1286500.54,
       "paid_date": "2026-06-14",
-      "days_to_pay": 41
+      "days_to_pay": 41,
+      "tds_pct_applied": 0.1,
+      "credited_amount": 1157850.49
     },
     {
       "invoice_no": "YAMU/25-26/H0084",
@@ -11024,7 +11255,9 @@
       "acceptance_date": "2025-11-08",
       "value": 860040.79,
       "paid_date": "2025-12-18",
-      "days_to_pay": 40
+      "days_to_pay": 40,
+      "tds_pct_applied": 0.02,
+      "credited_amount": 842839.97
     },
     {
       "invoice_no": "YAMU/25-26/H0087",

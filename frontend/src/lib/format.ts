@@ -71,6 +71,23 @@ export function stampForBand(band: string, medianDays?: number | null): { kind: 
   }
 }
 
+/** Maps a Deduction Tracker row's class onto a Stamp kind and its printed
+ * text, e.g. "UNEXPLAINED SHORTFALL". */
+export function stampForDeductionClass(deductionClass: string): { kind: StampKind; text: string } {
+  switch (deductionClass) {
+    case 'TDS_EXPLAINED':
+      return { kind: 'on-time', text: 'TDS EXPLAINED' }
+    case 'CREDIT_NOTE_EXPLAINED':
+      return { kind: 'on-time', text: 'CREDIT NOTE EXPLAINED' }
+    case 'NARRATED_DEDUCTION':
+      return { kind: 'review', text: 'NARRATED DEDUCTION' }
+    case 'UNEXPLAINED_SHORTFALL':
+      return { kind: 'late', text: 'UNEXPLAINED SHORTFALL' }
+    default:
+      return { kind: 'neutral', text: deductionClass }
+  }
+}
+
 export const GLOSSARY: Record<string, string> = {
   UTR: 'A unique reference number for each bank transfer. It lets us match a payment to an invoice.',
   TDS: 'Tax Deducted at Source. The buyer keeps a small percentage and pays it to the government, so the amount received is a little less than the invoice.',

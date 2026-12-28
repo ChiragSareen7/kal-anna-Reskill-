@@ -289,6 +289,42 @@ export interface PayoutResponse {
   total_amount: number
 }
 
+export interface DeductionRowOut {
+  invoice_no: string
+  buyer_gstin: string
+  buyer_name: string
+  expected_credit: number
+  actual_credited: number
+  shortfall: number
+  deduction_class: 'TDS_EXPLAINED' | 'CREDIT_NOTE_EXPLAINED' | 'NARRATED_DEDUCTION' | 'UNEXPLAINED_SHORTFALL'
+  explanation: string
+}
+
+export interface DeductionBuyerTotal {
+  buyer_gstin: string
+  buyer_name: string
+  total_deducted: number
+  unexplained_total: number
+  row_count: number
+}
+
+export interface DeductionClassTotal {
+  deduction_class: string
+  total_amount: number
+  row_count: number
+}
+
+export interface DeductionsResponse {
+  supplier_gstin: string
+  supplier_name: string
+  total_deducted: number
+  unexplained_total: number
+  buyers_with_unexplained_count: number
+  by_buyer: DeductionBuyerTotal[]
+  by_class: DeductionClassTotal[]
+  rows: DeductionRowOut[]
+}
+
 export interface MethodMetrics {
   match_rate_overall: number
   match_rate_by_confidence: Record<string, number>
@@ -333,6 +369,9 @@ export const api = {
   simulatePayout: (invoiceNos: string[]) => post<PayoutResponse>('/api/simulate/payout', { invoice_nos: invoiceNos }),
 
   methodMetrics: () => get<MethodMetrics>('/api/method/metrics'),
+
+  deductions: (supplierGstin: string) => get<DeductionsResponse>(`/api/deductions/${supplierGstin}`),
+  deductionsExportUrl: (supplierGstin: string) => `${BASE_URL}/api/deductions/${supplierGstin}/export.csv`,
 
   resetDemo: () => post<{ status: string }>('/api/demo/reset'),
 }

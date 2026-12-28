@@ -22,6 +22,7 @@ from app.config import get_config
 from app.db.models import (
     Base,
     BuyerRow,
+    CreditNoteRow,
     DemoStateRow,
     InvoiceRow,
     SupplierRow,
@@ -348,6 +349,77 @@ def build_extra_buyers(suppliers: dict[str, dict], as_of: date) -> list[dict]:
     return out
 
 
+DEDUCTION_RNG_SEED = RNG_SEED + 777
+
+
+def assign_deduction_scenarios(
+    history: list[dict],
+    gstin_by_key: dict[str, str],
+    buyer_gstin: str,
+    seed: int,
+) -> tuple[list[dict], list[dict]]:
+    """Post-processes a buyer's already-built historical PAID invoice list
+    (Phase 2, Round 1), assigning a small deterministic subset of invoices a
+    bank-credit shortfall scenario - a TDS deduction, a credit note, a
+    narrated deduction, or a genuinely unexplained gap - so the Deduction
+    Tracker has real, non-empty data for every supplier/buyer without
+    requiring a live upload first.
+
+    Runs on its own independent random.Random(seed) instance, called only
+    AFTER `history` already has its invoice_no/value/paid_date/days_to_pay
+    set - it never shares or perturbs build_invoices()'/build_extra_buyers()'
+    own rng sequences. `value`, `status` and `paid_date` are left completely
+    untouched, so every existing total (total_paid_amount, scoring trails,
+    the "N buyers" counts) keeps reading exactly what it read before - this
+    only adds the new, additive `credited_amount`/`tds_pct_applied`/
+    `deduction_narration` keys that nothing else currently reads.
+
+    Returns (history, new_credit_notes) - new_credit_notes are plain dicts
+    in the same shape build_hero_upload()'s hero_credit_notes already use.
+    """
+    rng = random.Random(seed)
+    credit_notes: list[dict] = []
+    cn_counter = 0
+    deduction_reasons = [
+        "NEFT/SHORT PAYMENT - QUALITY REJECTION",
+        "NEFT/PENALTY FOR LATE DELIVERY (LD)",
+        "NEFT/DEBIT NOTE RAISED BY BUYER - RECOVERY",
+    ]
+
+    for row in history:
+        draw = rng.random()
+        if draw < 0.05:
+            rate = rng.choice([0.01, 0.02, 0.10])
+            row["tds_pct_applied"] = rate
+            row["credited_amount"] = round(row["value"] * (1 - rate), 2)
+        elif draw < 0.08:
+            cn_counter += 1
+            note_value = round(row["value"] * rng.uniform(0.03, 0.08), 2)
+            row["credited_amount"] = round(row["value"] - note_value, 2)
+            credit_notes.append(
+                {
+                    "credit_note_no": f"CN/HIST/{buyer_gstin[-4:]}/{gstin_by_key[row['supplier']][-6:]}/{cn_counter:03d}",
+                    "against_invoice_no": row["invoice_no"],
+                    "buyer_gstin": buyer_gstin,
+                    "supplier_gstin": gstin_by_key[row["supplier"]],
+                    "note_date": row["paid_date"],
+                    "value": note_value,
+                }
+            )
+        elif draw < 0.10:
+            narration = rng.choice(deduction_reasons)
+            amount = round(row["value"] * rng.uniform(0.01, 0.03), 2)
+            row["credited_amount"] = round(row["value"] - amount, 2)
+            row["deduction_narration"] = narration
+        elif draw < 0.11:
+            amount = round(row["value"] * rng.uniform(0.01, 0.02), 2)
+            row["credited_amount"] = round(row["value"] - amount, 2)
+            # No tds_pct_applied, no credit note, no narration set - this
+            # is the deliberately-unexplained case.
+
+    return history, credit_notes
+
+
 def build_hero_upload(suppliers: dict[str, dict], as_of: date) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
     """The live-demo upload batch: a bundle of per-supplier GSTR-1 filings
     and a 14-row bank CSV exercising every reconciliation test case from
@@ -529,6 +601,14 @@ def generate_fixtures() -> dict:
     gstr1_bundle, bank_rows, hero_invoices, credit_notes = build_hero_upload(suppliers, as_of)
     extra_buyers = build_extra_buyers(suppliers, as_of)
 
+    gstin_by_key = {key: s["gstin"] for key, s in suppliers.items()}
+    history, historical_credit_notes = assign_deduction_scenarios(history, gstin_by_key, BUYER_GSTIN, DEDUCTION_RNG_SEED)
+    for idx, buyer in enumerate(extra_buyers):
+        buyer["history"], extra_notes = assign_deduction_scenarios(
+            buyer["history"], gstin_by_key, buyer["gstin"], DEDUCTION_RNG_SEED + idx + 1
+        )
+        historical_credit_notes.extend(extra_notes)
+
     SEED_DIR.mkdir(parents=True, exist_ok=True)
     all_buyers_json = [
         {"gstin": BUYER_GSTIN, "name": BUYER_NAME, "location": "Greater Noida, UP", "sector": "Auto OEM (anchor)"}
@@ -564,6 +644,7 @@ def generate_fixtures() -> dict:
         "hero_credit_notes": credit_notes,
         "bank_rows": bank_rows,
         "extra_buyers": extra_buyers,
+        "historical_credit_notes": historical_credit_notes,
     }
 
 
@@ -617,6 +698,9 @@ def load_into_db(fixtures: dict) -> None:
                     status="PAID",
                     paid_date=date.fromisoformat(row["paid_date"]),
                     source_batch="seed",
+                    tds_pct_applied=row.get("tds_pct_applied", 0.0),
+                    credited_amount=row.get("credited_amount"),
+                    deduction_narration=row.get("deduction_narration"),
                 )
             )
 
@@ -648,6 +732,9 @@ def load_into_db(fixtures: dict) -> None:
                         status="PAID",
                         paid_date=date.fromisoformat(row["paid_date"]),
                         source_batch="seed",
+                        tds_pct_applied=row.get("tds_pct_applied", 0.0),
+                        credited_amount=row.get("credited_amount"),
+                        deduction_narration=row.get("deduction_narration"),
                     )
                 )
             for row in buyer["at_risk"]:
@@ -663,6 +750,18 @@ def load_into_db(fixtures: dict) -> None:
                         source_batch="seed",
                     )
                 )
+
+        for note in fixtures.get("historical_credit_notes", []):
+            session.add(
+                CreditNoteRow(
+                    credit_note_no=note["credit_note_no"],
+                    against_invoice_no=note["against_invoice_no"],
+                    buyer_gstin=note["buyer_gstin"],
+                    supplier_gstin=note["supplier_gstin"],
+                    note_date=date.fromisoformat(note["note_date"]),
+                    value=note["value"],
+                )
+            )
 
         # Note: the hero_upload invoices and credit note are deliberately
         # NOT pre-seeded here. They are written to data/seed/gstr1_hero.json

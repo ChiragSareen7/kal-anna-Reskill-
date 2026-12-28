@@ -204,3 +204,39 @@ class Notification(BaseModel):
     id: str
     severity: str  # info | warning | critical
     text: str
+
+
+class DeductionRowOut(BaseModel):
+    invoice_no: str
+    buyer_gstin: str
+    buyer_name: str
+    expected_credit: float
+    actual_credited: float
+    shortfall: float
+    deduction_class: str
+    explanation: str
+
+
+class DeductionBuyerTotal(BaseModel):
+    buyer_gstin: str
+    buyer_name: str
+    total_deducted: float
+    unexplained_total: float
+    row_count: int
+
+
+class DeductionClassTotal(BaseModel):
+    deduction_class: str
+    total_amount: float
+    row_count: int
+
+
+class DeductionsResponse(BaseModel):
+    supplier_gstin: str
+    supplier_name: str
+    total_deducted: float
+    unexplained_total: float
+    buyers_with_unexplained_count: int
+    by_buyer: list[DeductionBuyerTotal]
+    by_class: list[DeductionClassTotal]
+    rows: list[DeductionRowOut]

@@ -89,6 +89,10 @@ def credit_notes_for_buyer(session: Session, buyer_gstin: str) -> list[CreditNot
     return list(session.scalars(select(CreditNoteRow).where(CreditNoteRow.buyer_gstin == buyer_gstin)))
 
 
+def credit_notes_for_supplier(session: Session, supplier_gstin: str) -> list[CreditNoteRow]:
+    return list(session.scalars(select(CreditNoteRow).where(CreditNoteRow.supplier_gstin == supplier_gstin)))
+
+
 def to_core_invoice(row: InvoiceRow) -> Invoice:
     return Invoice(
         invoice_no=row.invoice_no,

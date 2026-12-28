@@ -48,6 +48,23 @@ class ScopeRules(BaseModel):
     exclude: list[str]
 
 
+class DeductionsConfig(BaseModel):
+    """Tunables for the Deduction Tracker (Phase 2, Round 1)."""
+
+    tolerance_amount: float = Field(gt=0)
+    keywords: list[str] = Field(min_length=1)
+    source: str
+    verified: bool
+
+
+class ComplianceConfig(BaseModel):
+    """Tunables for the Compliance Calendar (Phase 2, Round 1)."""
+
+    due_soon_days: int = Field(gt=0)
+    source: str
+    verified: bool
+
+
 class AppConfig(BaseModel):
     """Root config object. Loaded once at startup from config/config.json."""
 
@@ -62,6 +79,8 @@ class AppConfig(BaseModel):
     minimum_n: MinimumN
     score_params: ScoreParams
     scope_rules: ScopeRules
+    deductions: DeductionsConfig
+    compliance: ComplianceConfig
     saas_fee_pct: float = Field(ge=0, le=1)
     assumed_deferral_recovery_days: int = Field(
         gt=0,

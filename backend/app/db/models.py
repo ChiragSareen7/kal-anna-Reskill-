@@ -50,6 +50,13 @@ class InvoiceRow(Base):
     tds_pct_applied: Mapped[float] = mapped_column(Float, default=0.0)
     confidence: Mapped[float] = mapped_column(Float, default=1.0)
     method: Mapped[str] = mapped_column(String, default="HISTORICAL")
+    # Deduction Tracker (Phase 2, Round 1): the real bank cash credited
+    # against this invoice, when it differs from `value`. Nullable and
+    # additive - None means "no shortfall on record", and every existing
+    # total (total_paid_amount, etc.) keeps reading `value`/`status`
+    # exactly as before, unaffected by this column.
+    credited_amount: Mapped[float | None] = mapped_column(Float, nullable=True)
+    deduction_narration: Mapped[str | None] = mapped_column(String, nullable=True)
     source_batch: Mapped[str] = mapped_column(String, default="seed")  # seed | live_upload | simulated_payout
     matched_txn_id: Mapped[str | None] = mapped_column(nullable=True)
 

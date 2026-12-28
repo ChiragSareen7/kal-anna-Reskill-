@@ -47,5 +47,16 @@
   "saas_fee_pct": 0.004,
   "assumed_deferral_recovery_days": 90,
   "assumed_further_delay_days": 15,
+  "deductions": {
+    "tolerance_amount": 25.0,
+    "keywords": ["short", "penalty", "debit", "recovery", "LD", "rejection"],
+    "source": "Internal heuristic for the Deduction Tracker feature - not an external published rate.",
+    "verified": true
+  },
+  "compliance": {
+    "due_soon_days": 30,
+    "source": "Internal product default for the Compliance Calendar - not an external published rate.",
+    "verified": true
+  },
   "methodology_version": "v1.0"
 }
