@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../fixtures'
 
 const MARKETING_ROUTES = ['/', '/suppliers', '/for-cfos']
 
@@ -45,7 +45,10 @@ test('fictional demo data footer is present on landing', async ({ page }) => {
 test('the Kal Aana flip: upload hero sample moves the score', async ({ page }) => {
   await page.goto('/upload')
   await page.getByRole('button', { name: /reset demo/i }).click()
-  await page.waitForTimeout(800)
+  // Reset triggers a full page reload to "/" ~600ms after the request
+  // completes - wait for that reload to actually land before navigating
+  // away again, instead of racing it with a fixed sleep.
+  await page.waitForURL('**/', { timeout: 10_000 })
 
   await page.goto('/upload')
   await page.getByRole('button', { name: /load hero sample/i }).click()
