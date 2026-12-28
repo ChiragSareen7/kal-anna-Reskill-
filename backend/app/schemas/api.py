@@ -261,3 +261,41 @@ class ComplianceResponse(BaseModel):
     due_soon_days: int
     items: list[ComplianceItemOut]
     next_due_item_id: str | None
+
+
+class DisputeEventOut(BaseModel):
+    timestamp: str
+    actor: str
+    type: str
+    text: str
+    attachment_ref: str | None
+
+
+class DisputeSummary(BaseModel):
+    id: str
+    supplier_gstin: str
+    buyer_gstin: str
+    subject: str
+    status: str
+    days_open: int
+    days_since_last_event: int
+    event_count: int
+
+
+class DisputeDetail(BaseModel):
+    id: str
+    supplier_gstin: str
+    buyer_gstin: str
+    subject: str
+    status: str
+    days_open: int
+    days_since_last_event: int
+    events: list[DisputeEventOut]
+
+
+class NewDisputeEventRequest(BaseModel):
+    timestamp: str
+    actor: str
+    type: str
+    text: str
+    attachment_ref: str | None = None

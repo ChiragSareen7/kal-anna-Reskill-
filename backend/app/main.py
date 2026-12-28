@@ -19,6 +19,7 @@ from app.api import (
     config_api,
     deductions,
     demo,
+    disputes,
     health,
     method,
     notifications,
@@ -61,6 +62,7 @@ for router in (
     notifications,
     deductions,
     compliance,
+    disputes,
 ):
     app.include_router(router.router)
 

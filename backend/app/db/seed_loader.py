@@ -13,7 +13,7 @@ import json
 import random
 import sys
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from sqlalchemy.orm import Session
@@ -25,6 +25,8 @@ from app.db.models import (
     ComplianceItemRow,
     CreditNoteRow,
     DemoStateRow,
+    DisputeEventRow,
+    DisputeRow,
     InvoiceRow,
     SupplierRow,
     UdyamRecordRow,
@@ -766,6 +768,29 @@ def load_into_db(fixtures: dict) -> None:
                         done=item["document_ref"] is not None,
                     )
                 )
+
+        disputes_path = SEED_DIR / "disputes.json"
+        if disputes_path.exists():
+            for d in json.loads(disputes_path.read_text(encoding="utf-8")):
+                session.add(
+                    DisputeRow(
+                        id=d["id"],
+                        supplier_gstin=d["supplier_gstin"],
+                        buyer_gstin=d["buyer_gstin"],
+                        subject=d["subject"],
+                    )
+                )
+                for e in d["events"]:
+                    session.add(
+                        DisputeEventRow(
+                            dispute_id=d["id"],
+                            timestamp=datetime.fromisoformat(e["timestamp"]),
+                            actor=e["actor"],
+                            type=e["type"],
+                            text=e["text"],
+                            attachment_ref=e.get("attachment_ref"),
+                        )
+                    )
 
         for note in fixtures.get("historical_credit_notes", []):
             session.add(

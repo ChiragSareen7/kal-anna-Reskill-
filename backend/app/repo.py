@@ -13,6 +13,8 @@ from app.db.models import (
     BuyerRow,
     CreditNoteRow,
     DemoStateRow,
+    DisputeEventRow,
+    DisputeRow,
     InvoiceRow,
     SupplierRow,
     UdyamRecordRow,
@@ -186,3 +188,18 @@ def all_unpaid_invoices(session: Session) -> list[InvoiceRow]:
     """Unpaid invoices across every buyer - used for notifications (overdue
     alerts) without needing a buyer_gstin filter."""
     return list(session.scalars(select(InvoiceRow).where(InvoiceRow.status == "UNPAID")))
+
+
+def disputes_for_gstin(session: Session, gstin: str) -> list[DisputeRow]:
+    """Every dispute where this GSTIN is either the supplier or the buyer."""
+    stmt = select(DisputeRow).where((DisputeRow.supplier_gstin == gstin) | (DisputeRow.buyer_gstin == gstin))
+    return list(session.scalars(stmt))
+
+
+def get_dispute(session: Session, dispute_id: str) -> DisputeRow | None:
+    return session.get(DisputeRow, dispute_id)
+
+
+def events_for_dispute(session: Session, dispute_id: str) -> list[DisputeEventRow]:
+    stmt = select(DisputeEventRow).where(DisputeEventRow.dispute_id == dispute_id).order_by(DisputeEventRow.timestamp)
+    return list(session.scalars(stmt))

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "disp_001",
+    "supplier_gstin": "09ADFBB9336E1ZH",
+    "buyer_gstin": "09AABCA4821F1Z0",
+    "subject": "Short payment on invoice SHRE/25-26/H0059 - no reason given",
+    "events": [
+      {
+        "timestamp": "2026-11-28T09:15:00",
+        "actor": "SUPPLIER",
+        "type": "RAISED",
+        "text": "Invoice SHRE/25-26/H0059 for Rs 13,05,388 was credited at Rs 11,74,850. We don't see a credit note or TDS certificate explaining the difference of Rs 1,30,538. Please clarify.",
+        "attachment_ref": null
+      },
+      {
+        "timestamp": "2026-12-02T14:30:00",
+        "actor": "BUYER",
+        "type": "RESPONSE",
+        "text": "Checking with accounts payable. This looks like it may be a 10% TDS deduction under Section 194Q but we need to confirm which certificate was issued.",
+        "attachment_ref": null
+      },
+      {
+        "timestamp": "2026-12-09T11:00:00",
+        "actor": "SUPPLIER",
+        "type": "EVIDENCE_ADDED",
+        "text": "Attaching our GSTR-2A extract for the period, which does not show a matching TDS credit entry from your side for this invoice.",
+        "attachment_ref": "demo-seed-gstr2a-extract.pdf"
+      },
+      {
+        "timestamp": "2026-12-16T16:45:00",
+        "actor": "SUPPLIER",
+        "type": "ESCALATED",
+        "text": "No response in over a week. Escalating to your finance controller as per our payment terms clause 9.2.",
+        "attachment_ref": null
+      }
+    ]
+  },
+  {
+    "id": "disp_002",
+    "supplier_gstin": "09EFFBA6325F1ZH",
+    "buyer_gstin": "09AABCA4821F1Z0",
+    "subject": "Quality rejection on batch APX/25-26/0404-0408 - rework cost dispute",
+    "events": [
+      {
+        "timestamp": "2026-10-05T10:00:00",
+        "actor": "BUYER",
+        "type": "RAISED",
+        "text": "12 units from batch APX/25-26/0404-0408 failed incoming inspection for dimensional tolerance. Raising a rework cost claim of Rs 84,000 against the next payment cycle.",
+        "attachment_ref": "demo-seed-inspection-report.pdf"
+      },
+      {
+        "timestamp": "2026-10-09T09:30:00",
+        "actor": "SUPPLIER",
+        "type": "RESPONSE",
+        "text": "We dispute the tolerance reading - our own QA log shows all 12 units within the drawing spec. Requesting a joint re-inspection before any deduction is applied.",
+        "attachment_ref": "demo-seed-qa-log.pdf"
+      },
+      {
+        "timestamp": "2026-10-18T13:00:00",
+        "actor": "BUYER",
+        "type": "MEETING",
+        "text": "Joint re-inspection held on site. Agreed 4 of the 12 units were genuinely out of tolerance; the remaining 8 were a measurement error on our end.",
+        "attachment_ref": null
+      },
+      {
+        "timestamp": "2026-10-22T15:00:00",
+        "actor": "BUYER",
+        "type": "PAYMENT",
+        "text": "Revised deduction of Rs 28,000 (4 units only) applied and the balance released. Supplier confirmed this is acceptable.",
+        "attachment_ref": null
+      },
+      {
+        "timestamp": "2026-10-23T10:15:00",
+        "actor": "SUPPLIER",
+        "type": "CLOSED",
+        "text": "Confirmed received and reconciled. Closing this dispute - thank you for the quick joint inspection.",
+        "attachment_ref": null
+      }
+    ]
+  },
+  {
+    "id": "disp_003",
+    "supplier_gstin": "09CCAED9527F1ZB",
+    "buyer_gstin": "09DFDEA0536C1ZR",
+    "subject": "Delivery delay penalty applied without prior notice",
+    "events": [
+      {
+        "timestamp": "2026-12-18T08:45:00",
+        "actor": "SUPPLIER",
+        "type": "RAISED",
+        "text": "A liquidated-damages deduction of 2% was applied to our December payment for a delivery that was 3 days late. Our contract requires written notice before any LD deduction, which we did not receive.",
+        "attachment_ref": null
+      },
+      {
+        "timestamp": "2026-12-20T17:20:00",
+        "actor": "BUYER",
+        "type": "RESPONSE",
+        "text": "Acknowledged - pulling the PO terms to confirm the notice requirement. Will revert within 3 working days.",
+        "attachment_ref": null
+      }
+    ]
+  }
+]

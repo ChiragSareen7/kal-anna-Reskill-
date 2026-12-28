@@ -3,7 +3,7 @@ state is persisted; app.core stays pure and never touches a session."""
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 
 from sqlalchemy import Float, ForeignKey, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -110,6 +110,35 @@ class ComplianceItemRow(Base):
     due_date: Mapped[date] = mapped_column()
     document_ref: Mapped[str | None] = mapped_column(nullable=True)
     done: Mapped[bool] = mapped_column(default=False)
+
+
+class DisputeRow(Base):
+    """A shared dispute timeline between one buyer and one supplier. Status
+    is never stored - it's computed on read from the event list against the
+    frozen demo_as_of_date (app/core/disputes.py)."""
+
+    __tablename__ = "disputes"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    supplier_gstin: Mapped[str] = mapped_column(String)
+    buyer_gstin: Mapped[str] = mapped_column(String)
+    subject: Mapped[str] = mapped_column(String)
+
+
+class DisputeEventRow(Base):
+    """One event on a dispute's shared timeline. `text` is free-form input
+    from either party and must be HTML-escaped (app.core.disputes.
+    escape_event_text) before ever being rendered."""
+
+    __tablename__ = "dispute_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    dispute_id: Mapped[str] = mapped_column(String, ForeignKey("disputes.id"))
+    timestamp: Mapped[datetime] = mapped_column()
+    actor: Mapped[str] = mapped_column(String)
+    type: Mapped[str] = mapped_column(String)
+    text: Mapped[str] = mapped_column(String)
+    attachment_ref: Mapped[str | None] = mapped_column(nullable=True)
 
 
 class UnmatchedQueueRow(Base):
