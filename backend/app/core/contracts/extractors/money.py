@@ -1,5 +1,7 @@
 """Extracts the contract price (excluding GST) and whether the contract
-lets one side change the price unilaterally."""
+lets one side change the price unilaterally. Never guesses which amount
+is right when the contract states more than one distinct price for the
+same goods (e.g. a "notwithstanding the foregoing" restatement)."""
 
 from __future__ import annotations
 
@@ -34,6 +36,20 @@ def extract_price(sentences: list[Sentence], rules: dict[str, Any]) -> Extracted
 
     if not candidates:
         return missing_field()
+
+    distinct_amounts = {field.value for field, _ in candidates}
+    if len(distinct_amounts) > 1:
+        # More than one distinct price amount stated for the same goods -
+        # genuinely ambiguous/contradictory. Point at the conflicting
+        # (last-stated) sentence rather than silently picking one amount.
+        conflicting_field, _ = candidates[-1]
+        return ExtractedField(
+            value=None,
+            source_text=conflicting_field.source_text,
+            clause_ref=conflicting_field.clause_ref,
+            paragraph_index=conflicting_field.paragraph_index,
+            confidence=Confidence.LOW,
+        )
 
     for field, mentions_gst in candidates:
         if mentions_gst:

@@ -127,8 +127,10 @@ class DisputeRow(Base):
 
 class DisputeEventRow(Base):
     """One event on a dispute's shared timeline. `text` is free-form input
-    from either party and must be HTML-escaped (app.core.disputes.
-    escape_event_text) before ever being rendered."""
+    from either party, stored and returned as plain, unescaped text - the
+    React frontend escapes it once at render time (see app/api/disputes.py);
+    an earlier server-side escape step was removed because it double-
+    encoded entities against React's own escaping."""
 
     __tablename__ = "dispute_events"
 
