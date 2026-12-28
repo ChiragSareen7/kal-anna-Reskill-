@@ -126,7 +126,14 @@ def test_list_and_detail_and_corrections_never_overwrite_the_parser_value(client
 
     listing = client.get("/api/contracts", params={"gstin": "09TESTGSTIN001ZZ"})
     assert listing.status_code == 200
-    assert listing.json()[0]["id"] == contract_id
+    item = listing.json()[0]
+    assert item["id"] == contract_id
+    # FIXTURE_TEXT states no contract date and no term, so both are null;
+    # it has no signature block, which is a HIGH-severity flag, so the
+    # list row's highest_severity must reflect that - not default to CLEAR.
+    assert item["contract_date"] is None
+    assert item["term"] is None
+    assert item["highest_severity"] == "HIGH"
 
     correction = client.post(
         f"/api/contracts/{contract_id}/corrections",

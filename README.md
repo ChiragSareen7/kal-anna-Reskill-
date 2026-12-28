@@ -35,6 +35,10 @@ A full marketing site (`/`) plus two role-specific landing pages (`/suppliers`, 
 | Account Aggregator consent | Simulated (scripted modal), Page 01 |
 | Udyam registry lookup | Cached fixture (`data/seed/udyam_cache.json`), not a live API |
 | NBFC payout | Simulated success after a delay, Page 09 |
+| Deduction Tracker (`/deductions`) | Real classification against the reconciliation engine's own output - no separate heuristic (`backend/app/core/deductions.py`) |
+| Compliance Calendar (`/compliance`) | Real due-date math, computed against the frozen `demo_as_of_date` (never the real browser clock) - not today's actual date |
+| Shared Dispute Timeline (`/disputes`) | Real, deterministic ordering and validation rules (`backend/app/core/disputes.py`); both parties post to one shared timeline, nothing is sent anywhere |
+| Contract Parser (`/contracts`) | Real, rule-based extraction on the uploaded document's own text - regex/keyword matching (`backend/app/core/contracts/`), no model call, nothing leaves the browser/backend pair; never a substitute for legal advice |
 
 ## Tests
 
