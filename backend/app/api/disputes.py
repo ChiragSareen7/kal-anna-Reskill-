@@ -1,6 +1,12 @@
 """Shared Dispute Timeline (Phase 2, Round 2): both parties append events to
-one shared, ordered timeline. Event text is always HTML-escaped before it
-leaves this API - see app.core.disputes.escape_event_text."""
+one shared, ordered timeline. Event text is returned as plain, unescaped
+text - escaping happens at the rendering boundary (the React frontend's
+default text-child escaping), not here. Pre-escaping JSON data that a
+React app will safely escape again on render double-encodes entities
+(e.g. an apostrophe becomes the literal string "&#x27;" on screen) - a
+real bug found and fixed during Round 3's visual QA. The frontend never
+uses dangerouslySetInnerHTML for this text, which is what makes leaving
+escaping to render-time safe."""
 
 from __future__ import annotations
 
@@ -18,7 +24,6 @@ from app.core.disputes import (
     days_open,
     days_since_last_event,
     dispute_status,
-    escape_event_text,
     validate_new_event,
 )
 from app.db.models import DisputeEventRow, DisputeRow
@@ -82,7 +87,7 @@ def get_dispute(dispute_id: str, session: Session = Depends(get_db)) -> DisputeD
                 timestamp=e.timestamp.isoformat(),
                 actor=e.actor,
                 type=e.type,
-                text=escape_event_text(e.text),
+                text=e.text,
                 attachment_ref=e.attachment_ref,
             )
             for e in event_rows

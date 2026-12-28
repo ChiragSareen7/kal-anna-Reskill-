@@ -92,6 +92,38 @@ export function Method() {
             ))}
           </div>
         </Section>
+
+        <Section n="06" title="The Contract Parser">
+          <p className="text-sm text-ink-secondary">
+            Rule-based, not a model. Every field it extracts is matched by regex and keyword patterns configured in{' '}
+            <code className="font-mono text-xs text-ink">config/contract_rules.json</code> - there is no AI call, and
+            nothing is sent anywhere. The same input always produces the same output.
+          </p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div className="rounded-[3px] bg-paper-inset p-4">
+              <p className="eyebrow text-emerald">What it reads</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                Parties, dates, price, payment terms, interest, penalties, delivery, termination, governing law,
+                dispute resolution, signatures, and "shall" obligations by subject.
+              </p>
+            </div>
+            <div className="rounded-[3px] bg-paper-inset p-4">
+              <p className="eyebrow text-ochre">What it flags</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                Payment terms above the 45-day MSMED cap, a clock that starts at invoice date rather than acceptance,
+                uncapped penalties, unilateral price changes, missing signatures or an interest clause, and defined
+                terms that don't resolve to one name.
+              </p>
+            </div>
+            <div className="rounded-[3px] bg-paper-inset p-4">
+              <p className="eyebrow text-vermilion">What it doesn't do</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                It never guesses. Text it can't confidently match returns a MISSING or LOW-confidence field, not a
+                best-effort value - and it is never a substitute for legal advice.
+              </p>
+            </div>
+          </div>
+        </Section>
       </div>
 
       <p className="mt-2 border-t-2 border-ink pt-4 text-center font-mono text-xs text-ink-muted">

@@ -76,6 +76,16 @@ def _summary_stats(extraction: dict[str, Any]) -> ContractSummaryStats:
     )
 
 
+def _highest_severity(stats: ContractSummaryStats) -> str:
+    if stats.high > 0:
+        return "HIGH"
+    if stats.medium > 0:
+        return "MEDIUM"
+    if stats.info > 0:
+        return "INFO"
+    return "CLEAR"
+
+
 @router.post("")
 async def upload_contract(
     owner_gstin: str,
@@ -122,6 +132,7 @@ def list_contracts(gstin: str = Query(...), session: Session = Depends(get_db)) 
     items = []
     for row in rows:
         extraction = _loads(row.extraction_json)
+        stats = _summary_stats(extraction)
         items.append(
             ContractListItem(
                 id=row.id,
@@ -129,7 +140,10 @@ def list_contracts(gstin: str = Query(...), session: Session = Depends(get_db)) 
                 uploaded_at=row.uploaded_at.isoformat(),
                 buyer=extraction["buyer_party"]["value"],
                 supplier=extraction["supplier_party"]["value"],
-                stats=_summary_stats(extraction),
+                contract_date=extraction["contract_date"]["value"],
+                term=extraction["term"]["value"],
+                stats=stats,
+                highest_severity=_highest_severity(stats),
             )
         )
     return items

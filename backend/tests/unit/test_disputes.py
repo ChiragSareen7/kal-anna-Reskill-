@@ -12,7 +12,6 @@ from app.core.disputes import (
     days_open,
     days_since_last_event,
     dispute_status,
-    escape_event_text,
     validate_new_event,
 )
 
@@ -105,10 +104,3 @@ def test_validate_new_event_rejects_text_over_the_length_limit() -> None:
 
 def test_validate_new_event_accepts_text_at_exactly_the_limit() -> None:
     validate_new_event([], datetime.fromisoformat("2026-12-10T10:00:00"), "x" * 500)  # no raise
-
-
-def test_escape_event_text_neutralises_html() -> None:
-    escaped = escape_event_text('<script>alert("x")</script> & "quoted"')
-    assert "<script>" not in escaped
-    assert "&lt;script&gt;" in escaped
-    assert "&amp;" in escaped

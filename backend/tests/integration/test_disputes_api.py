@@ -79,21 +79,25 @@ def test_detail_returns_events_in_chronological_order(client: TestClient) -> Non
     assert body["status"] == "OPEN"
 
 
-def test_event_text_is_html_escaped_on_output(client: TestClient) -> None:
+def test_event_text_is_returned_raw_not_pre_escaped(client: TestClient) -> None:
+    """The API returns plain text; escaping happens at render time in the
+    React frontend (its default text-child escaping), never here. Earlier
+    this endpoint pre-escaped with html.escape() - which, once React
+    escaped it a second time on render, turned an apostrophe into the
+    literal on-screen string "&#x27;". Round 3 found and fixed that; this
+    test pins the corrected (raw) behaviour so it can't regress."""
     add = client.post(
         "/api/disputes/d1/events",
         json={
             "timestamp": "2026-12-10T10:00:00",
             "actor": "SUPPLIER",
             "type": "EVIDENCE_ADDED",
-            "text": '<img src=x onerror=alert(1)> & "quoted"',
+            "text": "We don't see a credit note. <this is not html>",
         },
     )
     assert add.status_code == 200
     new_event = add.json()["events"][-1]
-    assert "<img" not in new_event["text"]
-    assert "&lt;img" in new_event["text"]
-    assert "&amp;" in new_event["text"]
+    assert new_event["text"] == "We don't see a credit note. <this is not html>"
 
 
 def test_event_added_in_order_is_accepted_and_appears_last(client: TestClient) -> None:

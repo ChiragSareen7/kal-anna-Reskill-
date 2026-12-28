@@ -1,7 +1,26 @@
-import { ArrowRight, Banknote, LayoutDashboard, LineChart, Repeat, ShieldCheck, Trophy } from 'lucide-react'
+import {
+  ArrowRight,
+  Banknote,
+  CalendarCheck,
+  FileText,
+  LayoutDashboard,
+  LineChart,
+  MessageSquareWarning,
+  Receipt,
+  Repeat,
+  ShieldCheck,
+  Trophy,
+} from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { PrimaryButton } from '../components/ui'
+
+const RECORDS_FEATURES = [
+  { icon: Receipt, title: 'Deduction Tracker', body: 'See every short payment and whether the gap is explained.', to: '/deductions' },
+  { icon: CalendarCheck, title: 'Compliance Calendar', body: 'Udyam, returns and certifications, tracked against real due dates.', to: '/compliance' },
+  { icon: MessageSquareWarning, title: 'Dispute Timeline', body: 'One shared timeline both parties post to - no side-channel claims.', to: '/disputes' },
+  { icon: FileText, title: 'Contract Vault', body: 'Upload a contract, get a rule-based, sourced read-out of its terms.', to: '/contracts' },
+]
 
 const HIGHLIGHTS = [
   {
@@ -89,6 +108,24 @@ export function SupplierLanding() {
           <p className="mt-4 flex items-center gap-1.5 text-xs text-ink-secondary">
             <ShieldCheck size={13} /> Two minutes. No manual paperwork. Consent is simulated for this demo.
           </p>
+        </div>
+      </div>
+
+      <div className="mt-16 border-t border-rule-hairline pt-10">
+        <p className="eyebrow text-up">Records</p>
+        <h2 className="mt-2 font-display text-2xl text-ink">The paper trail, in one place.</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {RECORDS_FEATURES.map((f) => (
+            <Link
+              key={f.title}
+              to={f.to}
+              className="group rounded-[4px] border border-rule-hairline bg-paper-sheet p-5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-ink hover:shadow-offset-ink"
+            >
+              <f.icon size={18} strokeWidth={1.75} className="text-up" />
+              <h3 className="mt-3 font-display text-base text-ink">{f.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{f.body}</p>
+            </Link>
+          ))}
         </div>
       </div>
     </div>

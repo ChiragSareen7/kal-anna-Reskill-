@@ -6,7 +6,6 @@ demo_as_of_date, never stored or guessed.
 
 from __future__ import annotations
 
-import html
 from dataclasses import dataclass
 from datetime import date, datetime
 from enum import StrEnum
@@ -102,9 +101,3 @@ def validate_new_event(events: list[DisputeEvent], timestamp: datetime, text: st
                 f"most recent event on this timeline ({last.timestamp.isoformat()}). "
                 "Events must be added in chronological order."
             )
-
-
-def escape_event_text(text: str) -> str:
-    """HTML-escape event text before it's ever shown on a page - every
-    event's text is free-form input from either party."""
-    return html.escape(text)

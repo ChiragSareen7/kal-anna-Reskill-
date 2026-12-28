@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export class ApiError extends Error {
   code: string
@@ -346,6 +346,48 @@ export interface ComplianceResponse {
   next_due_item_id: string | null
 }
 
+export type DisputeEventType = 'RAISED' | 'RESPONSE' | 'EVIDENCE_ADDED' | 'MEETING' | 'PAYMENT' | 'ESCALATED' | 'CLOSED'
+export type DisputeActor = 'SUPPLIER' | 'BUYER'
+export type DisputeStatus = 'OPEN' | 'ESCALATED' | 'CLOSED'
+
+export interface DisputeEventOut {
+  timestamp: string
+  actor: DisputeActor
+  type: DisputeEventType
+  text: string
+  attachment_ref: string | null
+}
+
+export interface DisputeSummary {
+  id: string
+  supplier_gstin: string
+  buyer_gstin: string
+  subject: string
+  status: DisputeStatus
+  days_open: number
+  days_since_last_event: number
+  event_count: number
+}
+
+export interface DisputeDetail {
+  id: string
+  supplier_gstin: string
+  buyer_gstin: string
+  subject: string
+  status: DisputeStatus
+  days_open: number
+  days_since_last_event: number
+  events: DisputeEventOut[]
+}
+
+export interface NewDisputeEventRequest {
+  timestamp: string
+  actor: DisputeActor
+  type: DisputeEventType
+  text: string
+  attachment_ref?: string | null
+}
+
 export interface MethodMetrics {
   match_rate_overall: number
   match_rate_by_confidence: Record<string, number>
@@ -412,6 +454,11 @@ export const api = {
     }
     return response.json() as Promise<ComplianceItemOut>
   },
+
+  disputes: (gstin: string) => get<DisputeSummary[]>(`/api/disputes?gstin=${gstin}`),
+  disputeDetail: (disputeId: string) => get<DisputeDetail>(`/api/disputes/${disputeId}`),
+  addDisputeEvent: (disputeId: string, body: NewDisputeEventRequest) =>
+    post<DisputeDetail>(`/api/disputes/${disputeId}/events`, body),
 
   resetDemo: () => post<{ status: string }>('/api/demo/reset'),
 }

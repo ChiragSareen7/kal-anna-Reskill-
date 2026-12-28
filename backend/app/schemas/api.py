@@ -313,7 +313,10 @@ class ContractListItem(BaseModel):
     uploaded_at: str
     buyer: str | None
     supplier: str | None
+    contract_date: str | None
+    term: str | None
     stats: ContractSummaryStats
+    highest_severity: str
 
 
 class ContractCorrectionRequest(BaseModel):

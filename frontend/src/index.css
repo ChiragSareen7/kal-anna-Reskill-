@@ -72,3 +72,20 @@ h4 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Print stylesheet for "Print or save timeline" / "Print contract card" -
+   no server-side PDF generation, just the browser's own print dialog
+   against a cleaned-up page: no nav, no footer, no noise texture, no
+   interactive chrome. */
+@media print {
+  header,
+  footer {
+    display: none !important;
+  }
+  body::before {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

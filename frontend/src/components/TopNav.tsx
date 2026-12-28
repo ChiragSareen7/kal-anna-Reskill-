@@ -2,10 +2,12 @@ import {
   BadgeCheck,
   CalendarCheck,
   ChevronDown,
+  FileText,
   FileUp,
   GitMerge,
   LayoutDashboard,
   LineChart,
+  MessageSquareWarning,
   Receipt,
   Repeat,
   ScrollText,
@@ -47,6 +49,8 @@ const CFO_ITEMS: NavItem[] = [
 const RECORDS_ITEMS: NavItem[] = [
   { to: '/deductions', label: 'Deduction Tracker', icon: Receipt },
   { to: '/compliance', label: 'Compliance Calendar', icon: CalendarCheck },
+  { to: '/disputes', label: 'Dispute Timeline', icon: MessageSquareWarning },
+  { to: '/contracts', label: 'Contract Vault', icon: FileText },
 ]
 
 function NavDropdown({ label, items, active }: { label: string; items: NavItem[]; active: boolean }) {
