@@ -1,10 +1,12 @@
 import {
   BadgeCheck,
+  CalendarCheck,
   ChevronDown,
   FileUp,
   GitMerge,
   LayoutDashboard,
   LineChart,
+  Receipt,
   Repeat,
   ScrollText,
   Search,
@@ -40,6 +42,11 @@ const CFO_ITEMS: NavItem[] = [
   { to: '/early-pay', label: 'Early-pay simulator', icon: Wallet },
   { to: '/payout', label: 'Payout', icon: Repeat },
   { to: '/badge', label: 'Score update', icon: BadgeCheck },
+]
+
+const RECORDS_ITEMS: NavItem[] = [
+  { to: '/deductions', label: 'Deduction Tracker', icon: Receipt },
+  { to: '/compliance', label: 'Compliance Calendar', icon: CalendarCheck },
 ]
 
 function NavDropdown({ label, items, active }: { label: string; items: NavItem[]; active: boolean }) {
@@ -95,6 +102,7 @@ export function TopNav() {
 
   const onSupplierSection = SUPPLIER_ITEMS.some((i) => i.to === location.pathname)
   const onCfoSection = CFO_ITEMS.some((i) => i.to === location.pathname)
+  const onRecordsSection = RECORDS_ITEMS.some((i) => i.to === location.pathname)
 
   async function handleReset() {
     setResetting(true)
@@ -129,6 +137,7 @@ export function TopNav() {
             <nav className="hidden items-center gap-1 md:flex">
               <NavDropdown label="Supplier" items={SUPPLIER_ITEMS} active={onSupplierSection} />
               <NavDropdown label="Buyer CFO" items={CFO_ITEMS} active={onCfoSection} />
+              <NavDropdown label="Records" items={RECORDS_ITEMS} active={onRecordsSection} />
               <NavLink
                 to="/leaderboard"
                 className={({ isActive }) =>

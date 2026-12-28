@@ -16,6 +16,8 @@ const APP_ROUTES = [
   '/payout',
   '/badge',
   '/method',
+  '/deductions',
+  '/compliance',
 ]
 
 test.beforeEach(async ({ page }) => {
@@ -73,6 +75,18 @@ test('buyer center shows a multi-supplier overview with tax figures', async ({ p
   await expect(page.getByText('Tax deferred (43B(h)/37(2)(g))')).toBeVisible()
 })
 
+test('deduction tracker shows a classified shortfall with its explanation', async ({ page }) => {
+  await page.goto('/deductions')
+  await expect(page.getByText('Unexplained total')).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText(/TDS EXPLAINED|CREDIT NOTE EXPLAINED|UNEXPLAINED SHORTFALL|NARRATED DEDUCTION/).first()).toBeVisible()
+})
+
+test('compliance calendar shows a status-tagged item and the document vault', async ({ page }) => {
+  await page.goto('/compliance')
+  await expect(page.getByText(/Document vault/i)).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText(/OVERDUE|DUE SOON|ON TRACK|DONE/).first()).toBeVisible()
+})
+
 test('unified top nav dropdowns reach every section', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Supplier' }).click()
@@ -82,4 +96,12 @@ test('unified top nav dropdowns reach every section', async ({ page }) => {
   await page.getByRole('button', { name: 'Buyer CFO' }).click()
   await page.getByRole('link', { name: /Buyer Center/i }).click()
   await page.waitForURL('**/buyer-center')
+
+  await page.getByRole('button', { name: 'Records' }).click()
+  await page.getByRole('link', { name: /Deduction Tracker/i }).click()
+  await page.waitForURL('**/deductions')
+
+  await page.getByRole('button', { name: 'Records' }).click()
+  await page.getByRole('link', { name: /Compliance Calendar/i }).click()
+  await page.waitForURL('**/compliance')
 })
