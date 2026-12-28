@@ -1,0 +1,201 @@
+{
+  "buyer_obligations": [
+    {
+      "clause_ref": "Clause 5",
+      "confidence": "HIGH",
+      "paragraph_index": 6,
+      "source_text": "Buyer shall pay Supplier within 60 days from the date of invoice.",
+      "value": "Buyer shall pay Supplier within 60 days from the date of invoice."
+    },
+    {
+      "clause_ref": "Clause 10",
+      "confidence": "HIGH",
+      "paragraph_index": 12,
+      "source_text": "Buyer shall provide a rolling 3-month forecast to the Supplier.",
+      "value": "Buyer shall provide a rolling 3-month forecast to the Supplier."
+    },
+    {
+      "clause_ref": "Clause 10",
+      "confidence": "HIGH",
+      "paragraph_index": 13,
+      "source_text": "Buyer shall make available any tooling required for production.",
+      "value": "Buyer shall make available any tooling required for production."
+    }
+  ],
+  "buyer_party": {
+    "clause_ref": "Clause 1",
+    "confidence": "HIGH",
+    "paragraph_index": 1,
+    "source_text": "This Agreement is made on 1 April 2026 between Apex Auto OEM Ltd (\"Buyer\") and Shree Precision Auto (\"Supplier\").",
+    "value": "Apex Auto OEM Ltd"
+  },
+  "contract_date": {
+    "clause_ref": "Clause 1",
+    "confidence": "HIGH",
+    "paragraph_index": 1,
+    "source_text": "This Agreement is made on 1 April 2026 between Apex Auto OEM Ltd (\"Buyer\") and Shree Precision Auto (\"Supplier\").",
+    "value": "1 April 2026"
+  },
+  "delivery_timeline": {
+    "clause_ref": "Clause 7",
+    "confidence": "HIGH",
+    "paragraph_index": 8,
+    "source_text": "Supplier shall deliver the goods within 30 days of each purchase order.",
+    "value": "30 days"
+  },
+  "dispute_resolution": {
+    "clause_ref": "Clause 13",
+    "confidence": "HIGH",
+    "paragraph_index": 16,
+    "source_text": "Any dispute arising out of this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act.",
+    "value": "Any dispute arising out of this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act."
+  },
+  "flags": [
+    {
+      "clause_ref": "Clause 5",
+      "code": "PAYMENT_ABOVE_STATUTORY_CAP",
+      "message": "Above the 45-day limit in the MSMED Act. Flagged for review, not a legal opinion.",
+      "severity": "HIGH",
+      "source_text": "Buyer shall pay Supplier within 60 days from the date of invoice."
+    },
+    {
+      "clause_ref": "Clause 8",
+      "code": "PENALTY_UNCAPPED",
+      "message": "A penalty or liquidated-damages clause was found with no cap. Review the maximum possible deduction before signing.",
+      "severity": "HIGH",
+      "source_text": "Supplier shall be liable for a penalty for every day of delay in delivery, with no maximum limit on the total penalty amount."
+    },
+    {
+      "clause_ref": "Clause 4",
+      "code": "UNILATERAL_PRICE_CHANGE",
+      "message": "The price can be changed by one party without the other's written consent.",
+      "severity": "HIGH",
+      "source_text": "Buyer may revise the price at its sole discretion by written notice to the Supplier."
+    },
+    {
+      "clause_ref": "",
+      "code": "SIGNATURE_MISSING",
+      "message": "No signature block was found for one or both parties.",
+      "severity": "HIGH",
+      "source_text": ""
+    }
+  ],
+  "governing_law": {
+    "clause_ref": "Clause 12",
+    "confidence": "HIGH",
+    "paragraph_index": 15,
+    "source_text": "This Agreement shall be governed by the laws of India.",
+    "value": "This Agreement shall be governed by the laws of India."
+  },
+  "interest_on_delay": {
+    "clause_ref": "Clause 6",
+    "confidence": "HIGH",
+    "paragraph_index": 7,
+    "source_text": "Interest on any delayed payment shall accrue at 1.5% per month.",
+    "value": {
+      "period": "month",
+      "rate_pct": 1.5
+    }
+  },
+  "payment_terms": {
+    "clause_ref": "Clause 5",
+    "confidence": "HIGH",
+    "paragraph_index": 6,
+    "source_text": "Buyer shall pay Supplier within 60 days from the date of invoice.",
+    "value": {
+      "days": 60,
+      "trigger": "invoice"
+    }
+  },
+  "penalties": {
+    "clause_ref": "Clause 8",
+    "confidence": "HIGH",
+    "paragraph_index": 9,
+    "source_text": "Supplier shall be liable for a penalty for every day of delay in delivery, with no maximum limit on the total penalty amount.",
+    "value": {
+      "capped": false,
+      "present": true
+    }
+  },
+  "price": {
+    "clause_ref": "Clause 4",
+    "confidence": "HIGH",
+    "paragraph_index": 4,
+    "source_text": "The price for the goods is Rs. 18,50,000/- per quarter, excluding GST.",
+    "value": 1850000.0
+  },
+  "price_change_clause": {
+    "clause_ref": "Clause 4",
+    "confidence": "HIGH",
+    "paragraph_index": 5,
+    "source_text": "Buyer may revise the price at its sole discretion by written notice to the Supplier.",
+    "value": "unilateral"
+  },
+  "requirements": [],
+  "scope": {
+    "clause_ref": "Clause 2",
+    "confidence": "HIGH",
+    "paragraph_index": 2,
+    "source_text": "This Agreement covers the supply of forged automotive components by the Supplier to the Buyer under the Buyer's purchase orders.",
+    "value": "This Agreement covers the supply of forged automotive components by the Supplier to the Buyer under the Buyer's purchase orders."
+  },
+  "signatures_present": {
+    "clause_ref": "",
+    "confidence": "HIGH",
+    "paragraph_index": -1,
+    "source_text": "",
+    "value": false
+  },
+  "summary": "This agreement is between Apex Auto OEM Ltd (Buyer) and Shree Precision Auto (Supplier), dated 1 April 2026. Scope: This Agreement covers the supply of forged automotive components by the Supplier to the Buyer under the Buyer's purchase orders. Term: 12 months. Price: \u20b91,850,000.00 (excluding GST) (unilateral - the price can change without the other party's written consent). Payment: 60 days from the invoice date. Interest on delay: 1.5% per month. Penalties: present, uncapped. Delivery: 30 days. Termination notice: 30 days. Governing law: This Agreement shall be governed by the laws of India. Dispute resolution: Any dispute arising out of this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act. Signatures present: no.",
+  "supplier_obligations": [
+    {
+      "clause_ref": "Clause 7",
+      "confidence": "HIGH",
+      "paragraph_index": 8,
+      "source_text": "Supplier shall deliver the goods within 30 days of each purchase order.",
+      "value": "Supplier shall deliver the goods within 30 days of each purchase order."
+    },
+    {
+      "clause_ref": "Clause 8",
+      "confidence": "HIGH",
+      "paragraph_index": 9,
+      "source_text": "Supplier shall be liable for a penalty for every day of delay in delivery, with no maximum limit on the total penalty amount.",
+      "value": "Supplier shall be liable for a penalty for every day of delay in delivery, with no maximum limit on the total penalty amount."
+    },
+    {
+      "clause_ref": "Clause 9",
+      "confidence": "HIGH",
+      "paragraph_index": 10,
+      "source_text": "Supplier shall maintain adequate production capacity to meet the Buyer's forecast.",
+      "value": "Supplier shall maintain adequate production capacity to meet the Buyer's forecast."
+    },
+    {
+      "clause_ref": "Clause 9",
+      "confidence": "HIGH",
+      "paragraph_index": 11,
+      "source_text": "Supplier shall notify the Buyer of any anticipated delay at least 5 days in advance.",
+      "value": "Supplier shall notify the Buyer of any anticipated delay at least 5 days in advance."
+    }
+  ],
+  "supplier_party": {
+    "clause_ref": "Clause 1",
+    "confidence": "HIGH",
+    "paragraph_index": 1,
+    "source_text": "This Agreement is made on 1 April 2026 between Apex Auto OEM Ltd (\"Buyer\") and Shree Precision Auto (\"Supplier\").",
+    "value": "Shree Precision Auto"
+  },
+  "term": {
+    "clause_ref": "Clause 3",
+    "confidence": "HIGH",
+    "paragraph_index": 3,
+    "source_text": "This Agreement shall remain in force for 12 months from the Effective Date.",
+    "value": "12 months"
+  },
+  "termination_notice": {
+    "clause_ref": "Clause 11",
+    "confidence": "HIGH",
+    "paragraph_index": 14,
+    "source_text": "Either party may terminate this Agreement by giving 30 days written notice to the other party.",
+    "value": "30 days"
+  }
+}

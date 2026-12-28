@@ -11,6 +11,8 @@ from sqlalchemy.orm import Session
 from app.core.scoring import OpenTrail, PaidTrail
 from app.db.models import (
     BuyerRow,
+    ContractCorrectionRow,
+    ContractRow,
     CreditNoteRow,
     DemoStateRow,
     DisputeEventRow,
@@ -202,4 +204,22 @@ def get_dispute(session: Session, dispute_id: str) -> DisputeRow | None:
 
 def events_for_dispute(session: Session, dispute_id: str) -> list[DisputeEventRow]:
     stmt = select(DisputeEventRow).where(DisputeEventRow.dispute_id == dispute_id).order_by(DisputeEventRow.timestamp)
+    return list(session.scalars(stmt))
+
+
+def contracts_for_gstin(session: Session, gstin: str) -> list[ContractRow]:
+    stmt = select(ContractRow).where(ContractRow.owner_gstin == gstin).order_by(ContractRow.uploaded_at.desc())
+    return list(session.scalars(stmt))
+
+
+def get_contract(session: Session, contract_id: str) -> ContractRow | None:
+    return session.get(ContractRow, contract_id)
+
+
+def corrections_for_contract(session: Session, contract_id: str) -> list[ContractCorrectionRow]:
+    stmt = (
+        select(ContractCorrectionRow)
+        .where(ContractCorrectionRow.contract_id == contract_id)
+        .order_by(ContractCorrectionRow.created_at)
+    )
     return list(session.scalars(stmt))

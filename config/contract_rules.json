@@ -1,0 +1,84 @@
+{
+  "source": "Internal rule set for the Contract Parser feature - heuristic pattern matching authored for this demo, not an external published standard.",
+  "verified": true,
+  "statutory": {
+    "mse_payment_cap_days": 45
+  },
+  "number_words": {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+    "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+    "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+    "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90
+  },
+  "patterns": {
+    "defined_term": "((?:[A-Z][A-Za-z0-9.,'\\-]*|&)(?:\\s+(?:[A-Z][A-Za-z0-9.,'\\-]*|&)){0,7})\\s*\\(\\s*[\"\\u201c](?:the\\s+)?([A-Za-z]+)[\"\\u201d]\\s*\\)",
+    "days_spelled_with_digit": "\\b([a-zA-Z]+(?:[\\s-][a-zA-Z]+)?)\\s*\\(\\s*(\\d{1,3})\\s*\\)\\s*days?\\b",
+    "days_digit": "\\b(\\d{1,3})\\s*days?\\b",
+    "days_spelled_only": "\\b([a-zA-Z]+(?:-[a-zA-Z]+)?)\\s+days?\\b",
+    "money": "(?:\\u20b9|Rs\\.?|INR)\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*/?-?",
+    "percent_period": "(\\d+(?:\\.\\d+)?)\\s*%\\s*per\\s*(month|week|annum|year|day)",
+    "clause_header": "^\\s*(\\d+(?:\\.\\d+)?)\\.\\s+(.+?)\\s*$"
+  },
+  "keywords": {
+    "buyer_labels": ["Buyer", "Purchaser", "Company", "Client"],
+    "supplier_labels": ["Supplier", "Vendor", "Seller", "Contractor"],
+    "payment_context": ["pay", "payment", "invoice value", "amount due", "settle"],
+    "payment_trigger_invoice": ["date of invoice", "invoice date", "from the invoice", "from invoice"],
+    "payment_trigger_acceptance": ["date of acceptance", "acceptance date", "from acceptance", "from the acceptance", "deemed acceptance"],
+    "interest_context": ["interest", "delay", "late payment"],
+    "penalty_context": ["penalty", "penalties", "liquidated damages", "liquidated damage", "ld "],
+    "penalty_cap_keywords": ["shall not exceed", "capped at", "maximum of", "not exceeding", "up to a maximum"],
+    "price_change_unilateral_keywords": ["sole discretion", "without the supplier's consent", "without supplier consent", "unilaterally", "at any time by written notice to the supplier", "buyer may revise the price", "buyer may change the price"],
+    "price_change_mutual_keywords": ["mutual written consent", "mutually agreed", "written agreement of both parties", "with the written consent of both parties"],
+    "ambiguous_keywords": ["subject to", "internal approval", "to be mutually agreed", "as may be decided", "at a later date", "to be finalised", "to be finalized"],
+    "termination_keywords": ["terminat"],
+    "governing_law_keywords": ["governing law", "governed by the laws of", "laws of india"],
+    "dispute_resolution_keywords": ["dispute resolution", "arbitration", "jurisdiction of the courts", "arbitration and conciliation act"],
+    "certification_keywords": ["iso ", "iatf", "certification", "quality standard", "quality management system", "bis certification"],
+    "signature_keywords": ["signed", "signature", "authorised signatory", "authorized signatory", "for and on behalf of", "witness whereof"],
+    "obligation_subject_supplier": ["supplier", "vendor", "seller", "contractor"],
+    "obligation_subject_buyer": ["buyer", "purchaser", "company", "client"],
+    "scope_keywords": ["scope of work", "scope of supply", "the supplier shall supply", "goods and services", "this agreement covers"],
+    "term_keywords": ["term of this agreement", "shall remain in force", "shall come into effect", "effective date", "duration of this agreement"]
+  },
+  "flags": {
+    "PAYMENT_ABOVE_STATUTORY_CAP": {
+      "severity": "HIGH",
+      "message": "Above the 45-day limit in the MSMED Act. Flagged for review, not a legal opinion."
+    },
+    "PAYMENT_TRIGGER_NOT_ACCEPTANCE": {
+      "severity": "MEDIUM",
+      "message": "Clock starts at invoice date. Check how acceptance is defined."
+    },
+    "PAYMENT_TERMS_AMBIGUOUS": {
+      "severity": "MEDIUM",
+      "message": "Payment terms are conditional or ambiguous in this contract. Check manually."
+    },
+    "INTEREST_CLAUSE_MISSING": {
+      "severity": "MEDIUM",
+      "message": "No interest-on-delay clause found. The MSMED Act provides for interest regardless of what's written, but an explicit clause avoids an argument about it later."
+    },
+    "PENALTY_UNCAPPED": {
+      "severity": "HIGH",
+      "message": "A penalty or liquidated-damages clause was found with no cap. Review the maximum possible deduction before signing."
+    },
+    "UNILATERAL_PRICE_CHANGE": {
+      "severity": "HIGH",
+      "message": "The price can be changed by one party without the other's written consent."
+    },
+    "SIGNATURE_MISSING": {
+      "severity": "HIGH",
+      "message": "No signature block was found for one or both parties."
+    },
+    "TERM_UNDEFINED": {
+      "severity": "MEDIUM",
+      "message": "A party's defined term could not be resolved to one name - it's either never defined or defined more than once. Flagged for review, not guessed."
+    },
+    "CERTIFICATION_REQUIREMENT": {
+      "severity": "INFO",
+      "message": "A certification or quality standard requirement was found in this contract. Informational only."
+    }
+  },
+  "summary_template": "This agreement is between {buyer} (Buyer) and {supplier} (Supplier){contract_date_clause}. Scope: {scope}. Term: {term}. Price: {price} (excluding GST){price_change_clause}. Payment: {payment_terms}. Interest on delay: {interest_on_delay}. Penalties: {penalties}. Delivery: {delivery_timeline}. Termination notice: {termination_notice}. Governing law: {governing_law}. Dispute resolution: {dispute_resolution}. Signatures present: {signatures_present}.",
+  "summary_missing_placeholder": "not stated in the contract text"
+}

@@ -1,0 +1,166 @@
+{
+  "buyer_obligations": [
+    {
+      "clause_ref": "Clause 10",
+      "confidence": "HIGH",
+      "paragraph_index": 10,
+      "source_text": "Buyer shall provide a rolling 3-month forecast to the Supplier.",
+      "value": "Buyer shall provide a rolling 3-month forecast to the Supplier."
+    }
+  ],
+  "buyer_party": {
+    "clause_ref": "Clause 1",
+    "confidence": "HIGH",
+    "paragraph_index": 1,
+    "source_text": "This Agreement is made on 1 April 2026 between Apex Auto OEM Ltd (\"Buyer\") and Kaveri Fasteners (\"Supplier\").",
+    "value": "Apex Auto OEM Ltd"
+  },
+  "contract_date": {
+    "clause_ref": "Clause 1",
+    "confidence": "HIGH",
+    "paragraph_index": 1,
+    "source_text": "This Agreement is made on 1 April 2026 between Apex Auto OEM Ltd (\"Buyer\") and Kaveri Fasteners (\"Supplier\").",
+    "value": "1 April 2026"
+  },
+  "delivery_timeline": {
+    "clause_ref": "Clause 7",
+    "confidence": "HIGH",
+    "paragraph_index": 7,
+    "source_text": "Supplier shall deliver the goods within 30 days of each purchase order.",
+    "value": "30 days"
+  },
+  "dispute_resolution": {
+    "clause_ref": "Clause 13",
+    "confidence": "HIGH",
+    "paragraph_index": 13,
+    "source_text": "Any dispute arising out of this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act.",
+    "value": "Any dispute arising out of this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act."
+  },
+  "flags": [
+    {
+      "clause_ref": "Clause 5",
+      "code": "PAYMENT_ABOVE_STATUTORY_CAP",
+      "message": "Above the 45-day limit in the MSMED Act. Flagged for review, not a legal opinion.",
+      "severity": "HIGH",
+      "source_text": "Payment shall be made within seventy-five (75) days from the date of acceptance, subject to the Buyer's internal approval of the delivered goods."
+    },
+    {
+      "clause_ref": "Clause 5",
+      "code": "PAYMENT_TERMS_AMBIGUOUS",
+      "message": "Payment terms are conditional or ambiguous in this contract. Check manually.",
+      "severity": "MEDIUM",
+      "source_text": "Payment shall be made within seventy-five (75) days from the date of acceptance, subject to the Buyer's internal approval of the delivered goods."
+    }
+  ],
+  "governing_law": {
+    "clause_ref": "Clause 12",
+    "confidence": "HIGH",
+    "paragraph_index": 12,
+    "source_text": "This Agreement shall be governed by the laws of India.",
+    "value": "This Agreement shall be governed by the laws of India."
+  },
+  "interest_on_delay": {
+    "clause_ref": "Clause 6",
+    "confidence": "HIGH",
+    "paragraph_index": 6,
+    "source_text": "Interest on any delayed payment shall accrue at 1% per week.",
+    "value": {
+      "period": "week",
+      "rate_pct": 1.0
+    }
+  },
+  "payment_terms": {
+    "clause_ref": "Clause 5",
+    "confidence": "LOW",
+    "paragraph_index": 5,
+    "source_text": "Payment shall be made within seventy-five (75) days from the date of acceptance, subject to the Buyer's internal approval of the delivered goods.",
+    "value": {
+      "days": 75,
+      "trigger": "acceptance"
+    }
+  },
+  "penalties": {
+    "clause_ref": "Clause 8",
+    "confidence": "HIGH",
+    "paragraph_index": 8,
+    "source_text": "Supplier shall be liable for a delay penalty, which shall not exceed 5% of the value of the delayed shipment.",
+    "value": {
+      "capped": true,
+      "present": true
+    }
+  },
+  "price": {
+    "clause_ref": "Clause 4",
+    "confidence": "HIGH",
+    "paragraph_index": 4,
+    "source_text": "The price for the goods is Rs. 9,40,000/- per quarter, excluding GST.",
+    "value": 940000.0
+  },
+  "price_change_clause": {
+    "clause_ref": "",
+    "confidence": "MISSING",
+    "paragraph_index": -1,
+    "source_text": "",
+    "value": null
+  },
+  "requirements": [],
+  "scope": {
+    "clause_ref": "Clause 2",
+    "confidence": "HIGH",
+    "paragraph_index": 2,
+    "source_text": "This Agreement covers the supply of precision fasteners by the Supplier to the Buyer under the Buyer's purchase orders.",
+    "value": "This Agreement covers the supply of precision fasteners by the Supplier to the Buyer under the Buyer's purchase orders."
+  },
+  "signatures_present": {
+    "clause_ref": "Clause 14",
+    "confidence": "HIGH",
+    "paragraph_index": 14,
+    "source_text": "IN WITNESS WHEREOF, the parties have caused this Agreement to be signed by their authorised signatory on the date first written above.",
+    "value": true
+  },
+  "summary": "This agreement is between Apex Auto OEM Ltd (Buyer) and Kaveri Fasteners (Supplier), dated 1 April 2026. Scope: This Agreement covers the supply of precision fasteners by the Supplier to the Buyer under the Buyer's purchase orders. Term: 12 months. Price: \u20b9940,000.00 (excluding GST). Payment: 75 days from the acceptance date. Interest on delay: 1.0% per week. Penalties: present, capped. Delivery: 30 days. Termination notice: 30 days. Governing law: This Agreement shall be governed by the laws of India. Dispute resolution: Any dispute arising out of this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act. Signatures present: yes.",
+  "supplier_obligations": [
+    {
+      "clause_ref": "Clause 7",
+      "confidence": "HIGH",
+      "paragraph_index": 7,
+      "source_text": "Supplier shall deliver the goods within 30 days of each purchase order.",
+      "value": "Supplier shall deliver the goods within 30 days of each purchase order."
+    },
+    {
+      "clause_ref": "Clause 8",
+      "confidence": "HIGH",
+      "paragraph_index": 8,
+      "source_text": "Supplier shall be liable for a delay penalty, which shall not exceed 5% of the value of the delayed shipment.",
+      "value": "Supplier shall be liable for a delay penalty, which shall not exceed 5% of the value of the delayed shipment."
+    },
+    {
+      "clause_ref": "Clause 9",
+      "confidence": "HIGH",
+      "paragraph_index": 9,
+      "source_text": "Supplier shall maintain adequate production capacity to meet the Buyer's forecast.",
+      "value": "Supplier shall maintain adequate production capacity to meet the Buyer's forecast."
+    }
+  ],
+  "supplier_party": {
+    "clause_ref": "Clause 1",
+    "confidence": "HIGH",
+    "paragraph_index": 1,
+    "source_text": "This Agreement is made on 1 April 2026 between Apex Auto OEM Ltd (\"Buyer\") and Kaveri Fasteners (\"Supplier\").",
+    "value": "Kaveri Fasteners"
+  },
+  "term": {
+    "clause_ref": "Clause 3",
+    "confidence": "HIGH",
+    "paragraph_index": 3,
+    "source_text": "This Agreement shall remain in force for 12 months from the Effective Date.",
+    "value": "12 months"
+  },
+  "termination_notice": {
+    "clause_ref": "Clause 11",
+    "confidence": "HIGH",
+    "paragraph_index": 11,
+    "source_text": "Either party may terminate this Agreement by giving 30 days written notice to the other party.",
+    "value": "30 days"
+  }
+}

@@ -141,6 +141,36 @@ class DisputeEventRow(Base):
     attachment_ref: Mapped[str | None] = mapped_column(nullable=True)
 
 
+class ContractRow(Base):
+    """One uploaded contract: the raw text it was parsed from and the full
+    extraction result, serialised as JSON. The parser's own output is
+    never overwritten - see ContractCorrectionRow for user corrections,
+    stored separately and always shown alongside, never replacing it."""
+
+    __tablename__ = "contracts"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    owner_gstin: Mapped[str] = mapped_column(String)
+    filename: Mapped[str] = mapped_column(String)
+    uploaded_at: Mapped[datetime] = mapped_column()
+    raw_text: Mapped[str] = mapped_column(String)
+    extraction_json: Mapped[str] = mapped_column(String)
+
+
+class ContractCorrectionRow(Base):
+    """A user's correction to one field of a parsed contract. Additive
+    only - the parser's own ContractRow.extraction_json is never touched."""
+
+    __tablename__ = "contract_corrections"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    contract_id: Mapped[str] = mapped_column(String, ForeignKey("contracts.id"))
+    field_name: Mapped[str] = mapped_column(String)
+    corrected_value: Mapped[str] = mapped_column(String)
+    note: Mapped[str | None] = mapped_column(nullable=True)
+    created_at: Mapped[datetime] = mapped_column()
+
+
 class UnmatchedQueueRow(Base):
     """Fuzzy-only rows from the most recent reconciliation run, pending
     supplier confirm/reject (Page 03's unmatched queue)."""

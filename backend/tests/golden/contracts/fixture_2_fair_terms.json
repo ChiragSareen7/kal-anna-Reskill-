@@ -1,0 +1,195 @@
+{
+  "buyer_obligations": [
+    {
+      "clause_ref": "Clause 6",
+      "confidence": "HIGH",
+      "paragraph_index": 7,
+      "source_text": "Buyer shall pay Supplier within 45 days from the date of acceptance of the goods.",
+      "value": "Buyer shall pay Supplier within 45 days from the date of acceptance of the goods."
+    },
+    {
+      "clause_ref": "Clause 11",
+      "confidence": "HIGH",
+      "paragraph_index": 13,
+      "source_text": "Buyer shall provide a rolling 3-month forecast to the Supplier.",
+      "value": "Buyer shall provide a rolling 3-month forecast to the Supplier."
+    },
+    {
+      "clause_ref": "Clause 11",
+      "confidence": "HIGH",
+      "paragraph_index": 14,
+      "source_text": "Buyer shall make available any tooling required for production.",
+      "value": "Buyer shall make available any tooling required for production."
+    }
+  ],
+  "buyer_party": {
+    "clause_ref": "Clause 1",
+    "confidence": "HIGH",
+    "paragraph_index": 1,
+    "source_text": "This Agreement is made on 1 April 2026 between Apex Auto OEM Ltd (\"Buyer\") and Noida Gears & Forgings (\"Supplier\").",
+    "value": "Apex Auto OEM Ltd"
+  },
+  "contract_date": {
+    "clause_ref": "Clause 1",
+    "confidence": "HIGH",
+    "paragraph_index": 1,
+    "source_text": "This Agreement is made on 1 April 2026 between Apex Auto OEM Ltd (\"Buyer\") and Noida Gears & Forgings (\"Supplier\").",
+    "value": "1 April 2026"
+  },
+  "delivery_timeline": {
+    "clause_ref": "Clause 8",
+    "confidence": "HIGH",
+    "paragraph_index": 9,
+    "source_text": "Supplier shall deliver the goods within 21 days of each purchase order.",
+    "value": "21 days"
+  },
+  "dispute_resolution": {
+    "clause_ref": "Clause 14",
+    "confidence": "HIGH",
+    "paragraph_index": 17,
+    "source_text": "Any dispute arising out of this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act.",
+    "value": "Any dispute arising out of this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act."
+  },
+  "flags": [
+    {
+      "clause_ref": "Clause 4",
+      "code": "CERTIFICATION_REQUIREMENT",
+      "message": "A certification or quality standard requirement was found in this contract. Informational only.",
+      "severity": "INFO",
+      "source_text": "Supplier shall maintain ISO 9001:2015 certification for the duration of this Agreement."
+    }
+  ],
+  "governing_law": {
+    "clause_ref": "Clause 13",
+    "confidence": "HIGH",
+    "paragraph_index": 16,
+    "source_text": "This Agreement shall be governed by the laws of India.",
+    "value": "This Agreement shall be governed by the laws of India."
+  },
+  "interest_on_delay": {
+    "clause_ref": "Clause 7",
+    "confidence": "HIGH",
+    "paragraph_index": 8,
+    "source_text": "Interest on any delayed payment shall accrue at 2% per month, in line with the MSMED Act.",
+    "value": {
+      "period": "month",
+      "rate_pct": 2.0
+    }
+  },
+  "payment_terms": {
+    "clause_ref": "Clause 6",
+    "confidence": "HIGH",
+    "paragraph_index": 7,
+    "source_text": "Buyer shall pay Supplier within 45 days from the date of acceptance of the goods.",
+    "value": {
+      "days": 45,
+      "trigger": "acceptance"
+    }
+  },
+  "penalties": {
+    "clause_ref": "Clause 9",
+    "confidence": "HIGH",
+    "paragraph_index": 10,
+    "source_text": "Supplier shall be liable for a delay penalty, which shall not exceed 5% of the value of the delayed shipment.",
+    "value": {
+      "capped": true,
+      "present": true
+    }
+  },
+  "price": {
+    "clause_ref": "Clause 5",
+    "confidence": "HIGH",
+    "paragraph_index": 5,
+    "source_text": "The price for the goods is Rs. 21,00,000/- per quarter, excluding GST.",
+    "value": 2100000.0
+  },
+  "price_change_clause": {
+    "clause_ref": "Clause 5",
+    "confidence": "HIGH",
+    "paragraph_index": 6,
+    "source_text": "The price may only be revised with the mutually agreed written consent of both parties.",
+    "value": "mutual_consent_required"
+  },
+  "requirements": [
+    {
+      "clause_ref": "Clause 4",
+      "confidence": "HIGH",
+      "paragraph_index": 4,
+      "source_text": "Supplier shall maintain ISO 9001:2015 certification for the duration of this Agreement.",
+      "value": "Supplier shall maintain ISO 9001:2015 certification for the duration of this Agreement."
+    }
+  ],
+  "scope": {
+    "clause_ref": "Clause 2",
+    "confidence": "HIGH",
+    "paragraph_index": 2,
+    "source_text": "This Agreement covers the supply of forged gear components by the Supplier to the Buyer under the Buyer's purchase orders.",
+    "value": "This Agreement covers the supply of forged gear components by the Supplier to the Buyer under the Buyer's purchase orders."
+  },
+  "signatures_present": {
+    "clause_ref": "Clause 15",
+    "confidence": "HIGH",
+    "paragraph_index": 18,
+    "source_text": "IN WITNESS WHEREOF, the parties have caused this Agreement to be signed by their authorised signatory on the date first written above.",
+    "value": true
+  },
+  "summary": "This agreement is between Apex Auto OEM Ltd (Buyer) and Noida Gears & Forgings (Supplier), dated 1 April 2026. Scope: This Agreement covers the supply of forged gear components by the Supplier to the Buyer under the Buyer's purchase orders. Term: 24 months. Price: \u20b92,100,000.00 (excluding GST) (requires mutual written consent). Payment: 45 days from the acceptance date. Interest on delay: 2.0% per month. Penalties: present, capped. Delivery: 21 days. Termination notice: 60 days. Governing law: This Agreement shall be governed by the laws of India. Dispute resolution: Any dispute arising out of this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act. Signatures present: yes.",
+  "supplier_obligations": [
+    {
+      "clause_ref": "Clause 4",
+      "confidence": "HIGH",
+      "paragraph_index": 4,
+      "source_text": "Supplier shall maintain ISO 9001:2015 certification for the duration of this Agreement.",
+      "value": "Supplier shall maintain ISO 9001:2015 certification for the duration of this Agreement."
+    },
+    {
+      "clause_ref": "Clause 8",
+      "confidence": "HIGH",
+      "paragraph_index": 9,
+      "source_text": "Supplier shall deliver the goods within 21 days of each purchase order.",
+      "value": "Supplier shall deliver the goods within 21 days of each purchase order."
+    },
+    {
+      "clause_ref": "Clause 9",
+      "confidence": "HIGH",
+      "paragraph_index": 10,
+      "source_text": "Supplier shall be liable for a delay penalty, which shall not exceed 5% of the value of the delayed shipment.",
+      "value": "Supplier shall be liable for a delay penalty, which shall not exceed 5% of the value of the delayed shipment."
+    },
+    {
+      "clause_ref": "Clause 10",
+      "confidence": "HIGH",
+      "paragraph_index": 11,
+      "source_text": "Supplier shall maintain adequate production capacity to meet the Buyer's forecast.",
+      "value": "Supplier shall maintain adequate production capacity to meet the Buyer's forecast."
+    },
+    {
+      "clause_ref": "Clause 10",
+      "confidence": "HIGH",
+      "paragraph_index": 12,
+      "source_text": "Supplier shall notify the Buyer of any anticipated delay at least 5 days in advance.",
+      "value": "Supplier shall notify the Buyer of any anticipated delay at least 5 days in advance."
+    }
+  ],
+  "supplier_party": {
+    "clause_ref": "Clause 1",
+    "confidence": "HIGH",
+    "paragraph_index": 1,
+    "source_text": "This Agreement is made on 1 April 2026 between Apex Auto OEM Ltd (\"Buyer\") and Noida Gears & Forgings (\"Supplier\").",
+    "value": "Noida Gears & Forgings"
+  },
+  "term": {
+    "clause_ref": "Clause 3",
+    "confidence": "HIGH",
+    "paragraph_index": 3,
+    "source_text": "This Agreement shall remain in force for 24 months from the Effective Date.",
+    "value": "24 months"
+  },
+  "termination_notice": {
+    "clause_ref": "Clause 12",
+    "confidence": "HIGH",
+    "paragraph_index": 15,
+    "source_text": "Either party may terminate this Agreement by giving 60 days written notice to the other party.",
+    "value": "60 days"
+  }
+}

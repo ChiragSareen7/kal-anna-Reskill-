@@ -299,3 +299,24 @@ class NewDisputeEventRequest(BaseModel):
     type: str
     text: str
     attachment_ref: str | None = None
+
+
+class ContractSummaryStats(BaseModel):
+    high: int
+    medium: int
+    info: int
+
+
+class ContractListItem(BaseModel):
+    id: str
+    filename: str
+    uploaded_at: str
+    buyer: str | None
+    supplier: str | None
+    stats: ContractSummaryStats
+
+
+class ContractCorrectionRequest(BaseModel):
+    field_name: str
+    corrected_value: object
+    note: str | None = None
