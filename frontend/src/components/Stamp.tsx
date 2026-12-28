@@ -6,7 +6,7 @@ type StampKind = 'late' | 'on-time' | 'review' | 'neutral'
 const STYLES: Record<StampKind, { ink: string; bg: string; border: string; rotate: number }> = {
   late: { ink: '#C43A27', bg: '#FBECE9', border: '#C43A27', rotate: -1.5 },
   'on-time': { ink: '#136149', bg: '#E9F4EF', border: '#136149', rotate: 1 },
-  review: { ink: '#B26612', bg: '#FBF3E4', border: '#B26612', rotate: -1 },
+  review: { ink: '#8F500D', bg: '#FBF3E4', border: '#8F500D', rotate: -1 },
   neutral: { ink: '#57534A', bg: '#EFECE3', border: '#B8AFA0', rotate: 0.5 },
 }
 

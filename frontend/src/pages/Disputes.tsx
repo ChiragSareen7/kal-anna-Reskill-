@@ -249,7 +249,12 @@ export function Disputes() {
           <h1 className="font-display text-4xl text-ink">Shared Dispute Timeline</h1>
           <p className="mt-1 text-ink-secondary">One timeline, both parties, the same events - nothing shown to one side only.</p>
         </div>
-        <select className="input mt-0 w-72" value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>
+        <select
+          className="input mt-0 w-72"
+          aria-label="Dispute"
+          value={selectedId}
+          onChange={(e) => setSelectedId(e.target.value)}
+        >
           {allDisputes.map((d) => (
             <option key={d.id} value={d.id}>
               {d.subject}

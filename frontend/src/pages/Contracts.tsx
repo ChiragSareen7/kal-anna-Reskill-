@@ -102,7 +102,12 @@ export function Contracts() {
           <h1 className="font-display text-4xl text-ink">Contract Vault</h1>
           <p className="mt-1 text-ink-secondary">Upload a supply contract and get a rule-based, sourced read-out of its terms.</p>
         </div>
-        <select className="input mt-0 w-64" value={selected} onChange={(e) => setSelected(e.target.value)}>
+        <select
+          className="input mt-0 w-64"
+          aria-label="Contract owner"
+          value={selected}
+          onChange={(e) => setSelected(e.target.value)}
+        >
           {owners.map((o) => (
             <option key={o.gstin} value={o.gstin}>
               {o.name}
@@ -119,7 +124,7 @@ export function Contracts() {
         {uploadError ? <p className="mt-2 text-xs font-medium text-vermilion">{uploadError}</p> : null}
       </Card>
 
-      <h2 className="mt-8 font-display text-2xl text-ink">Contracts on file ({contracts?.length ?? 0})</h2>
+      <h2 className="mt-8 font-display text-2xl text-ink">Contracts on file ({contracts === null ? '…' : contracts.length})</h2>
       <Card className="mt-3 overflow-auto p-0">
         <table className="w-full min-w-[640px] text-left text-xs">
           <thead className="bg-paper-sheet text-ink-secondary">

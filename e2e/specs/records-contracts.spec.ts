@@ -16,6 +16,10 @@ test('uploading the 60-day fixture raises the statutory-cap flag with its source
   await page.goto('/contracts')
   const counter = page.getByText(/Contracts on file \(\d+\)/)
   await expect(counter).toBeVisible({ timeout: 10_000 })
+  // The heading shows "(0)" as a loading placeholder before the real count
+  // arrives - wait for the owner/contracts fetches to actually settle so
+  // "before" reflects the true count, not the placeholder.
+  await page.waitForLoadState('networkidle')
 
   const before = await counter.textContent()
   const beforeCount = Number(before?.match(/\d+/)?.[0] ?? 0)
@@ -45,6 +49,7 @@ test('uploading an unsupported file type is rejected client-side with a readable
   await page.goto('/contracts')
   const counter = page.getByText(/Contracts on file \(\d+\)/)
   await expect(counter).toBeVisible({ timeout: 10_000 })
+  await page.waitForLoadState('networkidle')
   const before = await counter.textContent()
 
   const tmpFile = path.resolve(__dirname, 'tmp-bad-ext.exe')

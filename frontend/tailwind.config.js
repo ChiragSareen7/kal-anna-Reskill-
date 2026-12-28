@@ -14,7 +14,7 @@ export default {
           DEFAULT: '#181816', // headlines, primary numbers, body
           primary: '#181816',
           secondary: '#57534A', // descriptions, axis labels
-          muted: '#8A8478', // footnotes, timestamps
+          muted: '#655F56', // footnotes, timestamps - darkened from #8A8478 for WCAG AA contrast (4.5:1) on paper-inset
           soft: '#57534A', // alias kept for continuity
         },
         rule: {
@@ -31,7 +31,7 @@ export default {
           bg: '#E9F4EF',
         },
         ochre: {
-          DEFAULT: '#B26612',
+          DEFAULT: '#8F500D', // darkened from #B26612 for WCAG AA contrast (4.5:1) on its own bg and on paper
           bg: '#FBF3E4',
         },
         cobalt: '#234B7A',

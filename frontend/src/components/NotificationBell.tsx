@@ -40,11 +40,14 @@ export function NotificationBell() {
       <button
         onClick={() => setOpen((v) => !v)}
         className="relative rounded-[3px] border border-rule-hairline bg-paper-sheet p-2 text-ink-secondary transition hover:border-ink"
-        aria-label="Notifications"
+        aria-label={items.length > 0 ? `Notifications, ${items.length} unread` : 'Notifications'}
       >
         <Bell size={18} strokeWidth={1.75} />
         {items.length > 0 ? (
-          <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-vermilion text-[10px] font-bold text-paper-sheet">
+          <span
+            aria-hidden="true"
+            className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-vermilion text-[10px] font-bold text-paper-sheet"
+          >
             {items.length}
           </span>
         ) : null}
