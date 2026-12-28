@@ -95,6 +95,23 @@ class DemoStateRow(Base):
     stage: Mapped[str] = mapped_column(String, default="initial")  # initial | established
 
 
+class ComplianceItemRow(Base):
+    """A fixed compliance obligation (Udyam, a GST return, a certification
+    renewal, ...) owned by a buyer or supplier GSTIN. Status is never stored
+    here - it's computed on read from `due_date`/`done` against the frozen
+    demo_as_of_date (app/core/compliance.py)."""
+
+    __tablename__ = "compliance_items"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    owner_gstin: Mapped[str] = mapped_column(String)
+    type: Mapped[str] = mapped_column(String)
+    title: Mapped[str] = mapped_column(String)
+    due_date: Mapped[date] = mapped_column()
+    document_ref: Mapped[str | None] = mapped_column(nullable=True)
+    done: Mapped[bool] = mapped_column(default=False)
+
+
 class UnmatchedQueueRow(Base):
     """Fuzzy-only rows from the most recent reconciliation run, pending
     supplier confirm/reject (Page 03's unmatched queue)."""

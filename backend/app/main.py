@@ -15,6 +15,7 @@ from app.api import (
     activity,
     buyers,
     cfo,
+    compliance,
     config_api,
     deductions,
     demo,
@@ -59,6 +60,7 @@ for router in (
     activity,
     notifications,
     deductions,
+    compliance,
 ):
     app.include_router(router.router)
 

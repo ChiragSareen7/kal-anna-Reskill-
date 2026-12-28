@@ -22,6 +22,7 @@ coverage/
 demo.db
 demo.db-journal
 data/generated/
+data/uploads/
 
 # playwright
 e2e/test-results/

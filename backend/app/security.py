@@ -15,9 +15,30 @@ from starlette.responses import Response
 
 GSTR1_MAX_BYTES = 5 * 1024 * 1024
 BANK_CSV_MAX_BYTES = 2 * 1024 * 1024
+COMPLIANCE_DOC_MAX_BYTES = 2 * 1024 * 1024
 
 ALLOWED_UPLOAD_EXTENSIONS = {".json", ".csv"}
 SAFE_FILENAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{0,119}$")
+
+# Magic-byte signatures for the Document Vault (Phase 2, Round 1) - the only
+# upload feature in this app that writes a file to disk. The client-supplied
+# filename/Content-Type header is never trusted for this decision: the file
+# is sniffed by its actual bytes.
+_MIME_SIGNATURES: tuple[tuple[bytes, str, str], ...] = (
+    (b"%PDF-", "application/pdf", ".pdf"),
+    (b"\x89PNG\r\n\x1a\n", "image/png", ".png"),
+    (b"\xff\xd8\xff", "image/jpeg", ".jpg"),
+)
+
+
+def sniff_mime(data: bytes) -> tuple[str, str] | None:
+    """Returns (mime_type, extension) by inspecting the file's actual
+    leading bytes, or None if it doesn't match an allowed type. Never
+    trust a client-supplied filename or Content-Type for this."""
+    for signature, mime_type, extension in _MIME_SIGNATURES:
+        if data.startswith(signature):
+            return mime_type, extension
+    return None
 
 RATE_LIMIT_WINDOW_SECONDS = 60
 RATE_LIMIT_MAX_REQUESTS = 30

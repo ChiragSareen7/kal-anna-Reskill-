@@ -20,6 +20,7 @@ import { Payout } from './pages/Payout'
 import { Badge } from './pages/Badge'
 import { Method } from './pages/Method'
 import { Deductions } from './pages/Deductions'
+import { Compliance } from './pages/Compliance'
 import { usePrefersReducedMotion } from './lib/useReducedMotion'
 
 function PageFade({ children }: { children: ReactNode }) {
@@ -67,6 +68,7 @@ export default function App() {
         <Route path="/badge" element={page(<Badge />)} />
         <Route path="/method" element={page(<Method />)} />
         <Route path="/deductions" element={page(<Deductions />)} />
+        <Route path="/compliance" element={page(<Compliance />)} />
       </Route>
     </Routes>
   )

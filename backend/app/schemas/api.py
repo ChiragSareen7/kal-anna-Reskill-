@@ -240,3 +240,24 @@ class DeductionsResponse(BaseModel):
     by_buyer: list[DeductionBuyerTotal]
     by_class: list[DeductionClassTotal]
     rows: list[DeductionRowOut]
+
+
+class ComplianceItemOut(BaseModel):
+    id: str
+    owner_gstin: str
+    type: str
+    title: str
+    due_date: str
+    document_ref: str | None
+    done: bool
+    status: str
+    days_until_due: int
+
+
+class ComplianceResponse(BaseModel):
+    owner_gstin: str
+    owner_name: str
+    as_of: str
+    due_soon_days: int
+    items: list[ComplianceItemOut]
+    next_due_item_id: str | None

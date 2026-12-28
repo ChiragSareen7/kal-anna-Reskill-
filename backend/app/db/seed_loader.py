@@ -22,6 +22,7 @@ from app.config import get_config
 from app.db.models import (
     Base,
     BuyerRow,
+    ComplianceItemRow,
     CreditNoteRow,
     DemoStateRow,
     InvoiceRow,
@@ -748,6 +749,21 @@ def load_into_db(fixtures: dict) -> None:
                         value=row["value"],
                         status="UNPAID",
                         source_batch="seed",
+                    )
+                )
+
+        compliance_items_path = SEED_DIR / "compliance_items.json"
+        if compliance_items_path.exists():
+            for item in json.loads(compliance_items_path.read_text(encoding="utf-8")):
+                session.add(
+                    ComplianceItemRow(
+                        id=item["id"],
+                        owner_gstin=item["owner_gstin"],
+                        type=item["type"],
+                        title=item["title"],
+                        due_date=date.fromisoformat(item["due_date"]),
+                        document_ref=item["document_ref"],
+                        done=item["document_ref"] is not None,
                     )
                 )
 

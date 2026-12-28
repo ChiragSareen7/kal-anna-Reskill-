@@ -325,6 +325,27 @@ export interface DeductionsResponse {
   rows: DeductionRowOut[]
 }
 
+export interface ComplianceItemOut {
+  id: string
+  owner_gstin: string
+  type: string
+  title: string
+  due_date: string
+  document_ref: string | null
+  done: boolean
+  status: 'OK' | 'DUE_SOON' | 'OVERDUE' | 'DONE'
+  days_until_due: number
+}
+
+export interface ComplianceResponse {
+  owner_gstin: string
+  owner_name: string
+  as_of: string
+  due_soon_days: number
+  items: ComplianceItemOut[]
+  next_due_item_id: string | null
+}
+
 export interface MethodMetrics {
   match_rate_overall: number
   match_rate_by_confidence: Record<string, number>
@@ -372,6 +393,25 @@ export const api = {
 
   deductions: (supplierGstin: string) => get<DeductionsResponse>(`/api/deductions/${supplierGstin}`),
   deductionsExportUrl: (supplierGstin: string) => `${BASE_URL}/api/deductions/${supplierGstin}/export.csv`,
+
+  compliance: (gstin: string) => get<ComplianceResponse>(`/api/compliance/${gstin}`),
+  complianceCalendarUrl: (gstin: string) => `${BASE_URL}/api/compliance/${gstin}/calendar.ics`,
+  markComplianceDone: (gstin: string, itemId: string) =>
+    post<ComplianceItemOut>(`/api/compliance/${gstin}/items/${itemId}/mark-done`),
+  uploadComplianceDocument: async (gstin: string, itemId: string, file: File): Promise<ComplianceItemOut> => {
+    const form = new FormData()
+    form.append('file', file)
+    const response = await fetch(`${BASE_URL}/api/compliance/${gstin}/items/${itemId}/document`, {
+      method: 'POST',
+      body: form,
+    })
+    if (!response.ok) {
+      const body = await response.json().catch(() => null)
+      const error = body?.error
+      throw new ApiError(error?.code ?? 'UNKNOWN', error?.message ?? 'Upload failed.', error?.details ?? [])
+    }
+    return response.json() as Promise<ComplianceItemOut>
+  },
 
   resetDemo: () => post<{ status: string }>('/api/demo/reset'),
 }

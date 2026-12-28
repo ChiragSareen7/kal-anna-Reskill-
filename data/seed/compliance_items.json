@@ -1,0 +1,114 @@
+[
+  {
+    "id": "comp_001",
+    "owner_gstin": "09AABCA4821F1Z0",
+    "type": "GST_RETURN",
+    "title": "GSTR-3B filing for November 2026",
+    "due_date": "2026-12-24",
+    "document_ref": null
+  },
+  {
+    "id": "comp_002",
+    "owner_gstin": "09AABCA4821F1Z0",
+    "type": "MSME_FORM1",
+    "title": "MSME Form 1 - half-yearly return on outstanding dues",
+    "due_date": "2027-01-23",
+    "document_ref": null
+  },
+  {
+    "id": "comp_003",
+    "owner_gstin": "09AABCA4821F1Z0",
+    "type": "BANK_LIMIT",
+    "title": "Working capital limit renewal - HDFC Bank",
+    "due_date": "2027-01-24",
+    "document_ref": null
+  },
+  {
+    "id": "comp_004",
+    "owner_gstin": "09AABCA4821F1Z0",
+    "type": "TDS_CERT",
+    "title": "Form 16A issuance - Q3 FY26-27",
+    "due_date": "2026-12-23",
+    "document_ref": null
+  },
+  {
+    "id": "comp_005",
+    "owner_gstin": "09AABCA4821F1Z0",
+    "type": "ISO_CERT",
+    "title": "ISO 9001:2015 surveillance audit",
+    "due_date": "2027-03-15",
+    "document_ref": null
+  },
+  {
+    "id": "comp_006",
+    "owner_gstin": "09AABCA4821F1Z0",
+    "type": "IATF_CERT",
+    "title": "IATF 16949 recertification audit",
+    "due_date": "2026-11-30",
+    "document_ref": "demo-seed-iatf-cert.pdf"
+  },
+  {
+    "id": "comp_007",
+    "owner_gstin": "09ADFBB9336E1ZH",
+    "type": "UDYAM",
+    "title": "Udyam registration re-verification",
+    "due_date": "2027-02-10",
+    "document_ref": null
+  },
+  {
+    "id": "comp_008",
+    "owner_gstin": "09ADFBB9336E1ZH",
+    "type": "GST_RETURN",
+    "title": "GSTR-1 filing for November 2026",
+    "due_date": "2026-12-11",
+    "document_ref": null
+  },
+  {
+    "id": "comp_009",
+    "owner_gstin": "09ADFBB9336E1ZH",
+    "type": "ISO_CERT",
+    "title": "ISO 14001:2015 renewal",
+    "due_date": "2027-02-28",
+    "document_ref": null
+  },
+  {
+    "id": "comp_010",
+    "owner_gstin": "09ADFBB9336E1ZH",
+    "type": "TDS_CERT",
+    "title": "Form 26AS reconciliation sign-off",
+    "due_date": "2026-12-05",
+    "document_ref": "demo-seed-form26as.pdf"
+  },
+  {
+    "id": "comp_011",
+    "owner_gstin": "09ADFBB9336E1ZH",
+    "type": "MSME_FORM1",
+    "title": "MSME Samadhaan portal delay disclosure",
+    "due_date": "2027-01-05",
+    "document_ref": null
+  },
+  {
+    "id": "comp_012",
+    "owner_gstin": "09EFFBA6325F1ZH",
+    "type": "BANK_LIMIT",
+    "title": "Cash credit limit renewal - SBI",
+    "due_date": "2026-12-31",
+    "document_ref": null
+  },
+  {
+    "id": "comp_013",
+    "owner_gstin": "09EFFBA6325F1ZH",
+    "type": "UDYAM",
+    "title": "Udyam classification update (turnover revision)",
+    "due_date": "2027-04-01",
+    "document_ref": null
+  },
+  {
+    "id": "comp_014",
+    "owner_gstin": "09EFFBA6325F1ZH",
+    "type": "IATF_CERT",
+    "title": "IATF 16949 surveillance audit",
+    "due_date": "2027-01-10",
+    "document_ref": null
+  }
+]
