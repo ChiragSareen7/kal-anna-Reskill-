@@ -1,0 +1,39 @@
+# Render Blueprint - deploys both services from this one repo.
+# Usage: Render dashboard -> New -> Blueprint -> connect this GitHub repo
+# -> Render reads this file and proposes both services below.
+#
+# No persistent disk is used on purpose: backend/Dockerfile reseeds
+# demo.db deterministically on every boot (same RNG seed every time), so
+# the app is naturally self-resetting - a container restart or Render's
+# free-tier spin-down/spin-up behaves exactly like clicking "Reset Demo".
+#
+# Two env vars below (KAL_AANA_CORS_ORIGIN, VITE_API_BASE_URL) are left
+# for manual entry (sync: false) because each service's exact assigned
+# URL isn't known until Render creates it. Render's blueprint wizard
+# will prompt for these - see the handoff notes for what to paste in.
+
+services:
+  - type: web
+    name: kal-aana-backend
+    env: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: KAL_AANA_ENV
+        value: production
+      - key: KAL_AANA_CORS_ORIGIN
+        sync: false # paste the frontend's URL here once Render assigns it, e.g. https://kal-aana-frontend.onrender.com
+
+  - type: web
+    name: kal-aana-frontend
+    env: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false # paste the backend's URL here once Render assigns it, e.g. https://kal-aana-backend.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
