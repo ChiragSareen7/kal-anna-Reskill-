@@ -32,5 +32,9 @@ e2e/.cache/
 # os
 .DS_Store
 
-# Claude Code session-local state (not project content)
-.claude/scheduled_tasks.lock
+# Dev-time documentation, agent config and stray tooling artifacts - kept
+# locally for reference, never pushed to the public repo. Only README.md
+# at the repo root is meant to be public-facing.
+docs/
+.claude/
+.github/modernize/
