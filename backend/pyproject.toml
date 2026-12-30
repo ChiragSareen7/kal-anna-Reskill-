@@ -4,19 +4,19 @@ version = "0.1.0"
 description = "Kal Aana backend: deterministic reconciliation, scoring, buffer and tax engines behind a read-mostly FastAPI service."
 requires-python = ">=3.11"
 dependencies = [
-  "fastapi==0.115.6",
+  "fastapi==0.140.0",
   "uvicorn[standard]==0.34.0",
   "pydantic==2.10.4",
   "pandas==2.2.3",
   "rapidfuzz==3.11.0",
   "sqlalchemy==2.0.36",
-  "python-multipart==0.0.20",
-  "pypdf==5.1.0",
+  "python-multipart==0.0.31",
+  "pypdf==7.2.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "pytest==8.3.4",
+  "pytest==9.0.3",
   "pytest-cov==6.0.0",
   "httpx==0.28.1",
   "ruff==0.8.4",
